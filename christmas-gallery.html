@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>參賽作品展示牆 | 長庚校園聖誕樹攝影比賽</title>
+  <meta name="description" content="長庚大學管理大樓 2 樓平台聖誕樹攝影比賽參賽作品展示牆，瀏覽一般攝影組與 AI 創意獎組的精彩創作。">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #111827;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .festive-banner {
+      background: radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.2) 0%, transparent 45%),
+                  linear-gradient(135deg, #062C22 0%, #0B4635 60%, #123B2F 100%);
+    }
+    .gallery-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: #CBD5E1;
+      box-shadow: 0 14px 28px -10px rgba(6, 44, 34, 0.14);
+    }
+    .filter-pill {
+      cursor: pointer;
+      background-color: #F1F5F9;
+      color: #475569;
+      transition: all 0.2s ease;
+    }
+    .filter-pill:hover {
+      background-color: #E2E8F0;
+      color: #0F172A;
+    }
+    .filter-pill.active {
+      background-color: #0B4635;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <a href="christmas-contest.html"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition-colors group">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform"></i>
+          <span data-i18n="nav-back-contest">返回比賽與報名</span>
+        </a>
+        <a href="index.html"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+          <span data-i18n="nav-home">作品集首頁</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#062C22]">
+        <span>🖼️</span>
+        <span data-i18n="nav-title">參賽作品展示牆</span>
+      </div>
+
+      <button id="lang-toggle-btn" type="button"
+              class="h-8 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-mono font-bold text-slate-700 transition-colors cursor-pointer">
+        <span id="lang-btn-text">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-7">
+
+    <!-- Compact Festive Header Banner -->
+    <section class="festive-banner text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-emerald-700/60 flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="space-y-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 font-mono text-[10px] font-bold tracking-wider uppercase">
+          <i data-lucide="camera" class="w-3 h-3"></i>
+          <span data-i18n="hero-badge">CGU CHRISTMAS TREE GALLERY</span>
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight" data-i18n="hero-title">
+          長庚校園聖誕樹攝影比賽 · 作品展示牆 🎄
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-100/85 max-w-2xl leading-relaxed" data-i18n="hero-sub">
+          精選展示所有來自長庚大學管理大樓 2 樓平台聖誕樹的攝影與 AI 創意投稿。點擊任一作品卡片即可放大欣賞高畫質細節。
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2.5 flex-shrink-0">
+        <a href="christmas-contest.html#submit-section"
+           class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#062C22] font-extrabold text-xs sm:text-sm shadow-md transition-all">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span data-i18n="hero-cta">我要投稿參賽</span>
+        </a>
+        <span class="font-mono text-[11px] text-emerald-200/90 text-center md:text-right">
+          <span data-i18n="count-prefix">目前展示作品：</span><strong id="gallery-total-count" class="text-amber-300">0</strong>
+        </span>
+      </div>
+    </section>
+
+    <!-- Category Filter Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div class="flex flex-wrap items-center gap-2" id="gallery-filters">
+        <button type="button" class="filter-pill active px-4 py-1.5 rounded-full text-xs font-bold" data-filter="all" data-i18n="filter-all">全部作品</button>
+        <button type="button" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold" data-filter="standard" data-i18n="filter-std">📷 一般攝影組</button>
+        <button type="button" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold" data-filter="ai" data-i18n="filter-ai">✨ AI 創意獎組</button>
+      </div>
+      <span class="text-[11px] font-mono text-slate-400" data-i18n="gallery-note">
+        * 比賽結束後將依序公開所有合規參賽與得獎作品
+      </span>
+    </div>
+
+    <!-- Gallery Grid (一格一格呈現作品名稱、姓名與影像) -->
+    <section id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Cards injected dynamically by JS -->
+    </section>
+
+    <!-- Empty State (Shown when 0 entries exist yet) -->
+    <section id="gallery-empty" class="hidden bg-white border border-slate-200 rounded-2xl p-10 sm:p-14 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 mx-auto flex items-center justify-center">
+        <i data-lucide="images" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-1.5 max-w-md mx-auto">
+        <h2 class="text-lg font-extrabold text-[#111827]" data-i18n="empty-title">熱烈徵件中！成為第一位登牆的創作者 🎄</h2>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed" data-i18n="empty-desc">
+          尚未公開參賽作品。立即前往報名頁面上傳您拍攝的管理大樓 2 樓平台聖誕樹作品，送出後即可在此預覽您的專屬作品卡片！
+        </p>
+      </div>
+      <a href="christmas-contest.html#submit-section"
+         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0B4635] hover:bg-[#062C22] text-white text-xs font-extrabold shadow-sm transition-colors">
+        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+        <span data-i18n="empty-cta">前往報名並上傳作品</span>
+      </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-6 pb-10 text-center text-xs font-mono text-slate-400 space-y-1">
+      <p>🎄 CGU Campus Christmas Tree Photo Contest Gallery · Hosted by Myron Huang</p>
+      <p>Chang Gung University · Management Building 2F Platform</p>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-[#061A14]/90 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6">
+    <div class="relative max-w-4xl w-full max-h-[92vh] bg-white rounded-2xl p-3 sm:p-4 flex flex-col">
+      <div class="flex items-center justify-between pb-2.5 px-2 border-b border-slate-100">
+        <div>
+          <h3 id="lb-title" class="font-extrabold text-[#111827] text-sm sm:text-base"></h3>
+          <p id="lb-author" class="text-xs font-mono text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="lb-close" type="button" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-[#111827] cursor-pointer" aria-label="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="overflow-auto max-h-[78vh] p-2 flex justify-center items-center bg-slate-50 rounded-xl mt-2">
+        <img id="lb-img" src="" alt="Artwork Full View" class="max-w-full max-h-[74vh] object-contain rounded-lg">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      const i18n = {
+        'zh-TW': {
+          'btn': 'EN',
+          'nav-back-contest': '返回比賽與報名',
+          'nav-home': '作品集首頁',
+          'nav-title': '參賽作品展示牆',
+          'hero-badge': 'CGU CHRISTMAS TREE GALLERY',
+          'hero-title': '長庚校園聖誕樹攝影比賽 · 作品展示牆 🎄',
+          'hero-sub': '精選展示所有來自長庚大學管理大樓 2 樓平台聖誕樹的攝影與 AI 創意投稿。點擊任一作品卡片即可放大欣賞高畫質細節。',
+          'hero-cta': '我要投稿參賽',
+          'count-prefix': '目前展示作品：',
+          'filter-all': '全部作品',
+          'filter-std': '📷 一般攝影組',
+          'filter-ai': '✨ AI 創意獎組',
+          'gallery-note': '* 比賽結束後將依序公開所有合規參賽與得獎作品',
+          'empty-title': '熱烈徵件中！成為第一位登牆的創作者 🎄',
+          'empty-desc': '尚未公開參賽作品。立即前往報名頁面上傳您拍攝的管理大樓 2 樓平台聖誕樹作品，送出後即可在此預覽您的專屬作品卡片！',
+          'empty-cta': '前往報名並上傳作品',
+          'tag-std': '一般攝影組',
+          'tag-ai': 'AI 創意獎組',
+          'tag-pending': '已送出 · 審核公開中',
+          'author-prefix': '參賽者：'
+        },
+        'en': {
+          'btn': '繁中',
+          'nav-back-contest': 'Back to Contest & Entry',
+          'nav-home': 'Portfolio Home',
+          'nav-title': 'Entry Gallery',
+          'hero-badge': 'CGU CHRISTMAS TREE GALLERY',
+          'hero-title': 'CGU Christmas Tree Contest · Entry Gallery 🎄',
+          'hero-sub': 'Showcasing photography and AI creativity entries captured at the CGU Management Building 2F Platform. Click any card to inspect full resolution.',
+          'hero-cta': 'Submit Your Entry',
+          'count-prefix': 'Entries Displayed: ',
+          'filter-all': 'All Entries',
+          'filter-std': '📷 Standard Photo',
+          'filter-ai': '✨ AI Creativity',
+          'gallery-note': '* Approved entries & winners are publicly showcased here after the contest',
+          'empty-title': 'Submissions Open! Be the first on the wall 🎄',
+          'empty-desc': 'No public entries yet. Submit your Management Bldg 2F Christmas tree photo to see your entry card preview right here!',
+          'empty-cta': 'Go to Contest Entry Form',
+          'tag-std': 'Standard Photo',
+          'tag-ai': 'AI Creativity',
+          'tag-pending': 'Submitted · Pending Review',
+          'author-prefix': 'By: '
+        }
+      };
+
+      let lang = 'zh-TW';
+      let currentFilter = 'all';
+      let allEntries = [];
+
+      const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+
+      const gridEl = document.getElementById('gallery-grid');
+      const emptyEl = document.getElementById('gallery-empty');
+      const countEl = document.getElementById('gallery-total-count');
+
+      // Lightbox controls
+      const modal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbAuthor = document.getElementById('lb-author');
+      const openLightbox = (entry) => {
+        const dict = i18n[lang];
+        lbImg.src = entry.image;
+        lbTitle.textContent = entry.title;
+        lbAuthor.textContent = `${dict['author-prefix']}${entry.author}`;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeLightbox = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+      };
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeLightbox(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      const renderGallery = () => {
+        const dict = i18n[lang];
+        const filtered = allEntries.filter(item => currentFilter === 'all' || item.category === currentFilter);
+        countEl.textContent = filtered.length;
+        gridEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          gridEl.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+          return;
+        }
+
+        gridEl.classList.remove('hidden');
+        emptyEl.classList.add('hidden');
+
+        filtered.forEach((entry) => {
+          const isAi = entry.category === 'ai';
+          const catBadge = isAi
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-purple-100 text-purple-800 border border-purple-200">${dict['tag-ai']}</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">${dict['tag-std']}</span>`;
+
+          const awardBadge = entry.award
+            ? `<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-amber-400 text-[#062C22] font-mono text-[10px] font-black shadow-md">${escapeHtml(entry.award)}</span>`
+            : '';
+
+          const pendingBadge = entry.isLocal
+            ? `<span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-amber-50 text-amber-800 border border-amber-200">${dict['tag-pending']}</span>`
+            : '';
+
+          const card = document.createElement('article');
+          card.className = 'gallery-card rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+          card.innerHTML = `
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+              <img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.title)}"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              ${awardBadge}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-3">
+                <span class="px-2.5 py-1 rounded-full bg-white/95 text-[#111827] text-[10px] font-mono font-bold inline-flex items-center gap-1 shadow">
+                  <i data-lucide="zoom-in" class="w-3 h-3 text-emerald-700"></i> Zoom
+                </span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  ${catBadge}
+                  ${pendingBadge}
+                </div>
+                <h3 class="text-sm sm:text-base font-extrabold text-[#111827] leading-snug pt-0.5">
+                  ${escapeHtml(entry.title)}
+                </h3>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+                <span class="inline-flex items-center gap-1.5 font-semibold">
+                  <i data-lucide="user" class="w-3.5 h-3.5 text-emerald-700"></i>
+                  <span>${escapeHtml(entry.author)}</span>
+                </span>
+                ${entry.device ? `<span class="font-mono text-[10px] text-slate-400 truncate max-w-[120px]">${escapeHtml(entry.device)}</span>` : ''}
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openLightbox(entry));
+          gridEl.appendChild(card);
+        });
+
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      };
+
+      const applyLang = (target) => {
+        lang = target;
+        const dict = i18n[target];
+        document.documentElement.setAttribute('lang', target === 'zh-TW' ? 'zh-Hant' : 'en');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+        document.getElementById('lang-btn-text').innerText = dict.btn;
+        renderGallery();
+      };
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        applyLang(lang === 'zh-TW' ? 'en' : 'zh-TW');
+      });
+
+      document.querySelectorAll('#gallery-filters .filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#gallery-filters .filter-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          renderGallery();
+        });
+      });
+
+      // Load official public entries from JSON + merge submitter's local preview entries
+      let officialEntries = [];
+      try {
+        const res = await fetch('./data/christmas-gallery.json?v=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.entries)) officialEntries = data.entries;
+        }
+      } catch (_) {}
+
+      let localEntries = [];
+      try {
+        const raw = localStorage.getItem('cgu_xmas_local_entries');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            localEntries = parsed.map(item => ({ ...item, isLocal: true }));
+          }
+        }
+      } catch (_) {}
+
+      allEntries = [...localEntries, ...officialEntries];
+      applyLang('zh-TW');
+    });
+  </script>
+</body>
+</html>

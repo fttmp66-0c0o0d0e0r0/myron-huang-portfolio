@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ting-Yen (Myron) Huang | AI &amp; Systems Portfolio</title>
-  <meta name="description" content="Personal Portfolio of Ting-Yen (Myron) Huang - Medical Imaging AI, Laptop Drivers, Systems Validation, and Clinical Software.">
+  <title>Myron Huang | AI &amp; Systems Portfolio</title>
+  <meta name="description" content="Personal Portfolio of Myron Huang - Medical Imaging AI, Laptop Drivers, Systems Validation, and Clinical Software.">
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -178,15 +178,24 @@
   <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/70">
     <div class="max-w-[1380px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
       
-      <!-- Left: Name Brand -->
-      <a href="#hero" class="flex items-center gap-2.5 flex-shrink-0 group">
-        <span class="w-7 h-7 rounded-full bg-[#1E3A8A] text-white font-mono text-xs font-bold flex items-center justify-center group-hover:bg-[#2563EB] transition-colors">
-          MH
+      <!-- Left: Name Brand + Live Views Pill -->
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <span class="w-7 h-7 rounded-full bg-[#1E3A8A] text-white font-mono text-xs font-bold flex items-center justify-center group-hover:bg-[#2563EB] transition-colors">
+            MH
+          </span>
+          <span class="font-bold text-sm tracking-tight text-[#111827] hidden sm:inline">
+            Myron Huang
+          </span>
+        </a>
+        <span id="nav-visitor-badge"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100/90 border border-slate-200/80 text-[11px] font-mono font-semibold text-slate-600 whitespace-nowrap"
+              title="Total Portfolio Views">
+          <i data-lucide="eye" class="w-3 h-3 text-[#2563EB]"></i>
+          <span class="visitor-count-num text-[#111827]">--</span>
+          <span class="hidden sm:inline text-slate-400" data-i18n="views-label">Views</span>
         </span>
-        <span class="font-bold text-sm tracking-tight text-[#111827] hidden sm:inline">
-          Ting-Yen Huang
-        </span>
-      </a>
+      </div>
 
       <!-- Center: Strictly About / Experience / Research -->
       <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-500">
@@ -215,6 +224,13 @@
                 title="Switch Language (EN / 繁中 / 简中 / FR)">
           <span id="lang-btn-text">繁中</span>
         </button>
+
+        <!-- Festive CGU Christmas Tree Photo Contest Badge -->
+        <a href="christmas-contest.html" id="xmas-contest-badge"
+           class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#063227] hover:bg-[#0B4A38] border border-amber-400/70 text-amber-200 text-xs font-extrabold whitespace-nowrap shadow-sm transition-all">
+          <span>🎄</span>
+          <span data-i18n="nav-xmas">CGU Xmas Photo Contest</span>
+        </a>
 
         <!-- Flashy ("瞎趴") Metallic Gold + Teal-Navy Glowing Kinmen Badge -->
         <a href="kinmen.html" id="kinmen-campaign-badge"
@@ -391,13 +407,58 @@
       <!-- RIGHT COLUMN: HERO + PROFILE (Image 4 Orange Box Style) + AIRY DE-BOXED TIMELINE / RESEARCH / FOOTER -->
       <main class="flex-1 min-w-0 max-w-4xl mx-auto">
 
-        <!-- HERO SECTION (Eyebrow Removed, Name Pulled Up, Font Reduced 2pt) -->
+        <!-- HERO SECTION (Name Left + Compact Ask Me Box Right) -->
         <section id="hero" class="pt-2 pb-4 sm:pt-3 sm:pb-5">
-          <div class="space-y-3">
-            <h1 class="text-[30px] sm:text-[42px] lg:text-[50px] font-extrabold tracking-tight text-[#111827] leading-[1.1]">
-              Ting-Yen (Myron) Huang
-              <span class="block text-[19px] sm:text-[25px] font-bold text-slate-400 mt-1.5">黃婷琰</span>
-            </h1>
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="min-w-0">
+              <h1 class="text-[30px] sm:text-[40px] lg:text-[46px] font-extrabold tracking-tight text-[#111827] leading-[1.12]">
+                Myron Huang
+              </h1>
+            </div>
+
+            <!-- Compact Ask Me Interactive Chat Box (Gmail + Telegram-Ready) -->
+            <div id="ask-me-card" class="w-full md:w-[320px] xl:w-[350px] flex-shrink-0 swiss-card rounded-xl p-3 space-y-2 border-l-4 border-l-[#0284C7] shadow-sm">
+              <!-- Compact Header -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0284C7] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
+                  <i data-lucide="message-circle" class="w-3 h-3"></i>
+                  <span data-i18n="ask-badge">Ask Me</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-[#0369A1] bg-[#F0F9FF] px-2 py-0.5 rounded border border-[#BAE6FD]">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span data-i18n="ask-status">Gmail Live</span>
+                </span>
+              </div>
+
+              <!-- Compact Chat Log (shows status/replies cleanly) -->
+              <div id="ask-chat-log" class="bg-slate-50/90 border border-slate-200/70 rounded-lg px-2.5 py-1.5 max-h-[68px] overflow-y-auto custom-scrollbar space-y-1.5 text-[11px]">
+                <div class="flex items-start gap-1.5">
+                  <span class="w-4 h-4 rounded-full bg-[#1E3A8A] text-white font-mono text-[8px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">MH</span>
+                  <div class="text-[#4B5563] leading-snug" data-i18n="ask-greeting">
+                    Hi! Drop a question here—it goes straight to my Gmail!
+                  </div>
+                </div>
+              </div>
+
+              <!-- Compact Input Form -->
+              <form id="ask-me-form" class="space-y-1.5">
+                <input id="ask-sender-input" type="text" maxlength="100"
+                       class="w-full px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:bg-white transition-colors"
+                       placeholder="Your email or name (optional)"
+                       data-i18n-placeholder="ask-sender-placeholder" />
+                <div class="flex items-center gap-1.5">
+                  <input id="ask-msg-input" type="text" required maxlength="1000"
+                         class="flex-1 px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:bg-white transition-colors"
+                         placeholder="Type your question..."
+                         data-i18n-placeholder="ask-msg-placeholder" />
+                  <button id="ask-send-btn" type="submit"
+                          class="h-[30px] px-2.5 rounded-md bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center transition-colors cursor-pointer flex-shrink-0"
+                          title="Send to Gmail">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
         </section>
 
@@ -420,7 +481,7 @@
                 <div class="swiss-card rounded-lg divide-y divide-[#E5E7EB]">
                   <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 text-sm">
                     <span class="font-mono text-xs font-semibold text-[#6B7280] sm:w-28 flex-shrink-0 uppercase" data-i18n="about-name-label">Name</span>
-                    <span class="font-bold text-[#111827]">Ting-Yen (Myron) Huang (黃婷琰)</span>
+                    <span class="font-bold text-[#111827]">Myron Huang</span>
                   </div>
                   <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 text-sm">
                     <span class="font-mono text-xs font-semibold text-[#6B7280] sm:w-28 flex-shrink-0 uppercase" data-i18n="about-program-label">Program</span>
@@ -428,7 +489,7 @@
                   </div>
                   <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 text-sm">
                     <span class="font-mono text-xs font-semibold text-[#6B7280] sm:w-28 flex-shrink-0 uppercase" data-i18n="about-student-label">Student ID</span>
-                    <span class="font-mono font-bold text-[#1E3A8A] bg-[#F4F5F7] px-2.5 py-0.5 rounded border border-[#E5E7EB] w-fit">M1461035</span>
+                    <span class="font-mono font-bold text-[#1E3A8A] bg-[#F4F5F7] px-2.5 py-0.5 rounded border border-[#E5E7EB] w-fit">Myron Huang</span>
                   </div>
                 </div>
 
@@ -506,10 +567,10 @@
               <div class="xl:col-span-4">
                 <div class="swiss-card rounded-lg p-5 text-center space-y-4">
                   <div class="bg-[#F4F5F7] rounded-md border border-[#E5E7EB] p-4 flex items-center justify-center">
-                    <img src="./assets/chibi-avatar.png" alt="Ting-Yen (Myron) Huang 3D Figurine" class="h-60 w-auto object-contain">
+                    <img src="./assets/chibi-avatar.png" alt="Myron Huang 3D Figurine" class="h-60 w-auto object-contain">
                   </div>
                   <div>
-                    <h3 class="font-extrabold text-sm text-[#111827]">Ting-Yen (Myron) Huang</h3>
+                    <h3 class="font-extrabold text-sm text-[#111827]">Myron Huang</h3>
                     <p class="text-xs font-semibold text-[#1E3A8A] mt-0.5" data-i18n="avatar-role">CGU AI Graduate Researcher</p>
                     <p class="font-mono text-[11px] text-[#6B7280] mt-1">Taiwan · Ex-HP · Quanta</p>
                   </div>
@@ -786,7 +847,12 @@
             </div>
 
             <div class="pt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 font-mono">
-              <p>© 2026 Ting-Yen (Myron) Huang · M1461035</p>
+              <p>© 2026 Myron Huang</p>
+              <p class="inline-flex items-center gap-1.5 text-slate-500">
+                <i data-lucide="eye" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+                <span data-i18n="footer-views-prefix">Total Views:</span>
+                <span class="visitor-count-num font-bold text-[#111827]">--</span>
+              </p>
               <p>Chang Gung University · Taoyuan &amp; Taipei, Taiwan</p>
             </div>
           </div>
@@ -912,6 +978,7 @@
           'nav-experience': 'Experience',
           'nav-research': 'Research',
           'nav-kinmen': 'Kinmen Bike Challenge &rarr;',
+          'nav-xmas': 'Xmas Photo Contest',
           'ai-badge': 'AI BRIEFING',
           'ai-sync': '08:00 TST',
           'ai-title': 'Daily & Weekly AI News',
@@ -948,6 +1015,18 @@
           'linebot-title': 'What\'s UP! Campus Bot',
           'linebot-desc': 'A self-updating multilingual LINE bot for CGU: crawls official campus announcements into a dynamic RAG knowledge base for international students with Human-in-the-loop verification.',
           'linebot-link': 'View Proposal',
+          'views-label': 'Views',
+          'footer-views-prefix': 'Total Views:',
+          'ask-badge': 'Ask Me',
+          'ask-status': 'Gmail Live',
+          'ask-greeting': 'Hi! Drop a question here—it goes straight to my Gmail!',
+          'ask-sender-placeholder': 'Your email or name (optional)',
+          'ask-msg-placeholder': 'Type your question...',
+          'ask-footer-left': 'Direct to Gmail',
+          'ask-footer-right': 'Telegram Ready',
+          'ask-sending': 'Sending to Gmail...',
+          'ask-sent': 'Sent! Thanks for reaching out—Myron will receive it in Gmail and reply soon.',
+          'ask-err': 'Could not send right now. Click here to email directly:',
           'ai-cat5-tag': 'Weekly AI Gossip',
           'ai-freq-gossip': 'Weekly · Insider',
           'ai-cat5-title': 'Silicon Valley Talent War Intensifies Across Frontier Labs Amid Multi-Billion Valuations',
@@ -1027,6 +1106,7 @@
           'nav-experience': '經歷',
           'nav-research': '研究',
           'nav-kinmen': '金門單車挑戰者招募中 &rarr;',
+          'nav-xmas': '聖誕樹攝影賽',
           'ai-badge': 'AI 情報站',
           'ai-sync': '08:00 TST',
           'ai-title': '每日 / 每週 AI 新聞精選',
@@ -1063,6 +1143,18 @@
           'linebot-title': 'What\'s UP! 長庚大小事',
           'linebot-desc': '長庚多語校園知識 LINE Bot 提案：專為外籍學生打造，每日自動爬取校方公告建構自我更新 RAG 知識庫與 Human-in-the-loop 驗證機制。',
           'linebot-link': '閱讀提案全文',
+          'views-label': '瀏覽人次',
+          'footer-views-prefix': '累積來訪人次：',
+          'ask-badge': 'Ask Me 提問箱',
+          'ask-status': '即時寄至 Gmail',
+          'ask-greeting': '哈囉！有任何問題或合作想法嗎？留言會即時寄到我的 Gmail！',
+          'ask-sender-placeholder': '您的 Email 或稱呼（選填，方便回覆）',
+          'ask-msg-placeholder': '輸入您想問的問題...',
+          'ask-footer-left': '直達 Gmail 信箱',
+          'ask-footer-right': '已預留 Telegram 接口',
+          'ask-sending': '正在傳送至 Gmail...',
+          'ask-sent': '已成功送出！感謝您的提問，訊息已寄至 Myron 的 Gmail，我會盡快回覆您。',
+          'ask-err': '目前無法自動送出，請點此改用信箱寄送：',
           'ai-cat5-tag': '每週 AI 八卦 · 產業內幕',
           'ai-freq-gossip': '每週 · 內幕',
           'ai-cat5-title': '矽谷頂尖 AI 實驗室爆高薪挖角戰，新創估值飆破數十億美元',
@@ -1142,6 +1234,7 @@
           'nav-experience': '经历',
           'nav-research': '研究',
           'nav-kinmen': '金门单车挑战者招募中 &rarr;',
+          'nav-xmas': '圣诞树摄影赛',
           'ai-badge': 'AI 情报站',
           'ai-sync': '08:00 TST',
           'ai-title': '每日 / 每周 AI 新闻精选',
@@ -1178,6 +1271,18 @@
           'linebot-title': 'What\'s UP! 长庚大小事',
           'linebot-desc': '长庚多语校园知识 LINE Bot 提案：专为外籍学生打造，每日自动爬取校方公告建构自我更新 RAG 知识库与 Human-in-the-loop 验证机制。',
           'linebot-link': '阅读提案全文',
+          'views-label': '浏览人次',
+          'footer-views-prefix': '累计来访人次：',
+          'ask-badge': 'Ask Me 提问箱',
+          'ask-status': '即时寄至 Gmail',
+          'ask-greeting': '哈啰！有任何问题或合作想法吗？留言会即时寄到我的 Gmail！',
+          'ask-sender-placeholder': '您的 Email 或称呼（选填，方便回复）',
+          'ask-msg-placeholder': '输入您想问的问题...',
+          'ask-footer-left': '直达 Gmail 邮箱',
+          'ask-footer-right': '已预留 Telegram 接口',
+          'ask-sending': '正在传送至 Gmail...',
+          'ask-sent': '已成功送出！感谢您的提问，消息已寄至 Myron 的 Gmail，我会尽快回复您。',
+          'ask-err': '目前无法自动送出，请点此改用邮箱寄送：',
           'ai-cat5-tag': '每周 AI 八卦 · 产业内幕',
           'ai-freq-gossip': '每周 · 内幕',
           'ai-cat5-title': '硅谷顶尖 AI 实验室爆高薪挖角战，新创估值飙破数十亿美元',
@@ -1257,6 +1362,7 @@
           'nav-experience': 'Expérience',
           'nav-research': 'Recherche',
           'nav-kinmen': 'Défi Vélo Kinmen &rarr;',
+          'nav-xmas': 'Concours Photo Noël',
           'ai-badge': 'VEILLE IA',
           'ai-sync': '08:00 TST',
           'ai-title': 'Actualités IA (Quotidien &amp; Hebdo)',
@@ -1293,6 +1399,18 @@
           'linebot-title': 'What\'s UP! Bot CGU',
           'linebot-desc': 'Bot LINE multilingue auto-actualisé pour l\'Université Chang Gung : exploration quotidienne des annonces via RAG avec boucle de rétroaction humaine.',
           'linebot-link': 'Consulter le Projet',
+          'views-label': 'Vues',
+          'footer-views-prefix': 'Visites totales :',
+          'ask-badge': 'Ask Me',
+          'ask-status': 'Gmail Direct',
+          'ask-greeting': 'Bonjour ! Posez votre question ici—elle ira directement sur mon Gmail.',
+          'ask-sender-placeholder': 'Votre e-mail ou nom (optionnel)',
+          'ask-msg-placeholder': 'Posez votre question...',
+          'ask-footer-left': 'Direct vers Gmail',
+          'ask-footer-right': 'Prêt pour Telegram',
+          'ask-sending': 'Envoi vers Gmail...',
+          'ask-sent': 'Envoyé ! Merci pour votre message—Myron vous répondra très vite.',
+          'ask-err': 'Envoi impossible pour le moment. Envoyez un e-mail directement :',
           'ai-cat5-tag': 'Coulisses Silicon Valley',
           'ai-freq-gossip': 'Hebdo · Confidentiel',
           'ai-cat5-title': 'La guerre des talents s\'intensifie entre les laboratoires d\'IA de pointe face à des valorisations records',
@@ -1411,6 +1529,10 @@
           const k = el.getAttribute('data-i18n');
           if (dict[k]) el.innerHTML = dict[k];
         });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (dict[k]) el.setAttribute('placeholder', dict[k]);
+        });
         const btnText = document.getElementById('lang-btn-text');
         if (btnText && dict.btn) btnText.innerText = dict.btn;
         renderPod();
@@ -1432,6 +1554,158 @@
           renderPod();
         })
         .catch(() => {});
+
+      // 7. Live Portfolio Visitor / Review Counter (CountAPI + sessionStorage dedup)
+      const COUNTER_KEY = 'myron_huang_portfolio_m1461035_views';
+      const SESSION_HIT_FLAG = 'myron_portfolio_counted_v1';
+      const updateCounterUI = (val) => {
+        const formatted = Number(val).toLocaleString();
+        document.querySelectorAll('.visitor-count-num').forEach(el => {
+          el.textContent = formatted;
+        });
+      };
+      const initVisitorCounter = async () => {
+        const alreadyCounted = sessionStorage.getItem(SESSION_HIT_FLAG);
+        const action = alreadyCounted ? 'get' : 'hit';
+        try {
+          const res = await fetch(`https://countapi.mileshilliard.com/api/v1/${action}/${COUNTER_KEY}`);
+          if (!res.ok) throw new Error('Counter HTTP ' + res.status);
+          const data = await res.json();
+          if (data && typeof data.value !== 'undefined') {
+            sessionStorage.setItem(SESSION_HIT_FLAG, '1');
+            localStorage.setItem('myron_last_view_count', String(data.value));
+            updateCounterUI(data.value);
+          }
+        } catch (err) {
+          const cached = localStorage.getItem('myron_last_view_count');
+          if (cached) updateCounterUI(cached);
+        }
+      };
+      initVisitorCounter();
+
+      // 8. Ask Me Interactive Chat Box (Default: Gmail via FormSubmit AJAX + Telegram-Ready Hook)
+      const ASK_ME_CONFIG = {
+        gmailEndpoint: 'https://formsubmit.co/ajax/fttmp66@gmail.com',
+        gmailAddress: 'fttmp66@gmail.com',
+        // Plug-and-play Telegram Relay (paste a Cloudflare Worker / Google Apps Script webhook URL here to keep Bot Token secret)
+        telegramWebhookUrl: '',
+        // Optional direct Telegram Bot API (only fill if you accept public token visibility)
+        telegramBotToken: '',
+        telegramChatId: ''
+      };
+
+      const askForm = document.getElementById('ask-me-form');
+      const askSenderInput = document.getElementById('ask-sender-input');
+      const askMsgInput = document.getElementById('ask-msg-input');
+      const askChatLog = document.getElementById('ask-chat-log');
+      const askSendBtn = document.getElementById('ask-send-btn');
+
+      const escapeHtml = (str) => str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+
+      const appendChatBubble = (role, htmlContent) => {
+        if (!askChatLog) return null;
+        const wrapper = document.createElement('div');
+        if (role === 'user') {
+          wrapper.className = 'flex justify-end';
+          wrapper.innerHTML = `<div class="bg-[#0284C7] text-white rounded-xl rounded-tr-sm px-2.5 py-1.5 max-w-[88%] leading-snug break-words shadow-xs">${htmlContent}</div>`;
+        } else {
+          wrapper.className = 'flex items-start gap-2';
+          wrapper.innerHTML = `
+            <span class="w-5 h-5 rounded-full bg-[#1E3A8A] text-white font-mono text-[9px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">MH</span>
+            <div class="bg-white border border-slate-200/80 text-[#374151] rounded-xl rounded-tl-sm px-2.5 py-1.5 leading-snug break-words shadow-[0_1px_2px_rgba(0,0,0,0.03)]">${htmlContent}</div>
+          `;
+        }
+        askChatLog.appendChild(wrapper);
+        askChatLog.scrollTop = askChatLog.scrollHeight;
+        return wrapper;
+      };
+
+      if (askMsgInput && askForm) {
+        askMsgInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            askForm.requestSubmit();
+          }
+        });
+
+        askForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = askMsgInput.value.trim();
+          if (!msg) return;
+
+          const sender = askSenderInput ? askSenderInput.value.trim() : '';
+          const dict = i18n[lang] || i18n['en'];
+          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender);
+
+          appendChatBubble('user', escapeHtml(msg));
+          askMsgInput.value = '';
+          if (askSendBtn) askSendBtn.disabled = true;
+
+          const statusBubble = appendChatBubble('bot', `<span class="text-slate-400 italic">${escapeHtml(dict['ask-sending'] || 'Sending...')}</span>`);
+
+          const tasks = [];
+
+          // Channel 1: Gmail via FormSubmit AJAX
+          const gmailPayload = {
+            name: sender || 'Portfolio Visitor',
+            email: isEmail ? sender : 'visitor@myron-huang-portfolio.github.io',
+            _subject: `[Portfolio Ask Me] New Question${sender ? ' from ' + sender : ''}`,
+            _template: 'table',
+            _captcha: 'false',
+            message: msg,
+            page: window.location.href,
+            time: new Date().toLocaleString()
+          };
+          if (isEmail) gmailPayload._replyto = sender;
+
+          tasks.push(
+            fetch(ASK_ME_CONFIG.gmailEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(gmailPayload)
+            }).then(async (r) => {
+              if (!r.ok) throw new Error('Gmail HTTP ' + r.status);
+              return r.json();
+            })
+          );
+
+          // Channel 2 (Optional): Telegram Webhook Relay or Direct Bot API
+          if (ASK_ME_CONFIG.telegramWebhookUrl) {
+            tasks.push(
+              fetch(ASK_ME_CONFIG.telegramWebhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sender: sender || 'Visitor', message: msg, page: window.location.href })
+              })
+            );
+          } else if (ASK_ME_CONFIG.telegramBotToken && ASK_ME_CONFIG.telegramChatId) {
+            const tgText = `💬 Portfolio Ask Me\nFrom: ${sender || 'Visitor'}\nMessage:\n${msg}`;
+            tasks.push(
+              fetch(`https://api.telegram.org/bot${ASK_ME_CONFIG.telegramBotToken}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: ASK_ME_CONFIG.telegramChatId, text: tgText })
+              })
+            );
+          }
+
+          const results = await Promise.allSettled(tasks);
+          const anySuccess = results.some(r => r.status === 'fulfilled');
+
+          if (statusBubble) statusBubble.remove();
+
+          if (anySuccess) {
+            appendChatBubble('bot', escapeHtml(dict['ask-sent'] || 'Sent! Thanks for your question.'));
+          } else {
+            const mailtoUrl = `mailto:${ASK_ME_CONFIG.gmailAddress}?subject=${encodeURIComponent('[Portfolio Ask Me] Question')}&body=${encodeURIComponent(msg + (sender ? '\n\nFrom: ' + sender : ''))}`;
+            appendChatBubble('bot', `${escapeHtml(dict['ask-err'] || 'Could not send right now. Email directly:')} <a href="${mailtoUrl}" class="underline font-bold text-[#0284C7]">${ASK_ME_CONFIG.gmailAddress}</a>`);
+          }
+
+          if (askSendBtn) askSendBtn.disabled = false;
+        });
+      }
     });
   </script>
 </body>

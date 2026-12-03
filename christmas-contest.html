@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>長庚校園聖誕樹攝影比賽 | CGU Christmas Tree Photo Contest</title>
+  <meta name="description" content="長庚大學管理大樓 2 樓平台聖誕樹攝影比賽：第一名 NT$600、第二名 NT$300、AI 創意獎 NT$200 × 3 名。歡迎手機、相機與 AI 創作者線上報名上傳作品！">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #111827;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .festive-hero {
+      background: radial-gradient(circle at 85% 20%, rgba(251, 191, 36, 0.22) 0%, transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(220, 38, 38, 0.22) 0%, transparent 45%),
+                  linear-gradient(135deg, #062C22 0%, #0B4635 55%, #123B2F 100%);
+    }
+
+    .prize-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .prize-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -8px rgba(6, 44, 34, 0.12);
+    }
+
+    .drop-zone {
+      border: 2px dashed #CBD5E1;
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over {
+      border-color: #059669;
+      background-color: #ECFDF5;
+    }
+
+    .cat-option input:checked + .cat-card {
+      border-color: #059669;
+      background-color: #ECFDF5;
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.2);
+    }
+    .cat-option input:checked + .cat-card.cat-ai {
+      border-color: #7C3AED;
+      background-color: #F5F3FF;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="index.html"
+         class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors group">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5 text-[#1E3A8A] group-hover:-translate-x-0.5 transition-transform"></i>
+        <span data-i18n="nav-back">返回作品集</span>
+      </a>
+
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#062C22]">
+        <span>🎄</span>
+        <span class="hidden sm:inline" data-i18n="nav-title">長庚校園聖誕樹攝影比賽</span>
+        <span class="sm:hidden" data-i18n="nav-title-short">聖誕樹攝影賽</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="christmas-gallery.html"
+           class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition-colors">
+          <span>🖼️</span>
+          <span data-i18n="nav-gallery">作品展示牆</span>
+        </a>
+        <button id="lang-toggle-btn" type="button"
+                class="h-8 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-mono font-bold text-slate-700 transition-colors cursor-pointer">
+          <span id="lang-btn-text">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8">
+
+    <!-- 1. FESTIVE HERO BANNER -->
+    <section class="festive-hero text-white rounded-2xl p-6 sm:p-10 shadow-xl border border-emerald-700/60 relative overflow-hidden">
+      <div class="relative z-10 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 font-mono text-[11px] font-bold tracking-wider uppercase">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span data-i18n="hero-badge">CGU CAMPUS PHOTO CONTEST</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/25 text-red-100 border border-red-300/40 text-[11px] font-bold">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span data-i18n="hero-loc">拍攝地點：管理大樓 2 樓平台聖誕樹</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/40 font-mono text-[11px] font-bold">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span data-i18n="hero-deadline">截止：12/26 00:00</span>
+          </span>
+        </div>
+
+        <div class="space-y-2.5">
+          <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-black tracking-tight leading-tight" data-i18n="hero-title">
+            長庚校園聖誕樹攝影比賽 🎄
+          </h1>
+          <p class="text-sm sm:text-base text-emerald-100/90 max-w-2xl leading-relaxed" data-i18n="hero-sub">
+            捕捉長庚大學管理大樓 2 樓平台聖誕樹最動人的光影瞬間！不論是手機隨手拍、專業相機構圖，或是以聖誕樹原圖結合 AI 創意揮灑，都歡迎踴躍投稿角逐現金獎勵。
+          </p>
+        </div>
+
+        <!-- Prize Pool Bar + CTA -->
+        <div class="bg-white/10 backdrop-blur-sm border border-amber-300/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="px-3.5 py-2 rounded-lg bg-amber-400 text-[#062C22] font-mono font-black text-base sm:text-lg flex-shrink-0 shadow-sm">
+              NT$ 1,500
+            </div>
+            <div>
+              <div class="text-sm sm:text-base font-extrabold text-white" data-i18n="hero-pool-title">總獎金池 · 共 5 位得獎名額</div>
+              <div class="text-xs text-emerald-100/80 mt-0.5" data-i18n="hero-pool-desc">
+                第一名 NT$600 × 1 · 第二名 NT$300 × 1 · AI 創意獎 NT$200 × 3
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+            <a href="christmas-gallery.html"
+               class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs sm:text-sm transition-all">
+              <i data-lucide="images" class="w-4 h-4 text-amber-300"></i>
+              <span data-i18n="hero-gallery-cta">查看作品展示牆</span>
+            </a>
+            <a href="#submit-section"
+               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#062C22] font-extrabold text-xs sm:text-sm shadow-md transition-all">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span data-i18n="hero-cta">立即投稿上傳作品</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1.5 IMPORTANT SCHEDULE TIMELINE -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1 shadow-xs">
+        <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-red-600 flex items-center gap-1">
+          <i data-lucide="calendar-x" class="w-3 h-3"></i>
+          <span data-i18n="sch1-label">投稿截止</span>
+        </div>
+        <div class="text-base sm:text-lg font-black font-mono text-[#111827]">12/26 00:00</div>
+        <p class="text-[11px] text-slate-500" data-i18n="sch1-desc">逾時恕不受理</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1 shadow-xs">
+        <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700 flex items-center gap-1">
+          <i data-lucide="trophy" class="w-3 h-3"></i>
+          <span data-i18n="sch2-label">結果公布</span>
+        </div>
+        <div class="text-base sm:text-lg font-black font-mono text-[#111827]">12/26 12:00</div>
+        <p class="text-[11px] text-slate-500" data-i18n="sch2-desc">中午公開名次與作品</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1 shadow-xs">
+        <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1">
+          <i data-lucide="mail-check" class="w-3 h-3"></i>
+          <span data-i18n="sch3-label">提供匯款資訊</span>
+        </div>
+        <div class="text-base sm:text-lg font-black font-mono text-[#111827]">12/27 12:00</div>
+        <p class="text-[11px] text-slate-500" data-i18n="sch3-desc">得獎人須於此時前提供</p>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1 shadow-xs">
+        <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1">
+          <i data-lucide="landmark" class="w-3 h-3"></i>
+          <span data-i18n="sch4-label">獎金匯款完畢</span>
+        </div>
+        <div class="text-base sm:text-lg font-black font-mono text-[#111827]">12/27 17:00</div>
+        <p class="text-[11px] text-slate-500" data-i18n="sch4-desc">前轉帳予得獎者本人</p>
+      </div>
+    </section>
+
+    <!-- 2. PRIZES & AWARDS -->
+    <section class="space-y-4">
+      <div class="flex items-end justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="font-mono text-xs font-bold tracking-widest text-emerald-700 uppercase">01 / Prizes</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-0.5" data-i18n="prizes-heading">比賽獎勵辦法</h2>
+        </div>
+        <span class="font-mono text-xs text-slate-500" data-i18n="prizes-sub">Bank Transfer · 匯款發放（禁止轉讓）</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- 1st Place -->
+        <div class="prize-card rounded-xl p-5 border-t-4 border-t-amber-400 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-mono text-[11px] font-bold">
+                🥇 <span data-i18n="p1-badge">第一名 · 1 位</span>
+              </span>
+              <span class="text-[11px] font-mono text-slate-400" data-i18n="p-photo-cat">一般攝影組</span>
+            </div>
+            <div class="text-3xl font-black font-mono text-[#111827] pt-1">NT$ 600</div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="p1-desc">
+              手機、相機攝影皆可參賽。允許手動調色，但修圖須附上手動調整資訊，<strong>禁用 AI 後製修圖</strong>。
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] font-mono text-amber-700 font-semibold flex items-center gap-1.5">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <span data-i18n="p-no-ai">純攝影 · 禁用 AI 修圖</span>
+          </div>
+        </div>
+
+        <!-- 2nd Place -->
+        <div class="prize-card rounded-xl p-5 border-t-4 border-t-slate-400 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 font-mono text-[11px] font-bold">
+                🥈 <span data-i18n="p2-badge">第二名 · 1 位</span>
+              </span>
+              <span class="text-[11px] font-mono text-slate-400" data-i18n="p-photo-cat">一般攝影組</span>
+            </div>
+            <div class="text-3xl font-black font-mono text-[#111827] pt-1">NT$ 300</div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="p2-desc">
+              手機、相機攝影皆可參賽。允許手動調色，但修圖須附上手動調整資訊，<strong>禁用 AI 後製修圖</strong>。
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] font-mono text-slate-600 font-semibold flex items-center gap-1.5">
+            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            <span data-i18n="p-no-ai">純攝影 · 禁用 AI 修圖</span>
+          </div>
+        </div>
+
+        <!-- AI Award -->
+        <div class="prize-card rounded-xl p-5 border-t-4 border-t-purple-500 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200 font-mono text-[11px] font-bold">
+                ✨ <span data-i18n="p3-badge">AI 獎 · 3 位</span>
+              </span>
+              <span class="text-[11px] font-mono text-purple-500" data-i18n="p-ai-cat">AI 創意獎組</span>
+            </div>
+            <div class="text-3xl font-black font-mono text-[#111827] pt-1">NT$ 200 <span class="text-sm font-bold text-slate-400">/ 位</span></div>
+            <p class="text-xs text-slate-600 leading-relaxed" data-i18n="p3-desc">
+              <strong>限「管理大樓 2 樓聖誕樹原圖 + AI」</strong>進行二次創作、風格轉換或後製合成（建議一併附上原圖）。
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-[11px] font-mono text-purple-700 font-semibold flex items-center gap-1.5">
+            <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+            <span data-i18n="p-with-ai">原圖基底 + AI 創意加成</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OFFICIAL RULES -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 space-y-4 shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+          <i data-lucide="scroll-text" class="w-4 h-4"></i>
+        </span>
+        <div>
+          <span class="font-mono text-[10px] font-bold tracking-widest text-emerald-700 uppercase">02 / Rules</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#111827]" data-i18n="rules-heading">活動規則與評選說明</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+          <h3 class="font-bold text-[#111827] flex items-center gap-1.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-red-600"></i>
+            <span data-i18n="rule1-title">拍攝主題限定</span>
+          </h3>
+          <p class="text-slate-600 leading-relaxed" data-i18n="rule1-desc">
+            參賽作品主體須為<strong>「長庚大學管理大樓 2 樓平台的聖誕樹」</strong>，不限白天或夜間光影角度。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+          <h3 class="font-bold text-[#111827] flex items-center gap-1.5">
+            <i data-lucide="sliders" class="w-4 h-4 text-emerald-600"></i>
+            <span data-i18n="rule2-title">第一、二名（一般攝影組）規定</span>
+          </h3>
+          <p class="text-slate-600 leading-relaxed" data-i18n="rule2-desc">
+            手機、相機攝影皆可。若有進行基本調色或裁切，<strong>必須於表單附上手動調整資訊</strong>（例如曝光、對比、色溫等）；<strong>禁止使用 AI 後製修圖、AI 消除或生成元素參賽</strong>。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-100 space-y-2 md:col-span-2">
+          <h3 class="font-bold text-purple-950 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-purple-600"></i>
+            <span data-i18n="rule3-title">AI 獎（3 名）專屬規定</span>
+          </h3>
+          <p class="text-purple-900/80 leading-relaxed" data-i18n="rule3-desc">
+            須以自己拍攝的「管理大樓 2 樓平台聖誕樹原圖」為基礎，再搭配 AI 進行修圖、風格轉譯或創意延伸（不可純文生圖憑空生成）。上傳時請說明使用的 AI 工具，並建議一併附上原圖供評審確認。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2 md:col-span-2">
+          <h3 class="font-bold text-amber-950 flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-4 h-4 text-amber-700"></i>
+            <span data-i18n="rule4-title">作品公開展示與授權聲明</span>
+          </h3>
+          <p class="text-amber-950/85 leading-relaxed" data-i18n="rule4-desc">
+            比賽結束後會將參賽作品公開於本參賽網址。報名參加的作品視同授權予官方使用於公開得獎與往後繼續沿辦比賽的資料紀錄，並可能為主辦人宣傳主辦比賽之過程分享細節；<strong>但不為主辦人之著作權，主辦人亦絕不利用其參與任何攝影相關比賽之使用</strong>。
+          </p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-2 md:col-span-2">
+          <h3 class="font-bold text-emerald-950 flex items-center gap-1.5">
+            <i data-lucide="landmark" class="w-4 h-4 text-emerald-700"></i>
+            <span data-i18n="rule5-title">得獎獎金發放方式</span>
+          </h3>
+          <p class="text-emerald-950/85 leading-relaxed" data-i18n="rule5-desc">
+            比賽將於 <strong>12/26 00:00</strong> 截止收件，結果於 <strong>12/26 中午 12:00</strong> 公布。公布名次後由主辦人透過得獎者報名時提供之聯繫方式索取匯款帳號，得獎人須於 <strong>12/27 12:00 前</strong>提供匯款資訊，款項將於 <strong>12/27 17:00 前</strong>轉帳予得獎者本人，<strong>禁止轉讓</strong>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUBMISSION & UPLOAD FORM -->
+    <section id="submit-section" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm space-y-6 scroll-mt-20">
+      <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold tracking-widest text-emerald-700 uppercase">03 / Submit Entry</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-0.5" data-i18n="form-heading">參賽報名與作品上傳</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 w-fit">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span data-i18n="form-direct">表單與作品將直接送達主辦方信箱</span>
+        </span>
+      </div>
+
+      <!-- Success Receipt Panel (Hidden until submitted) -->
+      <div id="submit-success-panel" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center shadow-sm">
+          <i data-lucide="check" class="w-6 h-6"></i>
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-lg font-extrabold text-emerald-950" data-i18n="success-title">投稿成功！已收到您的參賽作品 🎄</h3>
+          <p id="success-summary" class="text-xs sm:text-sm text-emerald-800"></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <a href="christmas-gallery.html"
+             class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#0B4635] hover:bg-[#062C22] text-white text-xs font-extrabold shadow-sm transition-colors">
+            <i data-lucide="images" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span data-i18n="success-view-gallery">前往參賽作品展示牆 &rarr;</span>
+          </a>
+          <button id="submit-another-btn" type="button"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition-colors cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span data-i18n="success-again">再上傳另一件作品</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Contest Form -->
+      <form id="contest-form" class="space-y-6" enctype="multipart/form-data">
+
+        <!-- Step A: Category Selection -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+            <span data-i18n="f-cat-label">1. 選擇參賽組別</span> <span class="text-red-500">*</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cat-option cursor-pointer">
+              <input type="radio" name="category" value="一般攝影組 (角逐第一名 NT$600 / 第二名 NT$300 - 禁用AI修圖)" class="sr-only" checked>
+              <div class="cat-card rounded-xl border-2 border-slate-200 p-4 space-y-1 transition-all h-full">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm text-[#111827]" data-i18n="f-cat-photo-title">📷 一般攝影組（第一、二名）</span>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">NT$600 / 300</span>
+                </div>
+                <p class="text-xs text-slate-500 leading-snug" data-i18n="f-cat-photo-desc">
+                  手機或相機皆可；修圖須附手動調整資訊，禁用 AI 後製修圖。
+                </p>
+              </div>
+            </label>
+
+            <label class="cat-option cursor-pointer">
+              <input type="radio" name="category" value="AI創意獎組 (角逐 AI 獎 NT$200 x 3 - 限聖誕樹原圖+AI)" class="sr-only">
+              <div class="cat-card cat-ai rounded-xl border-2 border-slate-200 p-4 space-y-1 transition-all h-full">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-sm text-[#111827]" data-i18n="f-cat-ai-title">✨ AI 創意獎組（3 位名額）</span>
+                  <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800">NT$200 × 3</span>
+                </div>
+                <p class="text-xs text-slate-500 leading-snug" data-i18n="f-cat-ai-desc">
+                  限管理大樓 2 樓聖誕樹原圖 + AI 創作，建議附上原圖佐證。
+                </p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step B: Participant Info -->
+        <div class="space-y-3">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700" data-i18n="f-info-heading">
+            2. 參賽者基本資料
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="f-name" class="block text-xs font-bold text-slate-700">
+                <span data-i18n="f-name">參加姓名 + 學號</span> <span class="text-red-500">*</span>
+              </label>
+              <input id="f-name" name="participant_name_id" type="text" required
+                     class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+                     placeholder="例如：王小明 M1234567" data-i18n-placeholder="f-name-ph">
+            </div>
+
+            <div class="space-y-1">
+              <label for="f-contact" class="block text-xs font-bold text-slate-700">
+                <span data-i18n="f-contact">聯絡方式（提供可以聯絡到本人的方式）</span> <span class="text-red-500">*</span>
+              </label>
+              <input id="f-contact" name="contact_info" type="text" required
+                     class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+                     placeholder="例如：Email、LINE ID、IG 或手機號碼" data-i18n-placeholder="f-contact-ph">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step C: Artwork Details -->
+        <div class="space-y-3">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700" data-i18n="f-work-heading">
+            3. 作品資訊與調整說明
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <label for="f-title" class="block text-xs font-bold text-slate-700">
+                <span data-i18n="f-title">作品名稱</span> <span class="text-red-500">*</span>
+              </label>
+              <input id="f-title" name="artwork_title" type="text" required
+                     class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+                     placeholder="為您的聖誕樹作品取個名字" data-i18n-placeholder="f-title-ph">
+            </div>
+
+            <div class="space-y-1">
+              <label for="f-device" class="block text-xs font-bold text-slate-700">
+                <span data-i18n="f-device">拍攝設備（手機型號或相機）</span> <span class="text-red-500">*</span>
+              </label>
+              <input id="f-device" name="shooting_device" type="text" required
+                     class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+                     placeholder="例如：iPhone 16 Pro / Sony A7C" data-i18n-placeholder="f-device-ph">
+            </div>
+          </div>
+
+          <!-- Conditional Field: Manual Editing Info (Standard Photo Category) -->
+          <div id="standard-fields" class="space-y-1.5">
+            <label for="f-edit-info" class="block text-xs font-bold text-slate-700">
+              <span data-i18n="f-edit-label">手動修圖調整資訊（若無修圖請填「原圖直出」）</span> <span class="text-red-500">*</span>
+            </label>
+            <textarea id="f-edit-info" name="manual_editing_info" rows="2" required
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+                      placeholder="例如：原圖直出無修圖；或使用 Lightroom 手動調整：曝光 +0.3、色溫 +400K、陰影 +20、裁切 4:3"
+                      data-i18n-placeholder="f-edit-ph"></textarea>
+          </div>
+
+          <!-- Conditional Field: AI Creation Info (AI Award Category) -->
+          <div id="ai-fields" class="hidden space-y-1.5">
+            <label for="f-ai-info" class="block text-xs font-bold text-purple-900">
+              <span data-i18n="f-ai-label">AI 工具與創作說明（原圖 + AI 編修方式）</span> <span class="text-red-500">*</span>
+            </label>
+            <textarea id="f-ai-info" name="ai_creation_info" rows="2"
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-purple-50/50 border border-purple-200 text-sm focus:outline-none focus:border-purple-600 focus:bg-white transition-colors"
+                      placeholder="例如：以管理大樓 2 樓聖誕樹原圖為底，使用 Gemini / Photoshop Generative Fill 加入雪景光影特效..."
+                      data-i18n-placeholder="f-ai-ph"></textarea>
+          </div>
+        </div>
+
+        <!-- Step D: File Upload -->
+        <div class="space-y-4">
+          <div class="text-xs font-mono font-bold uppercase tracking-wider text-slate-700" data-i18n="f-upload-heading">
+            4. 上傳參賽作品
+          </div>
+
+          <!-- Primary Artwork Upload -->
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700">
+              <span data-i18n="f-file-main-label">參賽作品圖檔（JPG / PNG / WebP）</span> <span class="text-red-500">*</span>
+            </label>
+            <div id="main-drop-zone"
+                 class="drop-zone rounded-xl p-5 bg-slate-50/80 text-center cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/30 relative">
+              <input id="f-file-main" type="file" accept="image/*" required class="sr-only">
+              <div id="main-upload-prompt" class="space-y-2 py-2">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center">
+                  <i data-lucide="image-plus" class="w-5 h-5"></i>
+                </div>
+                <div class="text-sm font-bold text-slate-800" data-i18n="f-drop-cta">點擊選擇圖片，或將作品拖曳至此處</div>
+                <div class="text-[11px] text-slate-500" data-i18n="f-drop-hint">支援手機／相機高畫質照片（超過 4MB 將自動進行高畫質最佳化以便順利傳送）</div>
+              </div>
+              <div id="main-preview-box" class="hidden space-y-2">
+                <img id="main-preview-img" src="" alt="Preview" class="max-h-64 rounded-lg mx-auto shadow-sm border border-slate-200 object-contain">
+                <div class="flex items-center justify-center gap-3 text-xs font-mono text-slate-600">
+                  <span id="main-file-meta"></span>
+                  <button id="main-file-clear" type="button" class="text-red-600 hover:underline font-bold cursor-pointer" data-i18n="f-change-file">更換圖片</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Original Photo Upload (Shown for AI Award Category) -->
+          <div id="original-upload-wrap" class="hidden space-y-1.5">
+            <label class="block text-xs font-bold text-purple-900">
+              <span data-i18n="f-file-orig-label">聖誕樹拍攝原圖上傳（AI 獎組建議附上，以驗證為管理大樓 2 樓原圖）</span>
+            </label>
+            <div id="orig-drop-zone"
+                 class="drop-zone rounded-xl p-4 bg-purple-50/40 text-center cursor-pointer hover:border-purple-500 relative">
+              <input id="f-file-orig" type="file" accept="image/*" class="sr-only">
+              <div id="orig-upload-prompt" class="space-y-1 py-1">
+                <div class="text-xs font-bold text-purple-900 inline-flex items-center gap-1.5">
+                  <i data-lucide="file-image" class="w-4 h-4 text-purple-600"></i>
+                  <span data-i18n="f-orig-cta">點擊上傳管理大樓 2 樓聖誕樹原圖（選填）</span>
+                </div>
+              </div>
+              <div id="orig-preview-box" class="hidden space-y-2">
+                <img id="orig-preview-img" src="" alt="Original Preview" class="max-h-44 rounded-lg mx-auto shadow-sm border border-purple-200 object-contain">
+                <div class="flex items-center justify-center gap-3 text-xs font-mono text-purple-700">
+                  <span id="orig-file-meta"></span>
+                  <button id="orig-file-clear" type="button" class="text-red-600 hover:underline font-bold cursor-pointer" data-i18n="f-change-file">更換圖片</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Cloud Backup Link -->
+          <div class="space-y-1">
+            <label for="f-cloud" class="block text-xs font-bold text-slate-600" data-i18n="f-cloud-label">
+              備用高畫質原檔連結（選填，如 Google Drive / iCloud 分享連結）
+            </label>
+            <input id="f-cloud" name="cloud_backup_link" type="url"
+                   class="w-full px-3.5 py-2 rounded-lg bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-emerald-600 focus:bg-white transition-colors"
+                   placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+
+        <!-- Step E: Rule Declaration Checkbox -->
+        <label class="flex items-start gap-2.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <input id="f-agree" type="checkbox" required class="mt-0.5 w-4 h-4 accent-emerald-700 rounded cursor-pointer">
+          <span id="agree-text" class="text-xs text-slate-700 leading-relaxed font-medium" data-i18n="f-agree-standard">
+            本人確認本作品拍攝於「長庚大學管理大樓 2 樓平台聖誕樹」，且遵守一般攝影組規範（未使用 AI 後製修圖，如有手動調色皆已據實填寫）。
+          </span>
+        </label>
+
+        <!-- Error Alert -->
+        <div id="submit-error-box" class="hidden rounded-xl bg-red-50 border border-red-200 p-3.5 text-xs text-red-800 space-y-1">
+          <div class="font-bold flex items-center gap-1.5">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-red-600"></i>
+            <span id="submit-error-text"></span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+          <p class="text-[11px] font-mono text-slate-400" data-i18n="f-privacy-note">
+            * 參賽資訊僅供本次長庚校園聖誕樹攝影比賽評選與頒獎通知使用。
+          </p>
+          <button id="contest-submit-btn" type="submit"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0B4635] hover:bg-[#062C22] disabled:opacity-50 text-white font-extrabold text-sm shadow-md transition-all cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span id="submit-btn-label" data-i18n="f-submit-btn">確認送出報名與作品</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4 pb-8 text-center text-xs font-mono text-slate-400 space-y-1">
+      <p>🎄 CGU Campus Christmas Tree Photo Contest · Hosted by Myron Huang</p>
+      <p>Chang Gung University · Management Building 2F Platform</p>
+    </footer>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // 1. Bilingual i18n (zh-TW default + EN)
+      const i18n = {
+        'zh-TW': {
+          'btn': 'EN',
+          'nav-back': '返回作品集',
+          'nav-gallery': '作品展示牆',
+          'nav-title': '長庚校園聖誕樹攝影比賽',
+          'nav-title-short': '聖誕樹攝影賽',
+          'hero-badge': 'CGU CAMPUS PHOTO CONTEST',
+          'hero-loc': '拍攝地點：管理大樓 2 樓平台聖誕樹',
+          'hero-deadline': '截止：12/26 00:00',
+          'sch1-label': '投稿截止',
+          'sch1-desc': '逾時恕不受理',
+          'sch2-label': '結果公布',
+          'sch2-desc': '中午公開名次與作品',
+          'sch3-label': '提供匯款資訊',
+          'sch3-desc': '得獎人須於此時前提供',
+          'sch4-label': '獎金匯款完畢',
+          'sch4-desc': '前轉帳予得獎者本人',
+          'hero-title': '長庚校園聖誕樹攝影比賽 🎄',
+          'hero-sub': '捕捉長庚大學管理大樓 2 樓平台聖誕樹最動人的光影瞬間！不論是手機隨手拍、專業相機構圖，或是以聖誕樹原圖結合 AI 創意揮灑，都歡迎踴躍投稿角逐現金獎勵。',
+          'hero-pool-title': '總獎金池 · 共 5 位得獎名額',
+          'hero-pool-desc': '第一名 NT$600 × 1 · 第二名 NT$300 × 1 · AI 創意獎 NT$200 × 3',
+          'hero-gallery-cta': '查看作品展示牆',
+          'hero-cta': '立即投稿上傳作品',
+          'prizes-heading': '比賽獎勵辦法',
+          'prizes-sub': 'Bank Transfer · 匯款發放（禁止轉讓）',
+          'p1-badge': '第一名 · 1 位',
+          'p2-badge': '第二名 · 1 位',
+          'p3-badge': 'AI 獎 · 3 位',
+          'p-photo-cat': '一般攝影組',
+          'p-ai-cat': 'AI 創意獎組',
+          'p1-desc': '手機、相機攝影皆可參賽。允許手動調色，但修圖須附上手動調整資訊，<strong>禁用 AI 後製修圖</strong>。',
+          'p2-desc': '手機、相機攝影皆可參賽。允許手動調色，但修圖須附上手動調整資訊，<strong>禁用 AI 後製修圖</strong>。',
+          'p3-desc': '<strong>限「管理大樓 2 樓聖誕樹原圖 + AI」</strong>進行二次創作、風格轉換或後製合成（建議一併附上原圖）。',
+          'p-no-ai': '純攝影 · 禁用 AI 修圖',
+          'p-with-ai': '原圖基底 + AI 創意加成',
+          'rules-heading': '活動規則與評選說明',
+          'rule1-title': '拍攝主題限定',
+          'rule1-desc': '參賽作品主體須為<strong>「長庚大學管理大樓 2 樓平台的聖誕樹」</strong>，不限白天或夜間光影角度。',
+          'rule2-title': '第一、二名（一般攝影組）規定',
+          'rule2-desc': '手機、相機攝影皆可。若有進行基本調色或裁切，<strong>必須於表單附上手動調整資訊</strong>（例如曝光、對比、色溫等）；<strong>禁止使用 AI 後製修圖、AI 消除或生成元素參賽</strong>。',
+          'rule3-title': 'AI 獎（3 名）專屬規定',
+          'rule3-desc': '須以自己拍攝的「管理大樓 2 樓平台聖誕樹原圖」為基礎，再搭配 AI 進行修圖、風格轉譯或創意延伸（不可純文生圖憑空生成）。上傳時請說明使用的 AI 工具，並建議一併附上原圖供評審確認。',
+          'rule4-title': '作品公開展示與授權聲明',
+          'rule4-desc': '比賽結束後會將參賽作品公開於本參賽網址。報名參加的作品視同授權予官方使用於公開得獎與往後繼續沿辦比賽的資料紀錄，並可能為主辦人宣傳主辦比賽之過程分享細節；<strong>但不為主辦人之著作權，主辦人亦絕不利用其參與任何攝影相關比賽之使用</strong>。',
+          'rule5-title': '得獎獎金發放方式與時程',
+          'rule5-desc': '比賽將於 <strong>12/26 00:00</strong> 截止收件，結果於 <strong>12/26 中午 12:00</strong> 公布。公布名次後由主辦人透過得獎者報名時提供之聯繫方式索取匯款帳號，得獎人須於 <strong>12/27 12:00 前</strong>提供匯款資訊，款項將於 <strong>12/27 17:00 前</strong>轉帳予得獎者本人，<strong>禁止轉讓</strong>。',
+          'form-heading': '參賽報名與作品上傳',
+          'form-direct': '表單與作品將直接送達主辦方信箱',
+          'success-title': '投稿成功！已收到您的參賽作品 🎄',
+          'success-view-gallery': '前往參賽作品展示牆 &rarr;',
+          'success-again': '再上傳另一件作品',
+          'f-cat-label': '1. 選擇參賽組別',
+          'f-cat-photo-title': '📷 一般攝影組（第一、二名）',
+          'f-cat-photo-desc': '手機或相機皆可；修圖須附手動調整資訊，禁用 AI 後製修圖。',
+          'f-cat-ai-title': '✨ AI 創意獎組（3 位名額）',
+          'f-cat-ai-desc': '限管理大樓 2 樓聖誕樹原圖 + AI 創作，建議附上原圖佐證。',
+          'f-info-heading': '2. 參賽者基本資料',
+          'f-name': '參加姓名 + 學號',
+          'f-name-ph': '例如：王小明 M1234567',
+          'f-contact': '聯絡方式（提供可以聯絡到本人的方式）',
+          'f-contact-ph': '例如：Email、LINE ID、IG 或手機號碼',
+          'f-work-heading': '3. 作品資訊與調整說明',
+          'f-title': '作品名稱',
+          'f-title-ph': '為您的聖誕樹作品取個名字',
+          'f-device': '拍攝設備（手機型號或相機）',
+          'f-device-ph': '例如：iPhone 16 Pro / Sony A7C',
+          'f-edit-label': '手動修圖調整資訊（若無修圖請填「原圖直出」）',
+          'f-edit-ph': '例如：原圖直出無修圖；或使用 Lightroom 手動調整：曝光 +0.3、色溫 +400K、陰影 +20',
+          'f-ai-label': 'AI 工具與創作說明（原圖 + AI 編修方式）',
+          'f-ai-ph': '例如：以管理大樓 2 樓聖誕樹原圖為底，使用 Gemini / Photoshop AI 加入雪景光影特效...',
+          'f-upload-heading': '4. 上傳參賽作品',
+          'f-file-main-label': '參賽作品圖檔（JPG / PNG / WebP）',
+          'f-drop-cta': '點擊選擇圖片，或將作品拖曳至此處',
+          'f-drop-hint': '支援手機／相機高畫質照片（超過 4MB 將自動進行高畫質最佳化以便順利傳送）',
+          'f-change-file': '更換圖片',
+          'f-file-orig-label': '聖誕樹拍攝原圖上傳（AI 獎組建議附上，以驗證為管理大樓 2 樓原圖）',
+          'f-orig-cta': '點擊上傳管理大樓 2 樓聖誕樹原圖（選填）',
+          'f-cloud-label': '備用高畫質原檔連結（選填，如 Google Drive / iCloud 分享連結）',
+          'f-agree-standard': '本人確認本作品拍攝於「長庚大學管理大樓 2 樓平台聖誕樹」，遵守一般攝影組規範（禁用 AI 後製修圖），並同意比賽結束後公開於本參賽網址及依上方授權聲明使用（著作權仍歸屬本人）。',
+          'f-agree-ai': '本人確認本作品係以「長庚大學管理大樓 2 樓平台聖誕樹原圖」結合 AI 創作，並同意比賽結束後公開於本參賽網址及依上方授權聲明使用（著作權仍歸屬本人）。',
+          'f-privacy-note': '* 參賽資訊僅供本次長庚校園聖誕樹攝影比賽評選與頒獎通知使用。',
+          'f-submit-btn': '確認送出報名與作品',
+          'f-submitting': '正在上傳作品並送出報名...'
+        },
+        'en': {
+          'btn': '繁中',
+          'nav-back': 'Back to Portfolio',
+          'nav-gallery': 'Entry Gallery',
+          'nav-title': 'CGU Christmas Tree Photo Contest',
+          'nav-title-short': 'CGU Photo Contest',
+          'hero-badge': 'CGU CAMPUS PHOTO CONTEST',
+          'hero-loc': 'Subject: Christmas Tree at Management Bldg 2F Platform',
+          'hero-deadline': 'Deadline: Dec 26, 00:00',
+          'sch1-label': 'Submission Deadline',
+          'sch1-desc': 'Entries close at midnight',
+          'sch2-label': 'Results Announced',
+          'sch2-desc': 'Winners & gallery published',
+          'sch3-label': 'Bank Info Due',
+          'sch3-desc': 'Winners submit account info',
+          'sch4-label': 'Prizes Transferred',
+          'sch4-desc': 'Direct transfer to winners',
+          'hero-title': 'CGU Christmas Tree Photo Contest 🎄',
+          'hero-sub': 'Capture the festive glow of the Christmas tree on the 2F platform of CGU Management Building! Smartphone shots, DSLR photography, and Original Photo + AI creations are all welcome.',
+          'hero-pool-title': 'Total Prize Pool · 5 Winners',
+          'hero-pool-desc': '1st Prize NT$600 × 1 · 2nd Prize NT$300 × 1 · AI Award NT$200 × 3',
+          'hero-gallery-cta': 'View Entry Gallery',
+          'hero-cta': 'Submit Your Photo Now',
+          'prizes-heading': 'Prizes & Awards',
+          'prizes-sub': 'Bank Transfer · Non-transferable',
+          'p1-badge': '1st Prize · 1 Winner',
+          'p2-badge': '2nd Prize · 1 Winner',
+          'p3-badge': 'AI Award · 3 Winners',
+          'p-photo-cat': 'Photography',
+          'p-ai-cat': 'AI Creativity',
+          'p1-desc': 'Phone or camera welcome. Manual edits require adjustment details. <strong>No AI retouching allowed</strong>.',
+          'p2-desc': 'Phone or camera welcome. Manual edits require adjustment details. <strong>No AI retouching allowed</strong>.',
+          'p3-desc': '<strong>Original 2F Christmas tree photo + AI</strong> editing/styling required (attaching the original photo is recommended).',
+          'p-no-ai': 'Pure Photo · No AI Edits',
+          'p-with-ai': 'Original Photo + AI',
+          'rules-heading': 'Contest Rules & Guidelines',
+          'rule1-title': 'Subject Requirement',
+          'rule1-desc': 'All entries must feature the <strong>Christmas tree on the 2F platform of CGU Management Building</strong>.',
+          'rule2-title': '1st & 2nd Prize (Standard Photography)',
+          'rule2-desc': 'Both smartphones and cameras are eligible. If manually edited, <strong>you must provide manual adjustment details</strong> (e.g., exposure, contrast, WB). <strong>AI retouching or generative edits are strictly prohibited</strong>.',
+          'rule3-title': 'AI Award (3 Winners)',
+          'rule3-desc': 'Must be created using your own original photo of the Management Bldg 2F Christmas tree enhanced with AI (pure text-to-image is not eligible). Please specify the AI tools used and optionally attach the original photo.',
+          'rule4-title': 'Public Showcase & Authorization Terms',
+          'rule4-desc': 'Submitted works will be publicly showcased on this contest webpage after the contest ends. By entering, you authorize the organizer to display winning entries, archive records for future editions, and share contest-organizing highlights. <strong>Copyright remains strictly with the original creator; the organizer claims no copyright and will never enter your work into any photography competition.</strong>',
+          'rule5-title': 'Schedule & Prize Disbursement',
+          'rule5-desc': 'Submissions close on <strong>Dec 26 at 00:00</strong>, and results will be announced on <strong>Dec 26 at 12:00 (noon)</strong>. The organizer will contact winners via their registration contact method; winners must provide bank account details by <strong>Dec 27, 12:00</strong>, and prizes will be transferred directly to the winner by <strong>Dec 27, 17:00. Prizes are strictly non-transferable.</strong>',
+          'form-heading': 'Contest Entry & Photo Upload',
+          'form-direct': 'Entries & photos are delivered directly to the host',
+          'success-title': 'Entry Submitted! We received your photo 🎄',
+          'success-view-gallery': 'View Entry Gallery &rarr;',
+          'success-again': 'Submit Another Entry',
+          'f-cat-label': '1. Select Category',
+          'f-cat-photo-title': '📷 Standard Photography (1st & 2nd)',
+          'f-cat-photo-desc': 'Phone or camera; manual edit details required; no AI edits.',
+          'f-cat-ai-title': '✨ AI Creativity Award (3 Winners)',
+          'f-cat-ai-desc': 'Original 2F Christmas tree photo + AI; attaching original recommended.',
+          'f-info-heading': '2. Participant Information',
+          'f-name': 'Name + Student ID',
+          'f-name-ph': 'e.g. Alex Chen M1234567',
+          'f-contact': 'Contact Info (how we can reach you)',
+          'f-contact-ph': 'e.g. Email, LINE ID, Instagram, or Mobile',
+          'f-work-heading': '3. Artwork Details',
+          'f-title': 'Artwork Title',
+          'f-title-ph': 'Give your photo a title',
+          'f-device': 'Camera / Phone Model',
+          'f-device-ph': 'e.g. iPhone 16 Pro / Sony A7C',
+          'f-edit-label': 'Manual Editing Details (enter "Unedited" if straight out of camera)',
+          'f-edit-ph': 'e.g. Unedited; or Lightroom: Exposure +0.3, Temp +400K, Shadows +20',
+          'f-ai-label': 'AI Tools & Creation Notes (Original Photo + AI process)',
+          'f-ai-ph': 'e.g. Started from original 2F tree photo, used Gemini / Photoshop AI for snowfall lighting...',
+          'f-upload-heading': '4. Upload Your Artwork',
+          'f-file-main-label': 'Contest Artwork Image (JPG / PNG / WebP)',
+          'f-drop-cta': 'Click to choose an image, or drag & drop here',
+          'f-drop-hint': 'High-res phone/camera photos supported (files >4MB are auto-optimized for fast delivery)',
+          'f-change-file': 'Change Image',
+          'f-file-orig-label': 'Original Christmas Tree Photo (recommended for AI Award verification)',
+          'f-orig-cta': 'Click to upload original 2F Christmas tree photo (optional)',
+          'f-cloud-label': 'Optional Cloud Drive Link (Google Drive / iCloud for full RAW/original)',
+          'f-agree-standard': 'I confirm this photo was taken of the CGU Management Bldg 2F Christmas tree without AI retouching, and I agree to the public showcase & authorization terms above (copyright remains mine).',
+          'f-agree-ai': 'I confirm this entry combines my original photo of the CGU Management Bldg 2F Christmas tree with AI, and I agree to the public showcase & authorization terms above (copyright remains mine).',
+          'f-privacy-note': '* Information is used solely for judging and prize notification of this campus contest.',
+          'f-submit-btn': 'Submit Entry & Upload Photo',
+          'f-submitting': 'Uploading artwork & submitting...'
+        }
+      };
+
+      let lang = 'zh-TW';
+      let isAiCategory = false;
+
+      const applyLang = (target) => {
+        lang = target;
+        const dict = i18n[target];
+        document.documentElement.setAttribute('lang', target === 'zh-TW' ? 'zh-Hant' : 'en');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (dict[k]) el.innerHTML = dict[k];
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const k = el.getAttribute('data-i18n-placeholder');
+          if (dict[k]) el.setAttribute('placeholder', dict[k]);
+        });
+        document.getElementById('lang-btn-text').innerText = dict.btn;
+        const agreeEl = document.getElementById('agree-text');
+        if (agreeEl) agreeEl.innerText = isAiCategory ? dict['f-agree-ai'] : dict['f-agree-standard'];
+      };
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        applyLang(lang === 'zh-TW' ? 'en' : 'zh-TW');
+      });
+
+      // 2. Dynamic Category Switching
+      const catRadios = document.querySelectorAll('input[name="category"]');
+      const stdFields = document.getElementById('standard-fields');
+      const aiFields = document.getElementById('ai-fields');
+      const origWrap = document.getElementById('original-upload-wrap');
+      const editInput = document.getElementById('f-edit-info');
+      const aiInput = document.getElementById('f-ai-info');
+
+      const updateCategoryUI = () => {
+        const checked = document.querySelector('input[name="category"]:checked');
+        isAiCategory = checked && checked.value.includes('AI創意獎');
+        if (isAiCategory) {
+          stdFields.classList.add('hidden');
+          aiFields.classList.remove('hidden');
+          origWrap.classList.remove('hidden');
+          editInput.required = false;
+          aiInput.required = true;
+        } else {
+          stdFields.classList.remove('hidden');
+          aiFields.classList.add('hidden');
+          origWrap.classList.add('hidden');
+          editInput.required = true;
+          aiInput.required = false;
+        }
+        const dict = i18n[lang];
+        document.getElementById('agree-text').innerText = isAiCategory ? dict['f-agree-ai'] : dict['f-agree-standard'];
+      };
+      catRadios.forEach(r => r.addEventListener('change', updateCategoryUI));
+
+      // 3. Client-side Smart Image Compression (if > 3.5MB, auto-optimize to crisp JPEG so FormSubmit never rejects)
+      const optimizeImageFile = (file, maxBytes = 3.5 * 1024 * 1024) => new Promise((resolve) => {
+        if (!file || file.size <= maxBytes || !file.type.startsWith('image/')) {
+          return resolve(file);
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 2200;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              const ratio = Math.min(maxDim / width, maxDim / height);
+              width = Math.round(width * ratio);
+              height = Math.round(height * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            canvas.toBlob((blob) => {
+              if (!blob) return resolve(file);
+              const baseName = file.name.replace(/\.[^.]+$/, '');
+              const newFile = new File([blob], `${baseName}_optimized.jpg`, { type: 'image/jpeg' });
+              resolve(newFile);
+            }, 'image/jpeg', 0.86);
+          };
+          img.onerror = () => resolve(file);
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve(file);
+        reader.readAsDataURL(file);
+      });
+
+      // 4. Drag & Drop + Preview Setup Helper
+      let selectedMainFile = null;
+      let selectedOrigFile = null;
+
+      const setupDropZone = (zoneId, inputId, promptId, previewBoxId, previewImgId, metaId, clearBtnId, onSelect) => {
+        const zone = document.getElementById(zoneId);
+        const input = document.getElementById(inputId);
+        const prompt = document.getElementById(promptId);
+        const previewBox = document.getElementById(previewBoxId);
+        const previewImg = document.getElementById(previewImgId);
+        const meta = document.getElementById(metaId);
+        const clearBtn = document.getElementById(clearBtnId);
+
+        const handleFile = (file) => {
+          if (!file || !file.type.startsWith('image/')) return;
+          onSelect(file);
+          const url = URL.createObjectURL(file);
+          previewImg.src = url;
+          const mb = (file.size / (1024 * 1024)).toFixed(2);
+          meta.textContent = `${file.name} (${mb} MB)`;
+          prompt.classList.add('hidden');
+          previewBox.classList.remove('hidden');
+        };
+
+        zone.addEventListener('click', (e) => {
+          if (e.target === clearBtn) return;
+          input.click();
+        });
+        input.addEventListener('change', () => {
+          if (input.files && input.files[0]) handleFile(input.files[0]);
+        });
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            const dt = new DataTransfer();
+            dt.items.add(e.dataTransfer.files[0]);
+            input.files = dt.files;
+            handleFile(e.dataTransfer.files[0]);
+          }
+        });
+        clearBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          input.value = '';
+          onSelect(null);
+          previewImg.src = '';
+          previewBox.classList.add('hidden');
+          prompt.classList.remove('hidden');
+        });
+      };
+
+      setupDropZone('main-drop-zone', 'f-file-main', 'main-upload-prompt', 'main-preview-box', 'main-preview-img', 'main-file-meta', 'main-file-clear', (f) => { selectedMainFile = f; });
+      setupDropZone('orig-drop-zone', 'f-file-orig', 'orig-upload-prompt', 'orig-preview-box', 'orig-preview-img', 'orig-file-meta', 'orig-file-clear', (f) => { selectedOrigFile = f; });
+
+      // 5. Form Submission via FormSubmit AJAX (multipart/form-data with binary attachments -> fttmp66@gmail.com)
+      const form = document.getElementById('contest-form');
+      const submitBtn = document.getElementById('contest-submit-btn');
+      const submitLabel = document.getElementById('submit-btn-label');
+      const errBox = document.getElementById('submit-error-box');
+      const errText = document.getElementById('submit-error-text');
+      const successPanel = document.getElementById('submit-success-panel');
+      const successSummary = document.getElementById('success-summary');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errBox.classList.add('hidden');
+
+        if (!selectedMainFile) {
+          errText.textContent = lang === 'zh-TW' ? '請選擇並上傳您的參賽作品圖片！' : 'Please upload your contest artwork image!';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const dict = i18n[lang];
+        submitBtn.disabled = true;
+        submitLabel.textContent = dict['f-submitting'];
+
+        try {
+          const formData = new FormData();
+          const categoryVal = document.querySelector('input[name="category"]:checked').value;
+          const nameVal = document.getElementById('f-name').value.trim();
+          const contactVal = document.getElementById('f-contact').value.trim();
+          const titleVal = document.getElementById('f-title').value.trim();
+          const deviceVal = document.getElementById('f-device').value.trim();
+          const cloudVal = document.getElementById('f-cloud').value.trim();
+          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
+
+          formData.append('_subject', `🎄 [長庚聖誕樹攝影比賽投稿] ${titleVal} - ${nameVal}`);
+          formData.append('_template', 'table');
+          formData.append('_captcha', 'false');
+          if (isEmail) formData.append('_replyto', contactVal);
+          formData.append('參賽組別 (Category)', categoryVal);
+          formData.append('參加姓名+學號 (Name + Student ID)', nameVal);
+          formData.append('聯絡方式 (Contact)', contactVal);
+          formData.append('作品名稱 (Artwork Title)', titleVal);
+          formData.append('拍攝設備 (Device)', deviceVal);
+
+          if (isAiCategory) {
+            formData.append('AI 工具與創作說明', aiInput.value.trim());
+          } else {
+            formData.append('手動修圖調整資訊 (禁用AI修圖)', editInput.value.trim());
+          }
+          if (cloudVal) formData.append('備用雲端連結', cloudVal);
+
+          // Optimize large phone photos before attaching
+          const finalMain = await optimizeImageFile(selectedMainFile);
+          formData.append('attachment', finalMain, finalMain.name);
+
+          if (isAiCategory && selectedOrigFile) {
+            const finalOrig = await optimizeImageFile(selectedOrigFile, 2.5 * 1024 * 1024);
+            formData.append('original_photo_attachment', finalOrig, finalOrig.name);
+          }
+
+          const res = await fetch('https://formsubmit.co/ajax/fttmp66@gmail.com', {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const json = await res.json();
+          if (json.success === 'false' || json.success === false) {
+            throw new Error(json.message || 'Submission rejected');
+          }
+
+          // Save lightweight thumbnail locally so contestant can immediately preview their card in christmas-gallery.html
+          try {
+            const thumbDataUrl = await new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                  const maxDim = 800;
+                  let { width, height } = img;
+                  if (width > maxDim || height > maxDim) {
+                    const r = Math.min(maxDim / width, maxDim / height);
+                    width = Math.round(width * r);
+                    height = Math.round(height * r);
+                  }
+                  const c = document.createElement('canvas');
+                  c.width = width; c.height = height;
+                  c.getContext('2d').drawImage(img, 0, 0, width, height);
+                  resolve(c.toDataURL('image/jpeg', 0.8));
+                };
+                img.onerror = () => resolve('');
+                img.src = ev.target.result;
+              };
+              reader.onerror = () => resolve('');
+              reader.readAsDataURL(finalMain);
+            });
+            if (thumbDataUrl) {
+              const existing = JSON.parse(localStorage.getItem('cgu_xmas_local_entries') || '[]');
+              // Display author name cleanly (strip trailing student ID if separated by space, or keep as entered)
+              const displayAuthor = nameVal.split(/\s+/)[0] || nameVal;
+              existing.unshift({
+                title: titleVal,
+                author: displayAuthor,
+                category: isAiCategory ? 'ai' : 'standard',
+                device: deviceVal,
+                image: thumbDataUrl,
+                submittedAt: new Date().toISOString()
+              });
+              localStorage.setItem('cgu_xmas_local_entries', JSON.stringify(existing.slice(0, 12)));
+            }
+          } catch (_) {}
+
+          // Show success receipt
+          form.classList.add('hidden');
+          successPanel.classList.remove('hidden');
+          successSummary.textContent = lang === 'zh-TW'
+            ? `參賽者：${nameVal}｜聯絡方式：${contactVal}｜作品：《${titleVal}》｜組別：${isAiCategory ? 'AI 創意獎組' : '一般攝影組'}`
+            : `Participant: ${nameVal} | Contact: ${contactVal} | Title: "${titleVal}" | Category: ${isAiCategory ? 'AI Creativity Award' : 'Standard Photography'}`;
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        } catch (err) {
+          errText.textContent = lang === 'zh-TW'
+            ? `上傳過程發生錯誤（${err.message}）。請確認網路連線，或將作品直接寄至 fttmp66@gmail.com。`
+            : `Upload failed (${err.message}). Please check your connection or email your entry directly to fttmp66@gmail.com.`;
+          errBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = dict['f-submit-btn'];
+        }
+      });
+
+      document.getElementById('submit-another-btn').addEventListener('click', () => {
+        form.reset();
+        document.getElementById('main-file-clear').click();
+        document.getElementById('orig-file-clear').click();
+        updateCategoryUI();
+        successPanel.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      applyLang('zh-TW');
+    });
+  </script>
+</body>
+</html>
