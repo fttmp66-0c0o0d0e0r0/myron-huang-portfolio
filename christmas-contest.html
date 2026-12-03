@@ -298,7 +298,7 @@
             <span data-i18n="rule1-title">拍攝主題限定</span>
           </h3>
           <p class="text-slate-600 leading-relaxed" data-i18n="rule1-desc">
-            參賽作品主體須為<strong>「長庚大學管理大樓 2 樓平台的聖誕樹」</strong>，不限白天或夜間光影角度。
+            參賽作品主體須為<strong>「長庚大學管理大樓 2 樓平台的聖誕樹」</strong>，不限白天或夜間光影角度。<strong>每人限挑選一個組別參賽</strong>（一般攝影組與 AI 創意獎組僅能擇一報名）。
           </p>
         </div>
 
@@ -372,11 +372,6 @@
             <i data-lucide="images" class="w-3.5 h-3.5 text-amber-300"></i>
             <span data-i18n="success-view-gallery">前往參賽作品展示牆 &rarr;</span>
           </a>
-          <button id="submit-another-btn" type="button"
-                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-bold transition-colors cursor-pointer">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-            <span data-i18n="success-again">再上傳另一件作品</span>
-          </button>
         </div>
       </div>
 
@@ -385,8 +380,9 @@
 
         <!-- Step A: Category Selection -->
         <div class="space-y-2.5">
-          <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
-            <span data-i18n="f-cat-label">1. 選擇參賽組別</span> <span class="text-red-500">*</span>
+          <label class="flex flex-wrap items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+            <span><span data-i18n="f-cat-label">1. 選擇參賽組別</span> <span class="text-red-500">*</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[10px] font-bold normal-case tracking-normal" data-i18n="f-cat-limit">一人限挑選一個組別參賽</span>
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <label class="cat-option cursor-pointer">
@@ -637,7 +633,7 @@
           'p-with-ai': '原圖基底 + AI 創意加成',
           'rules-heading': '活動規則與評選說明',
           'rule1-title': '拍攝主題限定',
-          'rule1-desc': '參賽作品主體須為<strong>「長庚大學管理大樓 2 樓平台的聖誕樹」</strong>，不限白天或夜間光影角度。',
+          'rule1-desc': '參賽作品主體須為<strong>「長庚大學管理大樓 2 樓平台的聖誕樹」</strong>，不限白天或夜間光影角度。<strong>每人限挑選一個組別參賽</strong>（一般攝影組與 AI 創意獎組僅能擇一報名）。',
           'rule2-title': '第一、二名（一般攝影組）規定',
           'rule2-desc': '手機、相機攝影皆可。若有進行基本調色或裁切，<strong>必須於表單附上手動調整資訊</strong>（例如曝光、對比、色溫等）；<strong>禁止使用 AI 後製修圖、AI 消除或生成元素參賽</strong>。',
           'rule3-title': 'AI 獎（3 名）專屬規定',
@@ -652,6 +648,7 @@
           'success-view-gallery': '前往參賽作品展示牆 &rarr;',
           'success-again': '再上傳另一件作品',
           'f-cat-label': '1. 選擇參賽組別',
+          'f-cat-limit': '一人限挑選一個組別參賽',
           'f-cat-photo-title': '📷 一般攝影組（第一、二名）',
           'f-cat-photo-desc': '手機或相機皆可；修圖須附手動調整資訊，禁用 AI 後製修圖。',
           'f-cat-ai-title': '✨ AI 創意獎組（3 位名額）',
@@ -721,7 +718,7 @@
           'p-with-ai': 'Original Photo + AI',
           'rules-heading': 'Contest Rules & Guidelines',
           'rule1-title': 'Subject Requirement',
-          'rule1-desc': 'All entries must feature the <strong>Christmas tree on the 2F platform of CGU Management Building</strong>.',
+          'rule1-desc': 'All entries must feature the <strong>Christmas tree on the 2F platform of CGU Management Building</strong>. <strong>Each participant may enter ONE category only</strong> (either Standard Photography or AI Creativity).',
           'rule2-title': '1st & 2nd Prize (Standard Photography)',
           'rule2-desc': 'Both smartphones and cameras are eligible. If manually edited, <strong>you must provide manual adjustment details</strong> (e.g., exposure, contrast, WB). <strong>AI retouching or generative edits are strictly prohibited</strong>.',
           'rule3-title': 'AI Award (3 Winners)',
@@ -736,6 +733,7 @@
           'success-view-gallery': 'View Entry Gallery &rarr;',
           'success-again': 'Submit Another Entry',
           'f-cat-label': '1. Select Category',
+          'f-cat-limit': 'One category per participant only',
           'f-cat-photo-title': '📷 Standard Photography (1st & 2nd)',
           'f-cat-photo-desc': 'Phone or camera; manual edit details required; no AI edits.',
           'f-cat-ai-title': '✨ AI Creativity Award (3 Winners)',
@@ -1058,14 +1056,17 @@
         }
       });
 
-      document.getElementById('submit-another-btn').addEventListener('click', () => {
-        form.reset();
-        document.getElementById('main-file-clear').click();
-        document.getElementById('orig-file-clear').click();
-        updateCategoryUI();
-        successPanel.classList.add('hidden');
-        form.classList.remove('hidden');
-      });
+      const submitAnotherBtn = document.getElementById('submit-another-btn');
+      if (submitAnotherBtn) {
+        submitAnotherBtn.addEventListener('click', () => {
+          form.reset();
+          document.getElementById('main-file-clear').click();
+          document.getElementById('orig-file-clear').click();
+          updateCategoryUI();
+          successPanel.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
 
       applyLang('zh-TW');
     });
