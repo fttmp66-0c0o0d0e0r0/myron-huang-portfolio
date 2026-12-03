@@ -917,7 +917,15 @@
       setupDropZone('main-drop-zone', 'f-file-main', 'main-upload-prompt', 'main-preview-box', 'main-preview-img', 'main-file-meta', 'main-file-clear', (f) => { selectedMainFile = f; });
       setupDropZone('orig-drop-zone', 'f-file-orig', 'orig-upload-prompt', 'orig-preview-box', 'orig-preview-img', 'orig-file-meta', 'orig-file-clear', (f) => { selectedOrigFile = f; });
 
-      // 5. Form Submission via FormSubmit AJAX (multipart/form-data with binary attachments -> fttmp66@gmail.com)
+      // 5. Form Submission via Google Apps Script Web App (Saves to Drive + Logs to Sheets + Emails Gmail)
+      const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0WeOYsTsM5mF4yF198BVSdNaAJ5kY2d9uDqD7mCi83fAaqRkHKD_YXlhzbrZR2mL0/exec';
+      const fileToBase64 = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('File read error'));
+        reader.readAsDataURL(file);
+      });
+
       const form = document.getElementById('contest-form');
       const submitBtn = document.getElementById('contest-submit-btn');
       const submitLabel = document.getElementById('submit-btn-label');
@@ -941,50 +949,53 @@
         submitLabel.textContent = dict['f-submitting'];
 
         try {
-          const formData = new FormData();
           const categoryVal = document.querySelector('input[name="category"]:checked').value;
           const nameVal = document.getElementById('f-name').value.trim();
           const contactVal = document.getElementById('f-contact').value.trim();
           const titleVal = document.getElementById('f-title').value.trim();
           const deviceVal = document.getElementById('f-device').value.trim();
           const cloudVal = document.getElementById('f-cloud').value.trim();
-          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactVal);
+          const notesVal = isAiCategory ? aiInput.value.trim() : editInput.value.trim();
 
-          formData.append('_subject', `🎄 [長庚聖誕樹攝影比賽投稿] ${titleVal} - ${nameVal}`);
-          formData.append('_template', 'table');
-          formData.append('_captcha', 'false');
-          if (isEmail) formData.append('_replyto', contactVal);
-          formData.append('參賽組別 (Category)', categoryVal);
-          formData.append('參加姓名+學號 (Name + Student ID)', nameVal);
-          formData.append('聯絡方式 (Contact)', contactVal);
-          formData.append('作品名稱 (Artwork Title)', titleVal);
-          formData.append('拍攝設備 (Device)', deviceVal);
-
-          if (isAiCategory) {
-            formData.append('AI 工具與創作說明', aiInput.value.trim());
-          } else {
-            formData.append('手動修圖調整資訊 (禁用AI修圖)', editInput.value.trim());
-          }
-          if (cloudVal) formData.append('備用雲端連結', cloudVal);
-
-          // Optimize large phone photos before attaching
+          // Optimize large phone photos before encoding
           const finalMain = await optimizeImageFile(selectedMainFile);
-          formData.append('attachment', finalMain, finalMain.name);
+          const mainBase64 = await fileToBase64(finalMain);
 
+          let origBase64 = '';
+          let origMime = '';
           if (isAiCategory && selectedOrigFile) {
             const finalOrig = await optimizeImageFile(selectedOrigFile, 2.5 * 1024 * 1024);
-            formData.append('original_photo_attachment', finalOrig, finalOrig.name);
+            origBase64 = await fileToBase64(finalOrig);
+            origMime = finalOrig.type || 'image/jpeg';
           }
 
-          const res = await fetch('https://formsubmit.co/ajax/fttmp66@gmail.com', {
+          const payload = {
+            type: 'christmas_contest',
+            category: categoryVal,
+            categoryShort: isAiCategory ? 'AI獎' : '一般攝影',
+            name: nameVal,
+            contact: contactVal,
+            title: titleVal,
+            device: deviceVal,
+            notes: notesVal,
+            cloudLink: cloudVal,
+            mainImageBase64: mainBase64,
+            mainImageMime: finalMain.type || 'image/jpeg',
+            origImageBase64: origBase64,
+            origImageMime: origMime
+          };
+
+          // Use text/plain to avoid CORS preflight with Google Apps Script
+          const res = await fetch(GAS_ENDPOINT, {
             method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
           });
 
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const json = await res.json();
-          if (json.success === 'false' || json.success === false) {
+          if (!json.success) {
             throw new Error(json.message || 'Submission rejected');
           }
 

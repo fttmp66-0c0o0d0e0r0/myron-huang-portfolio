@@ -1583,9 +1583,9 @@
       };
       initVisitorCounter();
 
-      // 8. Ask Me Interactive Chat Box (Default: Gmail via FormSubmit AJAX + Telegram-Ready Hook)
+      // 8. Ask Me Interactive Chat Box (Default: Gmail via Google Apps Script + Telegram-Ready Hook)
       const ASK_ME_CONFIG = {
-        gmailEndpoint: 'https://formsubmit.co/ajax/fttmp66@gmail.com',
+        gmailEndpoint: 'https://script.google.com/macros/s/AKfycbx0WeOYsTsM5mF4yF198BVSdNaAJ5kY2d9uDqD7mCi83fAaqRkHKD_YXlhzbrZR2mL0/exec',
         gmailAddress: 'fttmp66@gmail.com',
         // Plug-and-play Telegram Relay (paste a Cloudflare Worker / Google Apps Script webhook URL here to keep Bot Token secret)
         telegramWebhookUrl: '',
@@ -1647,27 +1647,25 @@
 
           const tasks = [];
 
-          // Channel 1: Gmail via FormSubmit AJAX
+          // Channel 1: Gmail via Google Apps Script Web App (text/plain avoids CORS preflight)
           const gmailPayload = {
-            name: sender || 'Portfolio Visitor',
-            email: isEmail ? sender : 'visitor@myron-huang-portfolio.github.io',
-            _subject: `[Portfolio Ask Me] New Question${sender ? ' from ' + sender : ''}`,
-            _template: 'table',
-            _captcha: 'false',
+            type: 'ask_me',
+            sender: sender || 'Portfolio Visitor',
             message: msg,
-            page: window.location.href,
-            time: new Date().toLocaleString()
+            page: window.location.href
           };
-          if (isEmail) gmailPayload._replyto = sender;
 
           tasks.push(
             fetch(ASK_ME_CONFIG.gmailEndpoint, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-              body: JSON.stringify(gmailPayload)
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(gmailPayload),
+              redirect: 'follow'
             }).then(async (r) => {
               if (!r.ok) throw new Error('Gmail HTTP ' + r.status);
-              return r.json();
+              const data = await r.json();
+              if (!data.success) throw new Error(data.message || 'GAS error');
+              return data;
             })
           );
 
