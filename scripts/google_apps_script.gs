@@ -56,10 +56,15 @@ function doGet(e) {
       // Protect student ID: display name portion only (e.g. "王小明 M1234567" -> "王小明")
       const displayAuthor = nameRaw.split(/\s+/)[0] || nameRaw;
 
+      // Fix: "一般攝影組 (...禁用AI修圖)" contains "AI", so explicitly distinguish Standard vs AI Award
+      const isAiCat = categoryRaw.indexOf('一般攝影') === -1 &&
+        (categoryRaw.indexOf('AI創意') > -1 || categoryRaw.indexOf('AI 創意') > -1 || categoryRaw.indexOf('AI獎') > -1 || categoryRaw.indexOf('AI 獎') > -1 || categoryRaw.indexOf('AI Creativity') > -1);
+
       entries.push({
+        id: fileId,
         title: title || 'Untitled',
         author: displayAuthor,
-        category: categoryRaw.indexOf('AI') > -1 ? 'ai' : 'standard',
+        category: isAiCat ? 'ai' : 'standard',
         device: device,
         image: `https://lh3.googleusercontent.com/d/${fileId}=w1200`,
         award: award

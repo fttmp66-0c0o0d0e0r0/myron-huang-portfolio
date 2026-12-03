@@ -398,10 +398,17 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
-            // Avoid duplicates if the entry is already approved & published in Google Sheets
+            // Deduplicate by Drive file ID, author+title, or author (since 1 entry per person)
+            const officialIds = new Set(officialEntries.map(e => e.id).filter(Boolean));
+            const officialAuthors = new Set(officialEntries.map(e => e.author).filter(Boolean));
             const officialKeys = new Set(officialEntries.map(e => `${e.title}|${e.author}`));
             localEntries = parsed
-              .filter(item => !officialKeys.has(`${item.title}|${item.author}`))
+              .filter(item => {
+                if (item.id && officialIds.has(item.id)) return false;
+                if (officialKeys.has(`${item.title}|${item.author}`)) return false;
+                if (item.author && officialAuthors.has(item.author)) return false;
+                return true;
+              })
               .map(item => ({ ...item, isLocal: true }));
           }
         }

@@ -1026,7 +1026,9 @@
               const existing = JSON.parse(localStorage.getItem('cgu_xmas_local_entries') || '[]');
               // Display author name cleanly (strip trailing student ID if separated by space, or keep as entered)
               const displayAuthor = nameVal.split(/\s+/)[0] || nameVal;
+              const fileIdMatch = (json.fileUrl || '').match(/\/d\/([a-zA-Z0-9_-]+)/);
               existing.unshift({
+                id: fileIdMatch ? fileIdMatch[1] : '',
                 title: titleVal,
                 author: displayAuthor,
                 category: isAiCategory ? 'ai' : 'standard',
