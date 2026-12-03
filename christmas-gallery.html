@@ -368,15 +368,29 @@
         });
       });
 
-      // Load official public entries from JSON + merge submitter's local preview entries
+      // Load live approved entries from Google Apps Script (Google Sheets) + fallback JSON + local submitter preview
+      const GAS_GALLERY_URL = 'https://script.google.com/macros/s/AKfycbx0WeOYsTsM5mF4yF198BVSdNaAJ5kY2d9uDqD7mCi83fAaqRkHKD_YXlhzbrZR2mL0/exec';
       let officialEntries = [];
+
       try {
-        const res = await fetch('./data/christmas-gallery.json?v=' + Date.now());
+        const res = await fetch(GAS_GALLERY_URL + '?v=' + Date.now(), { redirect: 'follow' });
         if (res.ok) {
           const data = await res.json();
-          if (Array.isArray(data.entries)) officialEntries = data.entries;
+          if (data && Array.isArray(data.entries)) {
+            officialEntries = data.entries;
+          }
         }
       } catch (_) {}
+
+      if (officialEntries.length === 0) {
+        try {
+          const res = await fetch('./data/christmas-gallery.json?v=' + Date.now());
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.entries)) officialEntries = data.entries;
+          }
+        } catch (_) {}
+      }
 
       let localEntries = [];
       try {
@@ -384,12 +398,16 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
-            localEntries = parsed.map(item => ({ ...item, isLocal: true }));
+            // Avoid duplicates if the entry is already approved & published in Google Sheets
+            const officialKeys = new Set(officialEntries.map(e => `${e.title}|${e.author}`));
+            localEntries = parsed
+              .filter(item => !officialKeys.has(`${item.title}|${item.author}`))
+              .map(item => ({ ...item, isLocal: true }));
           }
         }
       } catch (_) {}
 
-      allEntries = [...localEntries, ...officialEntries];
+      allEntries = [...officialEntries, ...localEntries];
       applyLang('zh-TW');
     });
   </script>

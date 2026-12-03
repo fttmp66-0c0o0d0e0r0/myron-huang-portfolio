@@ -1,16 +1,80 @@
 /**
- * Google Apps Script — CGU Christmas Tree Photo Contest & Portfolio Ask Me Backend
+ * Google Apps Script — CGU Christmas Tree Photo Contest & Portfolio Ask Me Backend (v2)
  * 100% Free, runs on Google Cloud, Zero 500 Errors!
  *
  * Features:
- * 1. Christmas Photo Contest: Saves uploaded artwork (and optional original photo) to Google Drive,
- *    logs participant info to Google Sheets, and sends an email notification to fttmp66@gmail.com.
- * 2. Portfolio "Ask Me" Chat Box: Sends visitor questions straight to fttmp66@gmail.com.
+ * 1. POST (type='ask_me'): Sends Portfolio "Ask Me" visitor questions straight to fttmp66@gmail.com.
+ * 2. POST (type='christmas_contest'): Saves uploaded artwork to Google Drive, logs entry to Google Sheets
+ *    (with default status '待審核'), and sends an email notification to fttmp66@gmail.com.
+ * 3. GET: Returns all rows marked '通過' (or 'OK'/'approved') in Google Sheets to christmas-gallery.html,
+ *    automatically enabling public view-only access on approved Drive images (never exposing contact info!).
  */
 
 const HOST_EMAIL = 'fttmp66@gmail.com';
 const DRIVE_FOLDER_NAME = '長庚聖誕樹攝影比賽_參賽作品';
 const SHEET_NAME = '長庚聖誕樹攝影比賽_報名名單';
+
+function doGet(e) {
+  try {
+    const iter = DriveApp.getFilesByName(SHEET_NAME);
+    if (!iter.hasNext()) {
+      return jsonResponse({ success: true, entries: [] });
+    }
+    const sheet = SpreadsheetApp.open(iter.next()).getActiveSheet();
+    ensureReviewColumns_(sheet);
+
+    const rows = sheet.getDataRange().getValues();
+    if (rows.length <= 1) {
+      return jsonResponse({ success: true, entries: [] });
+    }
+
+    const entries = [];
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      const status = String(row[10] || '').trim().toLowerCase();
+      const isApproved = ['通過', 'ok', 'yes', 'y', 'approved', 'true', '1', '公開'].includes(status);
+      if (!isApproved) continue;
+
+      const categoryRaw = String(row[1] || '');
+      const nameRaw = String(row[2] || '').trim();
+      const title = String(row[4] || '').trim();
+      const device = String(row[5] || '').trim();
+      const driveUrl = String(row[7] || '').trim();
+      const award = String(row[11] || '').trim();
+
+      const fileId = extractDriveFileId_(driveUrl);
+      if (!fileId) continue;
+
+      // Make approved image viewable by anyone with link so gallery <img> loads cleanly
+      try {
+        const f = DriveApp.getFileById(fileId);
+        if (f.getSharingAccess() !== DriveApp.Access.ANYONE_WITH_LINK) {
+          f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+        }
+      } catch (_) {}
+
+      // Protect student ID: display name portion only (e.g. "王小明 M1234567" -> "王小明")
+      const displayAuthor = nameRaw.split(/\s+/)[0] || nameRaw;
+
+      entries.push({
+        title: title || 'Untitled',
+        author: displayAuthor,
+        category: categoryRaw.indexOf('AI') > -1 ? 'ai' : 'standard',
+        device: device,
+        image: `https://lh3.googleusercontent.com/d/${fileId}=w1200`,
+        award: award
+      });
+    }
+
+    // Show newest approved entries first (or awards first)
+    entries.reverse();
+    entries.sort((a, b) => (b.award ? 1 : 0) - (a.award ? 1 : 0));
+
+    return jsonResponse({ success: true, entries: entries });
+  } catch (err) {
+    return jsonResponse({ success: false, entries: [], message: String(err) });
+  }
+}
 
 function doPost(e) {
   try {
@@ -55,7 +119,7 @@ function doPost(e) {
       attachments.push(origBlob);
     }
 
-    // Append row to Google Sheets
+    // Append row to Google Sheets (Column K = '待審核', Column L = 得獎名次)
     sheet.appendRow([
       timestamp,
       data.category || '',
@@ -66,7 +130,9 @@ function doPost(e) {
       data.notes || '',
       mainFileUrl,
       origFileUrl,
-      data.cloudLink || ''
+      data.cloudLink || '',
+      '待審核',
+      ''
     ]);
 
     // Send notification email with attachments to host
@@ -81,7 +147,8 @@ function doPost(e) {
       `修圖 / AI 說明：${data.notes || ''}`,
       `Drive 作品連結：${mainFileUrl}`,
       origFileUrl ? `Drive 原圖連結：${origFileUrl}` : '',
-      data.cloudLink ? `備用雲端連結：${data.cloudLink}` : ''
+      data.cloudLink ? `備用雲端連結：${data.cloudLink}` : '',
+      `\n👉 審核通過請至 Google Sheets「${SHEET_NAME}」將該列「審核狀態」改為「通過」，展示牆即會自動公開顯示！`
     ].filter(Boolean).join('\n');
 
     const mailOpts = { attachments: attachments };
@@ -104,17 +171,35 @@ function getOrCreateFolder_(name) {
 function getOrCreateSheet_(name) {
   const iter = DriveApp.getFilesByName(name);
   if (iter.hasNext()) {
-    return SpreadsheetApp.open(iter.next()).getActiveSheet();
+    const sheet = SpreadsheetApp.open(iter.next()).getActiveSheet();
+    ensureReviewColumns_(sheet);
+    return sheet;
   }
   const ss = SpreadsheetApp.create(name);
   const sheet = ss.getActiveSheet();
   sheet.appendRow([
     '投稿時間', '參賽組別', '參加姓名+學號', '聯絡方式',
     '作品名稱', '拍攝設備', '手動修圖 / AI 說明',
-    'Google Drive 作品連結', 'Google Drive 原圖連結', '備用雲端連結'
+    'Google Drive 作品連結', 'Google Drive 原圖連結', '備用雲端連結',
+    '審核狀態', '得獎名次'
   ]);
   sheet.setFrozenRows(1);
   return sheet;
+}
+
+function ensureReviewColumns_(sheet) {
+  if (sheet.getLastRow() >= 1) {
+    const kHeader = sheet.getRange(1, 11).getValue();
+    const lHeader = sheet.getRange(1, 12).getValue();
+    if (!kHeader) sheet.getRange(1, 11).setValue('審核狀態');
+    if (!lHeader) sheet.getRange(1, 12).setValue('得獎名次');
+  }
+}
+
+function extractDriveFileId_(url) {
+  if (!url) return '';
+  const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  return match ? match[1] : '';
 }
 
 function base64ToBlob_(base64Data, mimeType, fileName) {
