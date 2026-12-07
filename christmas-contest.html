@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <title>長庚校園聖誕樹攝影比賽 | CGU Christmas Tree Photo Contest</title>
   <meta name="description" content="長庚大學管理大樓 2 樓平台聖誕樹攝影比賽：第一名 NT$600、第二名 NT$300、AI 創意獎 NT$200 × 3 名。歡迎手機、相機與 AI 創作者線上報名上傳作品！">
 
@@ -377,6 +379,11 @@
 
       <!-- Main Contest Form -->
       <form id="contest-form" class="space-y-6" enctype="multipart/form-data">
+        <!-- Anti-Bot Honeypot (Hidden from humans; bots that fill this get blocked) -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;">
+          <label for="f-hp">Leave this field blank</label>
+          <input id="f-hp" name="website_hp" type="text" tabindex="-1" autocomplete="off" value="">
+        </div>
 
         <!-- Step A: Category Selection -->
         <div class="space-y-2.5">
@@ -931,13 +938,49 @@
       const errText = document.getElementById('submit-error-text');
       const successPanel = document.getElementById('submit-success-panel');
       const successSummary = document.getElementById('success-summary');
+      const pageLoadedAt = Date.now();
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         errBox.classList.add('hidden');
 
-        if (!selectedMainFile) {
-          errText.textContent = lang === 'zh-TW' ? '請選擇並上傳您的參賽作品圖片！' : 'Please upload your contest artwork image!';
+        // Anti-bot honeypot & instant-submit check
+        const hpVal = (document.getElementById('f-hp') ? document.getElementById('f-hp').value : '').trim();
+        if (hpVal !== '' || (Date.now() - pageLoadedAt) < 2000) {
+          errText.textContent = lang === 'zh-TW' ? '偵測到異常提交行為，請稍候再試。' : 'Unusual submission detected. Please try again.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        // Client-side 60s anti-flood cooldown
+        const lastSubmitTs = Number(localStorage.getItem('cgu_xmas_last_submit_ts') || '0');
+        if (Date.now() - lastSubmitTs < 60000) {
+          errText.textContent = lang === 'zh-TW' ? '請勿短時間內重複送出（請等候 1 分鐘）。' : 'Please wait 1 minute before submitting again.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const categoryVal = document.querySelector('input[name="category"]:checked').value;
+        const nameVal = document.getElementById('f-name').value.trim();
+        const contactVal = document.getElementById('f-contact').value.trim();
+        const titleVal = document.getElementById('f-title').value.trim();
+        const deviceVal = document.getElementById('f-device').value.trim();
+        const cloudVal = document.getElementById('f-cloud').value.trim();
+        const notesVal = (isAiCategory ? aiInput.value : editInput.value).trim();
+
+        // Strict non-empty trimmed validation (blocks whitespace-only bypasses)
+        if (nameVal.length < 2 || contactVal.length < 3 || titleVal.length < 1 || deviceVal.length < 2 || notesVal.length < 2) {
+          errText.textContent = lang === 'zh-TW'
+            ? '請完整填寫所有必填欄位（不得僅輸入空白字元）。'
+            : 'Please fill in all required fields properly (blank spaces are not allowed).';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        if (!selectedMainFile || selectedMainFile.size < 2048 || !/^image\/(jpeg|png|webp)$/i.test(selectedMainFile.type)) {
+          errText.textContent = lang === 'zh-TW'
+            ? '請選擇有效的參賽作品圖片（JPG / PNG / WebP，檔案需大於 2KB）！'
+            : 'Please upload a valid JPG, PNG, or WebP image (larger than 2KB)!';
           errBox.classList.remove('hidden');
           return;
         }
@@ -947,14 +990,6 @@
         submitLabel.textContent = dict['f-submitting'];
 
         try {
-          const categoryVal = document.querySelector('input[name="category"]:checked').value;
-          const nameVal = document.getElementById('f-name').value.trim();
-          const contactVal = document.getElementById('f-contact').value.trim();
-          const titleVal = document.getElementById('f-title').value.trim();
-          const deviceVal = document.getElementById('f-device').value.trim();
-          const cloudVal = document.getElementById('f-cloud').value.trim();
-          const notesVal = isAiCategory ? aiInput.value.trim() : editInput.value.trim();
-
           // Optimize large phone photos before encoding
           const finalMain = await optimizeImageFile(selectedMainFile);
           const mainBase64 = await fileToBase64(finalMain);
@@ -969,6 +1004,7 @@
 
           const payload = {
             type: 'christmas_contest',
+            _hp: hpVal,
             category: categoryVal,
             categoryShort: isAiCategory ? 'AI獎' : '一般攝影',
             name: nameVal,
@@ -996,6 +1032,7 @@
           if (!json.success) {
             throw new Error(json.message || 'Submission rejected');
           }
+          localStorage.setItem('cgu_xmas_last_submit_ts', String(Date.now()));
 
           // Save lightweight thumbnail locally so contestant can immediately preview their card in christmas-gallery.html
           try {

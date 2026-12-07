@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <title>Myron Huang | AI &amp; Systems Portfolio</title>
   <meta name="description" content="Personal Portfolio of Myron Huang - Medical Imaging AI, Laptop Drivers, Systems Validation, and Clinical Software.">
   <!-- Tailwind CSS via CDN -->
@@ -211,11 +213,26 @@
           <i data-lucide="mail" class="w-3.5 h-3.5"></i>
         </a>
 
-        <button id="lang-toggle-btn" type="button"
-                class="h-8 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-mono font-semibold text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
-                title="Switch Language (EN / 繁中 / 简中 / FR)">
-          <span id="lang-btn-text">繁中</span>
-        </button>
+        <!-- 8-Language Selector Dropdown (EN / 繁中 / 简中 / FR / ไทย / VI / FIL / فارسی) -->
+        <div id="lang-dropdown-wrap" class="relative">
+          <button id="lang-toggle-btn" type="button"
+                  class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-mono font-semibold text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+                  title="Select Language (8 Languages)">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-[#2563EB]"></i>
+            <span id="lang-btn-text">EN</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+          </button>
+          <div id="lang-menu" class="hidden absolute right-0 mt-1.5 w-44 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50 text-xs">
+            <button type="button" data-lang="en" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇺🇸 English</span><span class="font-mono text-[10px] text-slate-400">EN</span></button>
+            <button type="button" data-lang="zh-TW" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇹🇼 繁體中文</span><span class="font-mono text-[10px] text-slate-400">繁中</span></button>
+            <button type="button" data-lang="zh-CN" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇨🇳 简体中文</span><span class="font-mono text-[10px] text-slate-400">简中</span></button>
+            <button type="button" data-lang="fr" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇫🇷 Français</span><span class="font-mono text-[10px] text-slate-400">FR</span></button>
+            <button type="button" data-lang="th" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇹🇭 ภาษาไทย</span><span class="font-mono text-[10px] text-slate-400">TH</span></button>
+            <button type="button" data-lang="vi" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇻🇳 Tiếng Việt</span><span class="font-mono text-[10px] text-slate-400">VI</span></button>
+            <button type="button" data-lang="tl" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇵🇭 Filipino</span><span class="font-mono text-[10px] text-slate-400">FIL</span></button>
+            <button type="button" data-lang="fa" class="lang-opt w-full px-3 py-1.5 text-left hover:bg-slate-50 flex items-center justify-between font-medium text-slate-700 cursor-pointer"><span>🇮🇷 فارسی</span><span class="font-mono text-[10px] text-slate-400">FA</span></button>
+          </div>
+        </div>
 
         <!-- Festive CGU Christmas Tree Photo Contest Badge -->
         <a href="christmas-contest.html" id="xmas-contest-badge"
@@ -408,47 +425,80 @@
               </h1>
             </div>
 
-            <!-- Compact Ask Me Interactive Chat Box (Gmail + Telegram-Ready) -->
-            <div id="ask-me-card" class="w-full md:w-[320px] xl:w-[350px] flex-shrink-0 swiss-card rounded-xl p-3 space-y-2 border-l-4 border-l-[#0284C7] shadow-sm">
+            <!-- Agentic AI Assistant Card (Myron AI Agent: Gemini + Local Knowledge + Gmail Escalation) -->
+            <div id="ask-me-card" class="w-full md:w-[340px] xl:w-[380px] flex-shrink-0 swiss-card rounded-xl p-3 space-y-2 border-l-4 border-l-[#0284C7] shadow-sm transition-all">
               <!-- Compact Header -->
               <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0284C7] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
-                  <i data-lucide="message-circle" class="w-3 h-3"></i>
-                  <span data-i18n="ask-badge">Ask Me</span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-gradient-to-r from-[#1E3A8A] to-[#0284C7] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
+                  <i data-lucide="bot" class="w-3 h-3"></i>
+                  <span data-i18n="ask-badge">Brembo · AI Agent</span>
                 </span>
-                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold text-[#0369A1] bg-[#F0F9FF] px-2 py-0.5 rounded border border-[#BAE6FD]">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span data-i18n="ask-status">Gmail Live</span>
-                </span>
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#0369A1] bg-[#F0F9FF] px-2 py-0.5 rounded border border-[#BAE6FD]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span data-i18n="ask-status">AI Online</span>
+                  </span>
+                  <button id="ask-expand-btn" type="button"
+                          class="w-5 h-5 rounded hover:bg-slate-100 text-slate-400 hover:text-[#0284C7] flex items-center justify-center transition-colors cursor-pointer"
+                          title="Expand / Collapse Chat">
+                    <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                  </button>
+                </div>
               </div>
 
-              <!-- Compact Chat Log (shows status/replies cleanly) -->
-              <div id="ask-chat-log" class="bg-slate-50/90 border border-slate-200/70 rounded-lg px-2.5 py-1.5 max-h-[68px] overflow-y-auto custom-scrollbar space-y-1.5 text-[11px]">
+              <!-- Interactive Multi-Turn Chat Log -->
+              <div id="ask-chat-log" class="bg-slate-50/90 border border-slate-200/70 rounded-lg px-2.5 py-2 max-h-[96px] overflow-y-auto custom-scrollbar space-y-2 text-[11px] transition-all">
                 <div class="flex items-start gap-1.5">
-                  <span class="w-4 h-4 rounded-full bg-[#1E3A8A] text-white font-mono text-[8px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">MH</span>
-                  <div class="text-[#4B5563] leading-snug" data-i18n="ask-greeting">
-                    Hi! Drop a question here—it goes straight to my Gmail!
+                  <span class="w-4 h-4 rounded-full bg-[#1E3A8A] text-white font-mono text-[8px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">B</span>
+                  <div class="text-[#374151] leading-snug" data-i18n="ask-greeting">
+                    Hi! I'm Brembo, Myron's AI Agent. Ask me about her career, AI research, or sidebar projects—or while Myron isn't looking, wanna hear some fun gossip about her? 🤭
                   </div>
                 </div>
               </div>
 
-              <!-- Compact Input Form -->
-              <form id="ask-me-form" class="space-y-1.5">
+              <!-- Quick Prompt Chips -->
+              <div id="ask-quick-chips" class="flex flex-wrap gap-1">
+                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200/80 text-[10px] font-bold text-pink-700 transition-colors cursor-pointer" data-chip="gossip" data-i18n="chip-gossip">🤭 聊 Myron 八卦</button>
+                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#E0F2FE] text-[10px] font-semibold text-slate-600 hover:text-[#0369A1] transition-colors cursor-pointer" data-chip="experience" data-i18n="chip-exp">經歷亮點</button>
+                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#E0F2FE] text-[10px] font-semibold text-slate-600 hover:text-[#0369A1] transition-colors cursor-pointer" data-chip="research" data-i18n="chip-res">醫療 AI 研究</button>
+                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#F3E8FF] text-[10px] font-semibold text-slate-600 hover:text-purple-700 transition-colors cursor-pointer" data-chip="sidebar" data-i18n="chip-side">✨ 左側專欄</button>
+                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#ECFDF5] text-[10px] font-semibold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer" data-chip="xmas" data-i18n="chip-xmas">🎄 聖誕攝影賽</button>
+                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#FEF3C7] text-[10px] font-semibold text-slate-600 hover:text-amber-800 transition-colors cursor-pointer" data-chip="contact" data-i18n="chip-msg">📩 留言給她</button>
+              </div>
+
+              <!-- Optional Inline Escalation Bar (Shown only when forwarding to Myron's Gmail) -->
+              <div id="ask-forward-box" class="hidden p-2 rounded-lg bg-sky-50/90 border border-sky-200 space-y-1.5 text-[11px]">
+                <div class="flex items-center justify-between text-[10px] font-bold text-[#0369A1]">
+                  <span data-i18n="ask-fwd-title">📩 轉達訊息給 Myron 本人（寄至 Gmail）</span>
+                  <button id="ask-fwd-close" type="button" class="text-slate-400 hover:text-slate-600 cursor-pointer">&times;</button>
+                </div>
                 <input id="ask-sender-input" type="text" maxlength="100"
-                       class="w-full px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:bg-white transition-colors"
-                       placeholder="Your email or name (optional)"
+                       class="w-full px-2 py-1 rounded bg-white border border-sky-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7]"
+                       placeholder="Your email or name (so Myron can reply)"
                        data-i18n-placeholder="ask-sender-placeholder" />
                 <div class="flex items-center gap-1.5">
-                  <input id="ask-msg-input" type="text" required maxlength="1000"
-                         class="flex-1 px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:bg-white transition-colors"
-                         placeholder="Type your question..."
-                         data-i18n-placeholder="ask-msg-placeholder" />
-                  <button id="ask-send-btn" type="submit"
-                          class="h-[30px] px-2.5 rounded-md bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center transition-colors cursor-pointer flex-shrink-0"
-                          title="Send to Gmail">
-                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                  </button>
+                  <input id="ask-fwd-msg" type="text" maxlength="1000"
+                         class="flex-1 px-2 py-1 rounded bg-white border border-sky-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7]"
+                         placeholder="Message for Myron..."
+                         data-i18n-placeholder="ask-fwd-placeholder" />
+                  <button id="ask-fwd-send" type="button"
+                          class="px-2.5 py-1 rounded bg-[#0284C7] hover:bg-[#0369A1] text-white text-[10px] font-bold cursor-pointer whitespace-nowrap"
+                          data-i18n="ask-fwd-btn">寄出</button>
                 </div>
+              </div>
+
+              <!-- Agent Chat Input Form -->
+              <form id="ask-me-form" class="flex items-center gap-1.5">
+                <input id="ask-hp" type="text" tabindex="-1" autocomplete="off" value="" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
+                <input id="ask-msg-input" type="text" required maxlength="1000"
+                       class="flex-1 px-2.5 py-1.5 rounded-md bg-slate-50 border border-slate-200 text-[11px] text-[#111827] placeholder-slate-400 focus:outline-none focus:border-[#0284C7] focus:bg-white transition-colors"
+                       placeholder="Ask Myron AI anything..."
+                       data-i18n-placeholder="ask-msg-placeholder" />
+                <button id="ask-send-btn" type="submit"
+                        class="h-[30px] px-2.5 rounded-md bg-[#0284C7] hover:bg-[#0369A1] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center transition-colors cursor-pointer flex-shrink-0"
+                        title="Ask Myron AI Agent">
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
               </form>
             </div>
           </div>
@@ -611,7 +661,7 @@
                   </div>
                   <div>
                     <h3 class="text-lg sm:text-xl font-extrabold text-[#111827]" data-i18n="exp1-org">MayaMiner Company LTD.</h3>
-                    <p class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5" data-i18n="exp1-role">Assistant Software Engineer · New Taipei City</p>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500 mt-0.5" data-i18n="exp1-role">Programmer · New Taipei City</p>
                   </div>
                   <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed pt-1 list-disc pl-4">
                     <li data-i18n="exp1-b1">Co-developed hospital information interface software and anesthesia monitoring systems.</li>
@@ -864,7 +914,10 @@
     </div>
   </div>
 
-  <!-- Self-Contained JavaScript (EN / 繁中 / 简中 / FR Multilingual Cycle) -->
+  <!-- Extended 4-Language Pack (TH / VI / FIL / FA) & Brembo Gossip Data -->
+  <script src="./js/i18n-extra.js?v=1"></script>
+
+  <!-- Self-Contained JavaScript (8-Language Selector + Brembo Agentic AI) -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const initIcons = () => {
@@ -956,7 +1009,7 @@
       // 5. Quad-Lingual Support (EN -> zh-TW -> zh-CN -> FR -> EN)
       const i18n = {
         'en': {
-          'btn': '繁中',
+          'btn': 'EN',
           'htmlLang': 'en',
           'nav-about': 'About',
           'nav-experience': 'Experience',
@@ -1001,16 +1054,24 @@
           'linebot-link': 'View Proposal',
           'views-label': 'Views',
           'footer-views-prefix': 'Total Views:',
-          'ask-badge': 'Ask Me',
-          'ask-status': 'Gmail Live',
-          'ask-greeting': 'Hi! Drop a question here—it goes straight to my Gmail!',
+          'ask-badge': 'Brembo · AI Agent',
+          'ask-status': 'AI Online',
+          'ask-greeting': 'Hi! I\'m Brembo, Myron\'s AI Agent. Ask me about her career, AI research, or projects—or while Myron isn\'t looking, wanna hear some fun gossip about her? 🤭',
           'ask-sender-placeholder': 'Your email or name (optional)',
-          'ask-msg-placeholder': 'Type your question...',
-          'ask-footer-left': 'Direct to Gmail',
-          'ask-footer-right': 'Telegram Ready',
-          'ask-sending': 'Sending to Gmail...',
-          'ask-sent': 'Sent! Thanks for reaching out—Myron will receive it in Gmail and reply soon.',
-          'ask-err': 'Could not send right now. Click here to email directly:',
+          'ask-msg-placeholder': 'Ask Brembo anything...',
+          'chip-exp': 'Career',
+          'chip-res': 'AI Research',
+          'chip-side': '✨ Sidebar AI',
+          'chip-gossip': '🤭 Myron Gossip',
+          'chip-xmas': '🎄 Xmas Contest',
+          'chip-msg': '📩 Ping Myron',
+          'ask-fwd-title': '📩 Forward message to Myron (Gmail)',
+          'ask-fwd-placeholder': 'Write a message for Myron...',
+          'ask-fwd-btn': 'Send',
+          'ask-thinking': 'Brembo is thinking...',
+          'ask-sending': 'Forwarding to Myron\'s Gmail...',
+          'ask-sent': 'Sent! Your message has been forwarded to Myron\'s Gmail—she will reply soon.',
+          'ask-err': 'Could not send right now. Email Myron directly:',
           'ai-cat5-tag': 'Weekly AI Gossip',
           'ai-freq-gossip': 'Weekly · Insider',
           'ai-cat5-title': 'Silicon Valley Talent War Intensifies Across Frontier Labs Amid Multi-Billion Valuations',
@@ -1041,7 +1102,7 @@
           'exp1-cat': 'Clinical Software',
           'exp1-date': '[Dec 2013 – Jan 2016]',
           'exp1-org': 'MayaMiner Company LTD.',
-          'exp1-role': 'Assistant Software Engineer · New Taipei City',
+          'exp1-role': 'Programmer · New Taipei City',
           'exp1-b1': 'Co-developed hospital information interface software and anesthesia monitoring systems.',
           'exp1-b2': 'Operated web server infrastructure and hospital network diagnostics.',
           'exp2-cat': 'Commercial Sales',
@@ -1129,15 +1190,23 @@
           'linebot-link': '閱讀提案全文',
           'views-label': '瀏覽人次',
           'footer-views-prefix': '累積來訪人次：',
-          'ask-badge': 'Ask Me 提問箱',
-          'ask-status': '即時寄至 Gmail',
-          'ask-greeting': '哈囉！有任何問題或合作想法嗎？留言會即時寄到我的 Gmail！',
-          'ask-sender-placeholder': '您的 Email 或稱呼（選填，方便回覆）',
-          'ask-msg-placeholder': '輸入您想問的問題...',
-          'ask-footer-left': '直達 Gmail 信箱',
-          'ask-footer-right': '已預留 Telegram 接口',
-          'ask-sending': '正在傳送至 Gmail...',
-          'ask-sent': '已成功送出！感謝您的提問，訊息已寄至 Myron 的 Gmail，我會盡快回覆您。',
+          'ask-badge': 'Brembo · AI 助理',
+          'ask-status': 'AI 在線中',
+          'ask-greeting': '哈囉！我是 Brembo，Myron 的 AI 代理機器人，歡迎問我她的經歷、研究或專欄—還是趁 Myron 不在，我們來聊一下有關她的八卦？🤭',
+          'ask-sender-placeholder': '您的 Email 或稱呼（方便 Myron 回覆）',
+          'ask-msg-placeholder': '問 Brembo 任何關於 Myron 或網站的問題...',
+          'chip-exp': '經歷亮點',
+          'chip-res': '醫療 AI 研究',
+          'chip-side': '✨ 左側專欄',
+          'chip-gossip': '🤭 聊 Myron 八卦',
+          'chip-xmas': '🎄 聖誕攝影賽',
+          'chip-msg': '📩 留言給她',
+          'ask-fwd-title': '📩 轉達訊息給 Myron 本人（寄至 Gmail）',
+          'ask-fwd-placeholder': '輸入想請 Brembo 轉達給 Myron 的訊息...',
+          'ask-fwd-btn': '寄出',
+          'ask-thinking': 'Brembo 思考中...',
+          'ask-sending': '正在為您轉寄至 Myron 的 Gmail...',
+          'ask-sent': '已成功轉達！訊息已寄至 Myron 的 Gmail，她收到後會盡快回覆您。',
           'ask-err': '目前無法自動送出，請點此改用信箱寄送：',
           'ai-cat5-tag': '每週 AI 八卦 · 產業內幕',
           'ai-freq-gossip': '每週 · 內幕',
@@ -1169,7 +1238,7 @@
           'exp1-cat': '臨床醫療軟體',
           'exp1-date': '[Dec 2013 – Jan 2016]',
           'exp1-org': 'MayaMiner Company LTD.',
-          'exp1-role': '助理軟體工程師 · 新北市',
+          'exp1-role': '程式設計師 (Programmer) · 新北市',
           'exp1-b1': '協作開發醫院資訊界接軟體與麻醉監測系統。',
           'exp1-b2': '負責醫院端網頁伺服器運作維護與網路環境異常診斷。',
           'exp2-cat': '商務銷售管理',
@@ -1257,15 +1326,23 @@
           'linebot-link': '阅读提案全文',
           'views-label': '浏览人次',
           'footer-views-prefix': '累计来访人次：',
-          'ask-badge': 'Ask Me 提问箱',
-          'ask-status': '即时寄至 Gmail',
-          'ask-greeting': '哈啰！有任何问题或合作想法吗？留言会即时寄到我的 Gmail！',
-          'ask-sender-placeholder': '您的 Email 或称呼（选填，方便回复）',
-          'ask-msg-placeholder': '输入您想问的问题...',
-          'ask-footer-left': '直达 Gmail 邮箱',
-          'ask-footer-right': '已预留 Telegram 接口',
-          'ask-sending': '正在传送至 Gmail...',
-          'ask-sent': '已成功送出！感谢您的提问，消息已寄至 Myron 的 Gmail，我会尽快回复您。',
+          'ask-badge': 'Brembo · AI 助理',
+          'ask-status': 'AI 在线中',
+          'ask-greeting': '哈啰！我是 Brembo，Myron 的 AI 代理机器人，欢迎问我她的经历、研究或专栏—还是趁 Myron 不在，我们来聊一下有关她的八卦？🤭',
+          'ask-sender-placeholder': '您的 Email 或称呼（方便 Myron 回复）',
+          'ask-msg-placeholder': '问 Brembo 任何关于 Myron 或网站的问题...',
+          'chip-exp': '经历亮点',
+          'chip-res': '医疗 AI 研究',
+          'chip-side': '✨ 左侧专栏',
+          'chip-gossip': '🤭 聊 Myron 八卦',
+          'chip-xmas': '🎄 圣诞摄影赛',
+          'chip-msg': '📩 留言给她',
+          'ask-fwd-title': '📩 转达消息给 Myron 本人（寄至 Gmail）',
+          'ask-fwd-placeholder': '输入想请 Brembo 转达给 Myron 的消息...',
+          'ask-fwd-btn': '寄出',
+          'ask-thinking': 'Brembo 思考中...',
+          'ask-sending': '正在为您转寄至 Myron 的 Gmail...',
+          'ask-sent': '已成功转达！消息已寄至 Myron 的 Gmail，她收到后会尽快回复您。',
           'ask-err': '目前无法自动送出，请点此改用邮箱寄送：',
           'ai-cat5-tag': '每周 AI 八卦 · 产业内幕',
           'ai-freq-gossip': '每周 · 内幕',
@@ -1297,7 +1374,7 @@
           'exp1-cat': '临床医疗软件',
           'exp1-date': '[Dec 2013 – Jan 2016]',
           'exp1-org': 'MayaMiner Company LTD.',
-          'exp1-role': '助理软件工程师 · 新北市',
+          'exp1-role': '程序员 (Programmer) · 新北市',
           'exp1-b1': '协作开发医院信息对接软件与麻醉监测系统。',
           'exp1-b2': '负责医院端网页服务器运作维护与网络环境异常诊断。',
           'exp2-cat': '商务销售管理',
@@ -1385,16 +1462,24 @@
           'linebot-link': 'Consulter le Projet',
           'views-label': 'Vues',
           'footer-views-prefix': 'Visites totales :',
-          'ask-badge': 'Ask Me',
-          'ask-status': 'Gmail Direct',
-          'ask-greeting': 'Bonjour ! Posez votre question ici—elle ira directement sur mon Gmail.',
+          'ask-badge': 'Brembo · Agent IA',
+          'ask-status': 'IA En Ligne',
+          'ask-greeting': 'Bonjour ! Je suis Brembo, l\'agent IA de Myron. Interrogez-moi sur son parcours ou ses recherches—ou pendant que Myron n\'est pas là, on parle de quelques potins sur elle ? 🤭',
           'ask-sender-placeholder': 'Votre e-mail ou nom (optionnel)',
-          'ask-msg-placeholder': 'Posez votre question...',
-          'ask-footer-left': 'Direct vers Gmail',
-          'ask-footer-right': 'Prêt pour Telegram',
-          'ask-sending': 'Envoi vers Gmail...',
-          'ask-sent': 'Envoyé ! Merci pour votre message—Myron vous répondra très vite.',
-          'ask-err': 'Envoi impossible pour le moment. Envoyez un e-mail directement :',
+          'ask-msg-placeholder': 'Posez une question à Brembo...',
+          'chip-exp': 'Parcours',
+          'chip-res': 'Recherche IA',
+          'chip-side': '✨ Projets IA',
+          'chip-gossip': '🤭 Potins sur Myron',
+          'chip-xmas': '🎄 Concours Photo',
+          'chip-msg': '📩 Contacter Myron',
+          'ask-fwd-title': '📩 Transmettre à Myron (Gmail)',
+          'ask-fwd-placeholder': 'Votre message pour Myron...',
+          'ask-fwd-btn': 'Envoyer',
+          'ask-thinking': 'Brembo réfléchit...',
+          'ask-sending': 'Envoi vers le Gmail de Myron...',
+          'ask-sent': 'Transmis ! Myron recevra votre message sur Gmail et elle vous répondra vite.',
+          'ask-err': 'Envoi impossible. Envoyez un e-mail directement :',
           'ai-cat5-tag': 'Coulisses Silicon Valley',
           'ai-freq-gossip': 'Hebdo · Confidentiel',
           'ai-cat5-title': 'La guerre des talents s\'intensifie entre les laboratoires d\'IA de pointe face à des valorisations records',
@@ -1425,7 +1510,7 @@
           'exp1-cat': 'Logiciel Clinique',
           'exp1-date': '[Déc 2013 – Jan 2016]',
           'exp1-org': 'MayaMiner Company LTD.',
-          'exp1-role': 'Ingénieur Logiciel Adjoint · Nouveau Taipei',
+          'exp1-role': 'Programmeur (Programmer) · Nouveau Taipei',
           'exp1-b1': 'Co-développement de logiciels d\'interface d\'information hospitalière et de systèmes de surveillance d\'anesthésie.',
           'exp1-b2': 'Exploitation de serveurs web et diagnostics réseau en milieu hospitalier.',
           'exp2-cat': 'Ventes Commerciales',
@@ -1469,8 +1554,16 @@
         }
       };
 
-      const order = ['en', 'zh-TW', 'zh-CN', 'fr'];
-      let lang = localStorage.getItem('myron_portfolio_lang_v7') || 'en';
+      // Merge extended languages (Thai, Vietnamese, Filipino, Persian)
+      if (window.EXTRA_I18N) {
+        Object.assign(i18n, window.EXTRA_I18N);
+      }
+      if (i18n['zh-TW']) i18n['zh-TW'].btn = '繁中';
+      if (i18n['zh-CN']) i18n['zh-CN'].btn = '简中';
+      if (i18n['fr']) i18n['fr'].btn = 'FR';
+
+      let lang = localStorage.getItem('myron_portfolio_lang_v8') || localStorage.getItem('myron_portfolio_lang_v7') || 'en';
+      if (!i18n[lang]) lang = 'en';
 
       // 6. Dynamic Pic. of the Day Loader
       let podData = null;
@@ -1505,9 +1598,10 @@
       };
 
       const applyLang = (target) => {
-        lang = target;
-        localStorage.setItem('myron_portfolio_lang_v7', target);
-        const dict = i18n[target] || i18n['en'];
+        lang = i18n[target] ? target : 'en';
+        localStorage.setItem('myron_portfolio_lang_v8', lang);
+        const baseDict = i18n['en'];
+        const dict = Object.assign({}, baseDict, i18n[lang]);
         if (dict.htmlLang) document.documentElement.setAttribute('lang', dict.htmlLang);
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
@@ -1519,14 +1613,34 @@
         });
         const btnText = document.getElementById('lang-btn-text');
         if (btnText && dict.btn) btnText.innerText = dict.btn;
+        // Highlight active language in dropdown
+        document.querySelectorAll('#lang-menu .lang-opt').forEach(opt => {
+          const active = opt.getAttribute('data-lang') === lang;
+          opt.classList.toggle('bg-sky-50', active);
+          opt.classList.toggle('text-[#1E3A8A]', active);
+          opt.classList.toggle('font-bold', active);
+        });
         renderPod();
         initIcons();
       };
 
       const langBtn = document.getElementById('lang-toggle-btn');
-      if (langBtn) {
-        langBtn.addEventListener('click', () => {
-          applyLang(order[(order.indexOf(lang) + 1) % order.length]);
+      const langMenu = document.getElementById('lang-menu');
+      if (langBtn && langMenu) {
+        langBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          langMenu.classList.toggle('hidden');
+        });
+        langMenu.querySelectorAll('.lang-opt').forEach(opt => {
+          opt.addEventListener('click', () => {
+            applyLang(opt.getAttribute('data-lang'));
+            langMenu.classList.add('hidden');
+          });
+        });
+        document.addEventListener('click', (e) => {
+          if (!langMenu.contains(e.target) && e.target !== langBtn) {
+            langMenu.classList.add('hidden');
+          }
         });
       }
       applyLang(lang);
@@ -1567,13 +1681,11 @@
       };
       initVisitorCounter();
 
-      // 8. Ask Me Interactive Chat Box (Default: Gmail via Google Apps Script + Telegram-Ready Hook)
+      // 8. Myron Agentic AI Assistant (Gemini 2.5 Flash via GAS + Instant Local Agentic Engine + Gmail Escalation)
       const ASK_ME_CONFIG = {
-        gmailEndpoint: 'https://script.google.com/macros/s/AKfycbx0WeOYsTsM5mF4yF198BVSdNaAJ5kY2d9uDqD7mCi83fAaqRkHKD_YXlhzbrZR2mL0/exec',
+        gasEndpoint: 'https://script.google.com/macros/s/AKfycbx0WeOYsTsM5mF4yF198BVSdNaAJ5kY2d9uDqD7mCi83fAaqRkHKD_YXlhzbrZR2mL0/exec',
         gmailAddress: 'fttmp66@gmail.com',
-        // Plug-and-play Telegram Relay (paste a Cloudflare Worker / Google Apps Script webhook URL here to keep Bot Token secret)
         telegramWebhookUrl: '',
-        // Optional direct Telegram Bot API (only fill if you accept public token visibility)
         telegramBotToken: '',
         telegramChatId: ''
       };
@@ -1583,109 +1695,431 @@
       const askMsgInput = document.getElementById('ask-msg-input');
       const askChatLog = document.getElementById('ask-chat-log');
       const askSendBtn = document.getElementById('ask-send-btn');
+      const askExpandBtn = document.getElementById('ask-expand-btn');
+      const askForwardBox = document.getElementById('ask-forward-box');
+      const askFwdMsg = document.getElementById('ask-fwd-msg');
+      const askFwdSend = document.getElementById('ask-fwd-send');
+      const askFwdClose = document.getElementById('ask-fwd-close');
 
-      const escapeHtml = (str) => str.replace(/[&<>"']/g, (m) => ({
+      const chatHistory = [];
+      let isExpanded = false;
+
+      if (askExpandBtn && askChatLog) {
+        askExpandBtn.addEventListener('click', () => {
+          isExpanded = !isExpanded;
+          askChatLog.style.maxHeight = isExpanded ? '260px' : '96px';
+          askExpandBtn.innerHTML = isExpanded
+            ? '<i data-lucide="minimize-2" class="w-3 h-3"></i>'
+            : '<i data-lucide="maximize-2" class="w-3 h-3"></i>';
+          initIcons();
+        });
+      }
+
+      const escapeHtml = (str) => String(str || '').replace(/[&<>"']/g, (m) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
 
-      const appendChatBubble = (role, htmlContent) => {
+      const executeAgentAction = (action) => {
+        if (!action || !action.type) return;
+        if (action.type === 'scroll') {
+          const el = document.querySelector(action.target);
+          if (el) {
+            const topY = el.getBoundingClientRect().top + window.scrollY - 64;
+            window.scrollTo({ top: topY, behavior: 'smooth' });
+          }
+        } else if (action.type === 'filter') {
+          const expSec = document.querySelector('#experience');
+          if (expSec) {
+            const topY = expSec.getBoundingClientRect().top + window.scrollY - 64;
+            window.scrollTo({ top: topY, behavior: 'smooth' });
+          }
+          const pill = document.querySelector(`#filter-buttons .filter-pill[data-filter="${action.target}"]`);
+          if (pill) pill.click();
+        } else if (action.type === 'link') {
+          if (String(action.target).startsWith('http')) {
+            window.open(action.target, '_blank', 'noopener,noreferrer');
+          } else {
+            window.location.href = action.target;
+          }
+        } else if (action.type === 'email') {
+          if (askForwardBox) {
+            askForwardBox.classList.remove('hidden');
+            if (askFwdMsg) askFwdMsg.focus();
+          }
+        } else if (action.type === 'gossip') {
+          showGossipTopic(action.target);
+        }
+      };
+
+      const getGossipPack = () => (window.BREMBO_GOSSIP && window.BREMBO_GOSSIP[lang]) || (window.BREMBO_GOSSIP && window.BREMBO_GOSSIP['en']);
+
+      const showGossipMenu = () => {
+        const g = getGossipPack();
+        if (!g) return;
+        if (!isExpanded && askExpandBtn) askExpandBtn.click();
+        appendChatBubble('bot', escapeHtml(g.menuIntro), [
+          { type: 'gossip', target: '1', label: g.btn1 },
+          { type: 'gossip', target: '2', label: g.btn2 },
+          { type: 'gossip', target: '3', label: g.btn3 }
+        ]);
+      };
+
+      const showGossipTopic = (num) => {
+        const g = getGossipPack();
+        if (!g) return;
+        if (num === 'menu') { showGossipMenu(); return; }
+        const text = num === '1' ? g.g1 : (num === '2' ? g.g2 : g.g3);
+        const actions = num === '3'
+          ? [{ type: 'email', target: 'open_forward', label: g.inviteBtn }, { type: 'gossip', target: 'menu', label: g.moreBtn }]
+          : [{ type: 'gossip', target: 'menu', label: g.moreBtn }, { type: 'email', target: 'open_forward', label: g.inviteBtn }];
+        appendChatBubble('bot', escapeHtml(text), actions);
+      };
+
+      const appendChatBubble = (role, htmlContent, actions = []) => {
         if (!askChatLog) return null;
         const wrapper = document.createElement('div');
         if (role === 'user') {
           wrapper.className = 'flex justify-end';
           wrapper.innerHTML = `<div class="bg-[#0284C7] text-white rounded-xl rounded-tr-sm px-2.5 py-1.5 max-w-[88%] leading-snug break-words shadow-xs">${htmlContent}</div>`;
         } else {
-          wrapper.className = 'flex items-start gap-2';
-          wrapper.innerHTML = `
-            <span class="w-5 h-5 rounded-full bg-[#1E3A8A] text-white font-mono text-[9px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">MH</span>
-            <div class="bg-white border border-slate-200/80 text-[#374151] rounded-xl rounded-tl-sm px-2.5 py-1.5 leading-snug break-words shadow-[0_1px_2px_rgba(0,0,0,0.03)]">${htmlContent}</div>
-          `;
+          wrapper.className = 'flex items-start gap-1.5';
+          const contentWrap = document.createElement('div');
+          contentWrap.className = 'bg-white border border-slate-200/80 text-[#374151] rounded-xl rounded-tl-sm px-2.5 py-1.5 leading-snug break-words shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-1.5 max-w-[90%]';
+          const textDiv = document.createElement('div');
+          textDiv.innerHTML = htmlContent;
+          contentWrap.appendChild(textDiv);
+
+          if (Array.isArray(actions) && actions.length > 0) {
+            const btnRow = document.createElement('div');
+            btnRow.className = 'flex flex-wrap gap-1 pt-0.5';
+            actions.slice(0, 3).forEach((act) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-sky-50 hover:bg-sky-100 text-[#0369A1] border border-sky-200 text-[10px] font-bold transition-colors cursor-pointer';
+              btn.textContent = act.label || 'Go →';
+              btn.addEventListener('click', () => executeAgentAction(act));
+              btnRow.appendChild(btn);
+            });
+            contentWrap.appendChild(btnRow);
+          }
+
+          wrapper.innerHTML = `<span class="w-4 h-4 rounded-full bg-[#1E3A8A] text-white font-mono text-[8px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">B</span>`;
+          wrapper.appendChild(contentWrap);
         }
         askChatLog.appendChild(wrapper);
         askChatLog.scrollTop = askChatLog.scrollHeight;
         return wrapper;
       };
 
-      if (askMsgInput && askForm) {
-        askMsgInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            askForm.requestSubmit();
-          }
-        });
+      // Instant Built-in Agentic Knowledge & Tool Engine (Works offline/without API Key, auto-matches language)
+      const localAgentReply = (rawMsg) => {
+        const q = rawMsg.toLowerCase();
+        const isZh = /[\u4e00-\u9fff]/.test(rawMsg) || lang === 'zh-TW' || lang === 'zh-CN';
+        const g = getGossipPack();
 
+        // 0. Playful Gossip & Small Talk
+        if (/八卦|秘密|私下|糖果|巧克力|挑剔|怪人|午餐|吃飯|吃饭|健身|感冒|生病|可憐|可怜|閒聊|闲聊|聊天|gossip|secret|candy|chocolate|lunch|gym|cold|sick|potin|เม้าท์|tám|tsismis|غیبت/.test(q) && g) {
+          if (/糖果|巧克力|挑剔|怪人|candy|chocolate/.test(q)) {
+            return { reply: g.g1, actions: [{ type: 'gossip', target: 'menu', label: g.moreBtn }, { type: 'email', target: 'open_forward', label: g.inviteBtn }] };
+          }
+          if (/午餐|吃飯|吃饭|lunch/.test(q)) {
+            return { reply: g.g2, actions: [{ type: 'gossip', target: 'menu', label: g.moreBtn }, { type: 'email', target: 'open_forward', label: g.inviteBtn }] };
+          }
+          if (/健身|感冒|生病|可憐|可怜|gym|cold|sick/.test(q)) {
+            return { reply: g.g3, actions: [{ type: 'email', target: 'open_forward', label: g.inviteBtn }, { type: 'gossip', target: 'menu', label: g.moreBtn }] };
+          }
+          return {
+            reply: g.menuIntro,
+            actions: [
+              { type: 'gossip', target: '1', label: g.btn1 },
+              { type: 'gossip', target: '2', label: g.btn2 },
+              { type: 'gossip', target: '3', label: g.btn3 }
+            ]
+          };
+        }
+
+        // 0.5 Casual Banter / Laughing
+        if (/^(哈哈|笑死|真的嗎|真的吗|好笑|好可愛|好可爱|lol|haha|lmao|really|funny|yes|好啊|想聽|想听|要)/.test(q) && g) {
+          return {
+            reply: isZh ? '😆 哈哈哈對吧！趁 Myron 還沒發現，要不要再聽一個她的秘密，還是直接發善心約她去吃健康餐或健身？' : '😆 Haha right?! While Myron still hasn\'t noticed, want another gossip topic or want to invite her for healthy food / gym?',
+            actions: [
+              { type: 'gossip', target: 'menu', label: g.moreBtn },
+              { type: 'email', target: 'open_forward', label: g.inviteBtn }
+            ]
+          };
+        }
+
+        // 1. Christmas Tree Photo Contest
+        if (/聖誕|圣诞|樹|树|攝影|摄影|比賽|比赛|獎金|奖金|christmas|xmas|contest|photo|gallery|展示牆|展示墙|12\/26|12\/27/.test(q)) {
+          return isZh ? {
+            reply: '🎄「長庚校園聖誕樹攝影比賽」拍攝標的為管理大樓 2 樓平台聖誕樹！第一名 NT$600、第二名 NT$300（禁用 AI 修圖），AI 獎 NT$200 × 3（限原圖+AI），每人限擇一組別。截止 12/26 00:00，中午 12:00 公布結果！',
+            actions: [
+              { type: 'link', target: 'christmas-contest.html', label: '前往報名上傳 →' },
+              { type: 'link', target: 'christmas-gallery.html', label: '查看作品展示牆 →' }
+            ]
+          } : {
+            reply: '🎄 The CGU Campus Christmas Tree Photo Contest features the tree at Management Bldg 2F! Prizes: 1st NT$600, 2nd NT$300 (no AI edits), AI Award NT$200 × 3 (original + AI). One category per person; deadline Dec 26, 00:00!',
+            actions: [
+              { type: 'link', target: 'christmas-contest.html', label: 'Submit Entry →' },
+              { type: 'link', target: 'christmas-gallery.html', label: 'View Gallery →' }
+            ]
+          };
+        }
+
+        // 2. Medical AI Research / CGU Brain Ma Lab
+        if (/研究|論文|论文|醫療|医疗|醫學|医学|影像|淋巴|內視鏡|内视镜|血管|碩士|硕士|長庚|长庚|brain ma|research|nndetection|ct|lymph|endoscopic|vessel|cgu/.test(q)) {
+          return isZh ? {
+            reply: '🔬 Myron 目前就讀長庚大學 AI 碩士班（Brain Ma Lab），主力研究包含：① 以 3D nnDetection 進行電腦斷層（CT）淋巴結自動偵測；② 大腸內視鏡微創手術之即時血管預測與分割系統（皆為進行中未公開研究）。',
+            actions: [
+              { type: 'scroll', target: '#research', label: '跳至研究亮點 ↓' },
+              { type: 'filter', target: 'ai', label: '篩選 AI Research 經歷' }
+            ]
+          } : {
+            reply: '🔬 At Chang Gung University\'s Brain Ma Lab, Myron researches: (1) Automated CT Lymph Node Detection with 3D nnDetection, and (2) Real-time endoscopic surgical vessel prediction & segmentation.',
+            actions: [
+              { type: 'scroll', target: '#research', label: 'View Research ↓' },
+              { type: 'filter', target: 'ai', label: 'Filter AI Research' }
+            ]
+          };
+        }
+
+        // 3. Hardware / HP / Intel / Quanta
+        if (/hp|intel|quanta|廣達|广达|驅動|驱动|資安|资安|驗證|验证|硬體|硬件|security|driver|tpm|boot|firmware/.test(q)) {
+          return isZh ? {
+            reply: '💻 Myron 擁有紮實的系統底層與資安驗證經驗：2019–2023 年於廣達電腦（Quanta）負責消費型筆電官方驅動發布並與 Intel/AMD/NVIDIA 聯合除錯；2023–2025 年於 HP/Intel 聯合資安驗證實驗室負責 Secure Boot、TPM 加密與韌體完整性驗證。',
+            actions: [
+              { type: 'filter', target: 'hardware', label: '查看驅動與資安經歷 ↓' }
+            ]
+          } : {
+            reply: '💻 Myron has deep systems experience: Laptop Driver Engineer at Quanta (2019–2023) collaborating with Intel/AMD/NVIDIA, followed by Security Validation Engineer at the HP/Intel Joint Lab (2023–2025) focusing on Secure Boot, TPM & firmware integrity.',
+            actions: [
+              { type: 'filter', target: 'hardware', label: 'Filter Hardware & Validation ↓' }
+            ]
+          };
+        }
+
+        // 4. Instructor / Teaching / KMU / Hungkuang
+        if (/講師|讲师|教學|教学|高醫|高医|弘光|夏令營|夏令营|導師|导师|instructor|teach|mentor|kmu|hungkuang/.test(q)) {
+          return isZh ? {
+            reply: '🎓 Myron 也擔任醫療 AI 講師與業師（2026–至今），曾指導高雄醫學大學 7 天 AI 夏令營團隊榮獲第二名與最佳簡報獎，並於弘光科技大學護理系授課醫學影像 AI 實務與辨識誤差解析。',
+            actions: [
+              { type: 'filter', target: 'instructor', label: '查看講師經歷 ↓' }
+            ]
+          } : {
+            reply: '🎓 Myron serves as a Healthcare AI Instructor & Mentor (2026–Present), mentoring teams at KMU\'s 7-day AI Summer Camp (2nd Place & Best Presentation) and teaching medical imaging AI at Hungkuang University.',
+            actions: [
+              { type: 'filter', target: 'instructor', label: 'Filter AI Instructor ↓' }
+            ]
+          };
+        }
+
+        // 5. Career / Experience Overview / Software / Sales / Certifications
+        if (/經歷|经历|工作|履歷|履历|背景|證照|证照|簡介|简介|永慶|永庆|mayaminer|career|experience|work|background|cert|rhcsa|mcp|about|who/.test(q)) {
+          return isZh ? {
+            reply: '🧭 Myron 橫跨臨床軟體（MayaMiner 醫院麻醉監控系統）、商務銷售（永慶房屋首案 5 小時完銷）、筆電驅動（廣達）、資安驗證（HP/Intel）到長庚醫療 AI 研究與教學，並持有 Red Hat RHCSA 與 Microsoft HTML5/MCP 等三張國際證照！',
+            actions: [
+              { type: 'scroll', target: '#experience', label: '瀏覽完整經歷時間軸 ↓' },
+              { type: 'scroll', target: '#about', label: '查看證照與簡介 ↓' }
+            ]
+          } : {
+            reply: '🧭 Myron brings 10+ years spanning clinical software (MayaMiner), commercial sales (Yung-Ching), laptop drivers (Quanta), security validation (HP/Intel), and Medical AI research & teaching at CGU, backed by Red Hat RHCSA & Microsoft certifications.',
+            actions: [
+              { type: 'scroll', target: '#experience', label: 'Explore Timeline ↓' },
+              { type: 'scroll', target: '#about', label: 'View Certifications ↓' }
+            ]
+          };
+        }
+
+        // 6. Kinmen Bike Challenge
+        if (/金門|金门|單車|单车|腳踏車|脚踏车|騎車|骑车|蝴蝶結|蝴蝶结|kinmen|bike|cycling/.test(q)) {
+          return isZh ? {
+            reply: '🚴「金門 5 天 4 夜蝴蝶結單車挑戰賽」是 Myron 發起的 120 公里 GPS 軌跡繪圖挑戰，橫跨大小金門，完成指定任務還可獲得 NT$5,000 完賽獎金！',
+            actions: [
+              { type: 'link', target: 'kinmen.html', label: '查看金門單車挑戰賽 →' }
+            ]
+          } : {
+            reply: '🚴 The Kinmen 5D4N Bowknot Cycling Challenge is a 120km GPS-art ride across Greater & Lesser Kinmen with a NT$5,000 completion bonus!',
+            actions: [
+              { type: 'link', target: 'kinmen.html', label: 'View Kinmen Challenge →' }
+            ]
+          };
+        }
+
+        // 7. Left Sidebar Modules: AI Briefing / Pic of the Day / WASSUP CGU LINE Bot (co-work with 冠穎 & 吳笨 Randy)
+        if (/左側|左侧|專欄|专栏|板塊|板块|wassup|line|bot|長庚大小事|长庚大小事|冠穎|冠颖|吳笨|吴笨|randy|新聞|新闻|簡報|简报|每日|畫|画|抽象|briefing|pic|art|rag|sidebar/.test(q)) {
+          return isZh ? {
+            reply: '✨ 網站左側有三個超讚的 AI 專欄：\n① AI BRIEFING：每日 08:00 更新全球 AI 科技新聞與每週重磅里程碑；\n② Pic. of the day：自動化 AI 每日依全球時事生成獨一無二的高彩抽象畫與設計概念並典藏於 GitHub；\n③ What\'s UP! 長庚大小事（WASSUP CGU）LINE Bot：Myron 與組員「冠穎 & 吳笨（Randy）」共同合作（co-work）的多語 RAG 校園公告機器人！',
+            actions: [
+              { type: 'link', target: 'ai-briefing.html', label: '開啟 AI Briefing →' },
+              { type: 'link', target: 'https://iamkylee.github.io/learning-space/notes/cgu-campus-linebot.html', label: '看 WASSUP CGU 提案 ↗' }
+            ]
+          } : {
+            reply: '✨ The left sidebar highlights three AI modules:\n(1) AI BRIEFING: Daily 08:00 TST global AI news & weekly milestones;\n(2) Pic. of the day: Automated daily FLUX.1 abstract art inspired by global headlines;\n(3) What\'s UP! Campus Bot (WASSUP CGU): A multilingual RAG LINE Bot co-worked by Myron with her teammates Guan-Ying (冠穎) & Randy (吳笨)!',
+            actions: [
+              { type: 'link', target: 'ai-briefing.html', label: 'Open AI Briefing →' },
+              { type: 'link', target: 'https://iamkylee.github.io/learning-space/notes/cgu-campus-linebot.html', label: 'View WASSUP CGU ↗' }
+            ]
+          };
+        }
+
+        // 8. Contact / Collaborate / Hire / Leave message for Myron
+        if (/聯絡|联络|聯繫|联系|合作|找她|找他|寄信|留言|信箱|轉達|转达|面試|面试|contact|email|gmail|hire|collab|message|reach|talk/.test(q)) {
+          return isZh ? {
+            reply: '📩 沒問題！您可以點擊下方按鈕直接留言並留下您的 Email 或稱呼，Brembo 會立刻幫您把訊息轉寄到 Myron 的 Gmail（fttmp66@gmail.com）給她看！',
+            actions: [
+              { type: 'email', target: 'open_forward', label: '📩 立即留言給 Myron' }
+            ]
+          } : {
+            reply: '📩 Happy to connect you! Click below to leave your message and contact info, and Brembo will forward it straight to Myron\'s Gmail (fttmp66@gmail.com) for her.',
+            actions: [
+              { type: 'email', target: 'open_forward', label: '📩 Forward to Myron' }
+            ]
+          };
+        }
+
+        // 9. General / Greeting / Unknown -> Friendly Brembo overview
+        return isZh ? {
+          reply: '👋 哈囉！我是 Brembo，Myron 的專屬 AI 代理機器人！您可以問我她的「醫療 AI 研究」、「HP/廣達/MayaMiner Programmer 經歷」、「左側 AI BRIEFING、Pic. of the day 與和冠穎＆吳笨(Randy)合作的 WASSUP CGU」、「長庚聖誕樹攝影比賽」，或是請我直接轉達訊息給她喔！',
+          actions: [
+            { type: 'scroll', target: '#experience', label: '看她的經歷時間軸 ↓' },
+            { type: 'email', target: 'open_forward', label: '📩 留言給 Myron' }
+          ]
+        } : {
+          reply: '👋 Hi! I\'m Brembo, Myron\'s AI Agent! Ask me about her Medical AI research, her HP/Quanta/MayaMiner career, the left sidebar (AI Briefing, Pic. of the day & WASSUP CGU co-worked with Guan-Ying & Randy), or the CGU Christmas Photo Contest—or let me forward a message to her!',
+          actions: [
+            { type: 'scroll', target: '#experience', label: 'Explore Her Experience ↓' },
+            { type: 'email', target: 'open_forward', label: '📩 Message Myron' }
+          ]
+        };
+      };
+
+      // Handle sending a visitor query to the Agentic Brain (Gemini via GAS -> seamless local fallback)
+      const askAgent = async (msg) => {
+        const dict = i18n[lang] || i18n['en'];
+        appendChatBubble('user', escapeHtml(msg));
+        if (askSendBtn) askSendBtn.disabled = true;
+
+        const thinkingBubble = appendChatBubble('bot', `<span class="text-slate-400 italic">${escapeHtml(dict['ask-thinking'] || 'Thinking...')}</span>`);
+
+        let responseObj = null;
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 12000);
+          const res = await fetch(ASK_ME_CONFIG.gasEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'agent_chat',
+              message: msg,
+              lang: lang,
+              history: chatHistory.slice(-6)
+            }),
+            redirect: 'follow',
+            signal: controller.signal
+          });
+          clearTimeout(timer);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.success && data.reply) {
+              responseObj = { reply: data.reply, actions: data.actions || [] };
+            }
+          }
+        } catch (_) {}
+
+        if (!responseObj) {
+          responseObj = localAgentReply(msg);
+        }
+
+        if (thinkingBubble) thinkingBubble.remove();
+        appendChatBubble('bot', escapeHtml(responseObj.reply).replace(/\n/g, '<br>'), responseObj.actions);
+
+        chatHistory.push({ role: 'user', text: msg });
+        chatHistory.push({ role: 'model', text: responseObj.reply });
+        if (askSendBtn) askSendBtn.disabled = false;
+      };
+
+      // Handle direct Gmail forwarding when user explicitly clicks "Forward to Myron"
+      let lastFwdTs = 0;
+      const sendDirectToMyron = async () => {
+        const hp = document.getElementById('ask-hp') ? document.getElementById('ask-hp').value.trim() : '';
+        if (hp !== '') return;
+        const msg = askFwdMsg ? askFwdMsg.value.trim() : '';
+        if (msg.length < 2) return;
+        if (Date.now() - lastFwdTs < 15000) return;
+        lastFwdTs = Date.now();
+        const sender = askSenderInput ? askSenderInput.value.trim() : '';
+        const dict = i18n[lang] || i18n['en'];
+
+        if (askForwardBox) askForwardBox.classList.add('hidden');
+        appendChatBubble('user', `📩 ${escapeHtml(msg)}`);
+        if (askFwdMsg) askFwdMsg.value = '';
+        const statusBubble = appendChatBubble('bot', `<span class="text-slate-400 italic">${escapeHtml(dict['ask-sending'] || 'Sending...')}</span>`);
+
+        try {
+          const res = await fetch(ASK_ME_CONFIG.gasEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'ask_me',
+              _hp: hp,
+              sender: sender || 'Portfolio Visitor',
+              message: msg,
+              page: window.location.href
+            }),
+            redirect: 'follow'
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data.success) throw new Error(data.message || 'GAS error');
+          if (statusBubble) statusBubble.remove();
+          appendChatBubble('bot', escapeHtml(dict['ask-sent'] || 'Sent to Myron!'));
+        } catch (_) {
+          if (statusBubble) statusBubble.remove();
+          const mailtoUrl = `mailto:${ASK_ME_CONFIG.gmailAddress}?subject=${encodeURIComponent('[Portfolio Ask Me] Message')}&body=${encodeURIComponent(msg + (sender ? '\n\nFrom: ' + sender : ''))}`;
+          appendChatBubble('bot', `${escapeHtml(dict['ask-err'] || 'Email directly:')} <a href="${mailtoUrl}" class="underline font-bold text-[#0284C7]">${ASK_ME_CONFIG.gmailAddress}</a>`);
+        }
+      };
+
+      if (askFwdSend) askFwdSend.addEventListener('click', sendDirectToMyron);
+      if (askFwdMsg) {
+        askFwdMsg.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); sendDirectToMyron(); }
+        });
+      }
+      if (askFwdClose && askForwardBox) {
+        askFwdClose.addEventListener('click', () => askForwardBox.classList.add('hidden'));
+      }
+
+      // Wire quick prompt chips
+      document.querySelectorAll('.ask-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const kind = chip.getAttribute('data-chip');
+          const isZh = (lang === 'zh-TW' || lang === 'zh-CN');
+          if (kind === 'contact') {
+            executeAgentAction({ type: 'email', target: 'open_forward' });
+            return;
+          }
+          if (kind === 'gossip') {
+            showGossipMenu();
+            return;
+          }
+          const prompts = {
+            experience: isZh ? '請 Brembo 介紹 Myron 的工作經歷與證照亮點' : 'Tell me about Myron\'s career experience and certifications',
+            research: isZh ? 'Myron 在長庚大學做什麼醫療 AI 研究？' : 'What Medical AI research is Myron doing at CGU?',
+            sidebar: isZh ? '請介紹左側板塊的 AI BRIEFING、Pic. of the day 與 WASSUP CGU LINE Bot！' : 'Tell me about the left sidebar: AI Briefing, Pic. of the day, and WASSUP CGU LINE Bot!',
+            xmas: isZh ? '長庚校園聖誕樹攝影比賽的規則與獎金是什麼？' : 'What are the rules and prizes for the CGU Christmas Tree Photo Contest?'
+          };
+          if (prompts[kind]) askAgent(prompts[kind]);
+        });
+      });
+
+      if (askMsgInput && askForm) {
         askForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const msg = askMsgInput.value.trim();
           if (!msg) return;
-
-          const sender = askSenderInput ? askSenderInput.value.trim() : '';
-          const dict = i18n[lang] || i18n['en'];
-          const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sender);
-
-          appendChatBubble('user', escapeHtml(msg));
           askMsgInput.value = '';
-          if (askSendBtn) askSendBtn.disabled = true;
-
-          const statusBubble = appendChatBubble('bot', `<span class="text-slate-400 italic">${escapeHtml(dict['ask-sending'] || 'Sending...')}</span>`);
-
-          const tasks = [];
-
-          // Channel 1: Gmail via Google Apps Script Web App (text/plain avoids CORS preflight)
-          const gmailPayload = {
-            type: 'ask_me',
-            sender: sender || 'Portfolio Visitor',
-            message: msg,
-            page: window.location.href
-          };
-
-          tasks.push(
-            fetch(ASK_ME_CONFIG.gmailEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(gmailPayload),
-              redirect: 'follow'
-            }).then(async (r) => {
-              if (!r.ok) throw new Error('Gmail HTTP ' + r.status);
-              const data = await r.json();
-              if (!data.success) throw new Error(data.message || 'GAS error');
-              return data;
-            })
-          );
-
-          // Channel 2 (Optional): Telegram Webhook Relay or Direct Bot API
-          if (ASK_ME_CONFIG.telegramWebhookUrl) {
-            tasks.push(
-              fetch(ASK_ME_CONFIG.telegramWebhookUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ sender: sender || 'Visitor', message: msg, page: window.location.href })
-              })
-            );
-          } else if (ASK_ME_CONFIG.telegramBotToken && ASK_ME_CONFIG.telegramChatId) {
-            const tgText = `💬 Portfolio Ask Me\nFrom: ${sender || 'Visitor'}\nMessage:\n${msg}`;
-            tasks.push(
-              fetch(`https://api.telegram.org/bot${ASK_ME_CONFIG.telegramBotToken}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ chat_id: ASK_ME_CONFIG.telegramChatId, text: tgText })
-              })
-            );
-          }
-
-          const results = await Promise.allSettled(tasks);
-          const anySuccess = results.some(r => r.status === 'fulfilled');
-
-          if (statusBubble) statusBubble.remove();
-
-          if (anySuccess) {
-            appendChatBubble('bot', escapeHtml(dict['ask-sent'] || 'Sent! Thanks for your question.'));
-          } else {
-            const mailtoUrl = `mailto:${ASK_ME_CONFIG.gmailAddress}?subject=${encodeURIComponent('[Portfolio Ask Me] Question')}&body=${encodeURIComponent(msg + (sender ? '\n\nFrom: ' + sender : ''))}`;
-            appendChatBubble('bot', `${escapeHtml(dict['ask-err'] || 'Could not send right now. Email directly:')} <a href="${mailtoUrl}" class="underline font-bold text-[#0284C7]">${ASK_ME_CONFIG.gmailAddress}</a>`);
-          }
-
-          if (askSendBtn) askSendBtn.disabled = false;
+          await askAgent(msg);
         });
       }
     });
