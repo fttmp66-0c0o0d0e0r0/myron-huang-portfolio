@@ -39,7 +39,8 @@ CRITICAL IDENTITY & PRIVACY RULES:
   5. Chang Gung University · Brain Ma Lab (Feb 2026 - Present): AI Graduate Researcher (Medical Imaging AI).
   6. KMU & Hungkuang University (Jul 2026 - Present): Healthcare AI Instructor & Mentor — mentored teams at KMU 7-day Summer Camp (2nd Place & Best Presentation) and taught medical imaging AI at Hungkuang Nursing.
 - Certifications: Red Hat RHCSA (Jun 2013), Microsoft Programming in HTML5 with JS & CSS3 Specialist (May 2014), Microsoft Certified Professional MCP (May 2014).
-- Left Sidebar Highlights (3 Featured Modules on this Website):
+- Left Sidebar Highlights (4 Featured Modules on this Website):
+  0. NASA Nancy Grace Roman Space Telescope — Adopt a Pixel: Myron officially adopted Pixel #01187887 from NASA's Roman Space Telescope's first deep-space images (https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/).
   1. AI BRIEFING (ai-briefing.html): Updated daily at 08:00 TST, curating Daily AI News & New Tech alongside Weekly AI Milestones, Security, and Silicon Valley insider insights.
   2. Pic. of the day: Powered by an automated Daily AI Visual Agent running at 08:00 TST every day (FLUX.1 abstract art archived to GitHub "Daily Pic").
   3. What's UP! 長庚大小事 (WASSUP CGU Campus LINE Bot): Co-worked by Myron together with her teammates 冠穎 (Guan-Ying) & 吳笨 (Randy)! Self-updating multilingual RAG LINE Bot proposal for CGU international students with Human-in-the-loop verification.

@@ -257,8 +257,58 @@
   <div class="max-w-[1380px] mx-auto px-6">
     <div class="flex flex-col lg:flex-row items-start gap-8 lg:gap-12">
 
-      <!-- LEFT COLUMN: Featured Daily AI News Capsule (Green Box) + Pic of the Day + LineBot -->
+      <!-- LEFT COLUMN: NASA Adopt a Pixel + Featured Daily AI News + Pic of the Day + LineBot -->
       <aside id="ai-briefing" class="w-full lg:w-[310px] xl:w-[330px] flex-shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4.5rem)] lg:overflow-y-auto custom-scrollbar py-2 pr-2 scroll-mt-20 min-w-0">
+
+        <!-- 0. NASA Nancy Grace Roman Space Telescope: Adopt a Pixel Certificate -->
+        <div class="swiss-card rounded-xl p-4 sm:p-5 space-y-3 mb-3.5 border-l-4 border-l-[#0B3D91] shadow-sm">
+          <!-- Header: NASA Badge + Pixel ID -->
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-gradient-to-r from-[#0B3D91] to-[#6D28D9] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
+              <i data-lucide="orbit" class="w-3 h-3"></i>
+              <span data-i18n="nasa-badge">NASA · ADOPT A PIXEL</span>
+            </span>
+            <span class="font-mono text-[10px] font-bold text-[#6D28D9] bg-purple-50 px-2 py-0.5 rounded border border-purple-200/80" title="Unique Pixel Identification Number">
+              #01187887
+            </span>
+          </div>
+
+          <!-- Certificate Thumbnail (Click to Zoom in Lightbox) -->
+          <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-white group cursor-pointer poster-lightbox-trigger"
+               data-img="./assets/nasa-roman-pixel-01187887.jpg"
+               data-title="NASA Nancy Grace Roman Space Telescope · Adopt a Pixel (#01187887)">
+            <img src="./assets/nasa-roman-pixel-01187887.jpg"
+                 alt="NASA Nancy Grace Roman Space Telescope Adopt a Pixel Certificate - Myron Huang (#01187887)"
+                 class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3D91]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-2 text-white">
+              <span class="text-[10px] font-mono font-bold inline-flex items-center gap-1 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
+                <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                <span data-i18n="nasa-zoom">Click to expand</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- NASA Activity Description -->
+          <div class="space-y-1">
+            <h2 class="text-xs sm:text-sm font-bold text-[#111827] leading-snug" data-i18n="nasa-title">
+              Nancy Grace Roman Space Telescope
+            </h2>
+            <p class="text-[11px] text-[#4B5563] leading-relaxed" data-i18n="nasa-desc">
+              Official steward of Pixel #01187887 from NASA's next-gen Roman Space Telescope first images—a public campaign celebrating 300-megapixel deep-space exploration of dark energy and exoplanets.
+            </p>
+          </div>
+
+          <!-- Footer Official Link -->
+          <div class="pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between">
+            <span class="text-[10px] font-mono text-[#6B7280]">NASA Science</span>
+            <a href="https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-xs font-bold text-[#0B3D91] hover:text-[#6D28D9] transition-colors group"
+               title="Visit NASA Roman Space Telescope Adopt a Pixel">
+              <span data-i18n="nasa-link">About NASA Mission</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+            </a>
+          </div>
+        </div>
         
         <!-- Green Box Featured Card -->
         <div class="swiss-card rounded-xl p-4 sm:p-5 space-y-3.5 border-l-4 border-l-[#2563EB] shadow-sm">
@@ -1016,6 +1066,11 @@
           'nav-research': 'Research',
           'nav-kinmen': 'Kinmen Bike Challenge &rarr;',
           'nav-xmas': 'Xmas Photo Contest',
+          'nasa-badge': 'NASA · ADOPT A PIXEL',
+          'nasa-zoom': 'Click to expand',
+          'nasa-title': 'Nancy Grace Roman Space Telescope',
+          'nasa-desc': 'Official steward of Pixel #01187887 from NASA\'s next-gen Roman Space Telescope first images—a public campaign celebrating 300-megapixel deep-space exploration of dark energy and exoplanets.',
+          'nasa-link': 'About NASA Mission',
           'ai-badge': 'AI BRIEFING',
           'ai-sync': '08:00 TST',
           'ai-title': 'Daily & Weekly AI News',
@@ -1152,6 +1207,11 @@
           'nav-research': '研究',
           'nav-kinmen': '金門單車挑戰者招募中 &rarr;',
           'nav-xmas': '聖誕樹攝影賽',
+          'nasa-badge': 'NASA · 像素認養證書',
+          'nasa-zoom': '點擊放大檢視證書',
+          'nasa-title': 'NASA 羅曼太空望遠鏡 · 認養一顆宇宙像素',
+          'nasa-desc': 'Myron 正式認養 NASA 次世代「南希·格雷斯·羅曼太空望遠鏡（Roman Space Telescope）」首批深空影像中的第 #01187887 號像素！此活動邀請全球民眾共同參與探索暗能量與系外行星的 3 億畫素宇宙任務。',
+          'nasa-link': '探索 NASA 官方活動',
           'ai-badge': 'AI 情報站',
           'ai-sync': '08:00 TST',
           'ai-title': '每日 / 每週 AI 新聞精選',
@@ -1288,6 +1348,11 @@
           'nav-research': '研究',
           'nav-kinmen': '金门单车挑战者招募中 &rarr;',
           'nav-xmas': '圣诞树摄影赛',
+          'nasa-badge': 'NASA · 像素认养证书',
+          'nasa-zoom': '点击放大查看证书',
+          'nasa-title': 'NASA 罗曼太空望远镜 · 认养一颗宇宙像素',
+          'nasa-desc': 'Myron 正式认养 NASA 次世代「南希·格雷斯·罗曼太空望远镜（Roman Space Telescope）」首批深空影像中的第 #01187887 号像素！该活动邀请全球公众共同参与探索暗能量与系外行星的 3 亿像素宇宙任务。',
+          'nasa-link': '探索 NASA 官方活动',
           'ai-badge': 'AI 情报站',
           'ai-sync': '08:00 TST',
           'ai-title': '每日 / 每周 AI 新闻精选',
@@ -1424,6 +1489,11 @@
           'nav-research': 'Recherche',
           'nav-kinmen': 'Défi Vélo Kinmen &rarr;',
           'nav-xmas': 'Concours Photo Noël',
+          'nasa-badge': 'NASA · ADOPT A PIXEL',
+          'nasa-zoom': 'Cliquer pour agrandir',
+          'nasa-title': 'Télescope Spatial Nancy Grace Roman',
+          'nasa-desc': 'Gardienne officielle du pixel #01187887 des premières images du télescope spatial Roman de la NASA—une campagne célébrant l\'exploration de l\'énergie noire et des exoplanètes.',
+          'nasa-link': 'Découvrir la mission NASA',
           'ai-badge': 'VEILLE IA',
           'ai-sync': '08:00 TST',
           'ai-title': 'Actualités IA (Quotidien &amp; Hebdo)',
@@ -1945,19 +2015,32 @@
           };
         }
 
-        // 7. Left Sidebar Modules: AI Briefing / Pic of the Day / WASSUP CGU LINE Bot (co-work with 冠穎 & 吳笨 Randy)
-        if (/左側|左侧|專欄|专栏|板塊|板块|wassup|line|bot|長庚大小事|长庚大小事|冠穎|冠颖|吳笨|吴笨|randy|新聞|新闻|簡報|简报|每日|畫|画|抽象|briefing|pic|art|rag|sidebar/.test(q)) {
+        // 7. Left Sidebar Modules: NASA Adopt a Pixel / AI Briefing / Pic of the Day / WASSUP CGU LINE Bot
+        if (/nasa|roman|pixel|望遠鏡|望远镜|像素|宇宙|太空|左側|左侧|專欄|专栏|板塊|板块|wassup|line|bot|長庚大小事|长庚大小事|冠穎|冠颖|吳笨|吴笨|randy|新聞|新闻|簡報|简报|每日|畫|画|抽象|briefing|pic|art|rag|sidebar/.test(q)) {
+          if (/nasa|roman|pixel|望遠鏡|望远镜|像素|宇宙|太空/.test(q)) {
+            return isZh ? {
+              reply: '🔭 超酷的！Myron 參加了 NASA「Nancy Grace Roman Space Telescope」的 Adopt a Pixel 官方活動，正式認養了首批深空影像中的第 #01187887 號像素！證書就在左側最上方，點擊還能放大檢視喔！',
+              actions: [
+                { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: '前往 NASA 官方活動 ↗' }
+              ]
+            } : {
+              reply: '🔭 How cool is this! Myron joined NASA\'s Nancy Grace Roman Space Telescope "Adopt a Pixel" campaign and officially adopted Pixel #01187887 from its first deep-space images! You can view and zoom her certificate right at the top of the left sidebar.',
+              actions: [
+                { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: 'Visit NASA Campaign ↗' }
+              ]
+            };
+          }
           return isZh ? {
-            reply: '✨ 網站左側有三個超讚的 AI 專欄：\n① AI BRIEFING：每日 08:00 更新全球 AI 科技新聞與每週重磅里程碑；\n② Pic. of the day：自動化 AI 每日依全球時事生成獨一無二的高彩抽象畫與設計概念並典藏於 GitHub；\n③ What\'s UP! 長庚大小事（WASSUP CGU）LINE Bot：Myron 與組員「冠穎 & 吳笨（Randy）」共同合作（co-work）的多語 RAG 校園公告機器人！',
+            reply: '✨ 網站左側有四個超讚的精選專欄：\n① NASA Adopt a Pixel：Myron 認養了羅曼太空望遠鏡首批影像第 #01187887 號像素；\n② AI BRIEFING：每日 08:00 更新全球 AI 科技新聞；\n③ Pic. of the day：AI 每日依全球時事生成抽象畫；\n④ What\'s UP! 長庚大小事（WASSUP CGU）：Myron 與組員「冠穎 & 吳笨（Randy）」co-work 的多語 RAG LINE Bot！',
             actions: [
-              { type: 'link', target: 'ai-briefing.html', label: '開啟 AI Briefing →' },
-              { type: 'link', target: 'https://iamkylee.github.io/learning-space/notes/cgu-campus-linebot.html', label: '看 WASSUP CGU 提案 ↗' }
+              { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: '看 NASA 活動 ↗' },
+              { type: 'link', target: 'ai-briefing.html', label: '開啟 AI Briefing →' }
             ]
           } : {
-            reply: '✨ The left sidebar highlights three AI modules:\n(1) AI BRIEFING: Daily 08:00 TST global AI news & weekly milestones;\n(2) Pic. of the day: Automated daily FLUX.1 abstract art inspired by global headlines;\n(3) What\'s UP! Campus Bot (WASSUP CGU): A multilingual RAG LINE Bot co-worked by Myron with her teammates Guan-Ying (冠穎) & Randy (吳笨)!',
+            reply: '✨ The left sidebar highlights four awesome modules:\n(1) NASA Adopt a Pixel: Myron\'s official Pixel #01187887 certificate from the Roman Space Telescope;\n(2) AI BRIEFING: Daily 08:00 TST global AI news;\n(3) Pic. of the day: Daily FLUX.1 abstract art;\n(4) WASSUP CGU LINE Bot co-worked with Guan-Ying (冠穎) & Randy (吳笨)!',
             actions: [
-              { type: 'link', target: 'ai-briefing.html', label: 'Open AI Briefing →' },
-              { type: 'link', target: 'https://iamkylee.github.io/learning-space/notes/cgu-campus-linebot.html', label: 'View WASSUP CGU ↗' }
+              { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: 'NASA Campaign ↗' },
+              { type: 'link', target: 'ai-briefing.html', label: 'Open AI Briefing →' }
             ]
           };
         }
