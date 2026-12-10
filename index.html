@@ -475,12 +475,12 @@
               </h1>
             </div>
 
-            <!-- Agentic AI Assistant Card (Myron AI Agent: Gemini + Local Knowledge + Gmail Escalation) -->
-            <div id="ask-me-card" class="w-full md:w-[340px] xl:w-[380px] flex-shrink-0 swiss-card rounded-xl p-3 space-y-2 border-l-4 border-l-[#0284C7] shadow-sm transition-all">
+            <!-- Agentic AI Assistant Card (Brembo Mini-LLM: Live Site Search + Synthesis + Gossip + Gmail Escalation) -->
+            <div id="ask-me-card" class="w-full md:w-[440px] xl:w-[500px] flex-shrink-0 swiss-card rounded-xl p-3.5 sm:p-4 space-y-2.5 border-l-4 border-l-[#0284C7] shadow-sm transition-all">
               <!-- Compact Header -->
               <div class="flex items-center justify-between gap-2">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-gradient-to-r from-[#1E3A8A] to-[#0284C7] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
-                  <i data-lucide="bot" class="w-3 h-3"></i>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-gradient-to-r from-[#1E3A8A] to-[#0284C7] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
+                  <i data-lucide="bot" class="w-3.5 h-3.5"></i>
                   <span data-i18n="ask-badge">Brembo · AI Agent</span>
                 </span>
                 <div class="flex items-center gap-1.5">
@@ -489,31 +489,31 @@
                     <span data-i18n="ask-status">AI Online</span>
                   </span>
                   <button id="ask-expand-btn" type="button"
-                          class="w-5 h-5 rounded hover:bg-slate-100 text-slate-400 hover:text-[#0284C7] flex items-center justify-center transition-colors cursor-pointer"
+                          class="w-6 h-6 rounded hover:bg-slate-100 text-slate-400 hover:text-[#0284C7] flex items-center justify-center transition-colors cursor-pointer"
                           title="Expand / Collapse Chat">
-                    <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
               </div>
 
-              <!-- Interactive Multi-Turn Chat Log -->
-              <div id="ask-chat-log" class="bg-slate-50/90 border border-slate-200/70 rounded-lg px-2.5 py-2 max-h-[96px] overflow-y-auto custom-scrollbar space-y-2 text-[11px] transition-all">
-                <div class="flex items-start gap-1.5">
-                  <span class="w-4 h-4 rounded-full bg-[#1E3A8A] text-white font-mono text-[8px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">B</span>
-                  <div class="text-[#374151] leading-snug" data-i18n="ask-greeting">
+              <!-- Interactive Multi-Turn Chat Log (Expanded to fill Hero right frame) -->
+              <div id="ask-chat-log" class="bg-slate-50/90 border border-slate-200/70 rounded-lg px-3 py-2.5 min-h-[140px] max-h-[205px] overflow-y-auto custom-scrollbar space-y-2.5 text-xs transition-all">
+                <div class="flex items-start gap-2">
+                  <span class="w-5 h-5 rounded-full bg-[#1E3A8A] text-white font-mono text-[9px] font-bold flex items-center justify-center flex-shrink-0 mt-0.5">B</span>
+                  <div class="text-[#374151] leading-relaxed" data-i18n="ask-greeting">
                     Hi! I'm Brembo, Myron's AI Agent. Ask me about her career, AI research, or sidebar projects—or while Myron isn't looking, wanna hear some fun gossip about her? 🤭
                   </div>
                 </div>
               </div>
 
               <!-- Quick Prompt Chips -->
-              <div id="ask-quick-chips" class="flex flex-wrap gap-1">
-                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200/80 text-[10px] font-bold text-pink-700 transition-colors cursor-pointer" data-chip="gossip" data-i18n="chip-gossip">🤭 聊 Myron 八卦</button>
-                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#E0F2FE] text-[10px] font-semibold text-slate-600 hover:text-[#0369A1] transition-colors cursor-pointer" data-chip="experience" data-i18n="chip-exp">經歷亮點</button>
-                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#E0F2FE] text-[10px] font-semibold text-slate-600 hover:text-[#0369A1] transition-colors cursor-pointer" data-chip="research" data-i18n="chip-res">醫療 AI 研究</button>
-                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#F3E8FF] text-[10px] font-semibold text-slate-600 hover:text-purple-700 transition-colors cursor-pointer" data-chip="sidebar" data-i18n="chip-side">✨ 左側專欄</button>
-                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#ECFDF5] text-[10px] font-semibold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer" data-chip="xmas" data-i18n="chip-xmas">🎄 聖誕攝影賽</button>
-                <button type="button" class="ask-chip px-2 py-0.5 rounded-full bg-slate-100 hover:bg-[#FEF3C7] text-[10px] font-semibold text-slate-600 hover:text-amber-800 transition-colors cursor-pointer" data-chip="contact" data-i18n="chip-msg">📩 留言給她</button>
+              <div id="ask-quick-chips" class="flex flex-wrap gap-1.5">
+                <button type="button" class="ask-chip px-2.5 py-0.5 rounded-full bg-pink-50 hover:bg-pink-100 border border-pink-200/80 text-[11px] font-bold text-pink-700 transition-colors cursor-pointer" data-chip="gossip" data-i18n="chip-gossip">🤭 聊 Myron 八卦</button>
+                <button type="button" class="ask-chip px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-[#E0F2FE] text-[11px] font-semibold text-slate-600 hover:text-[#0369A1] transition-colors cursor-pointer" data-chip="experience" data-i18n="chip-exp">經歷亮點</button>
+                <button type="button" class="ask-chip px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-[#E0F2FE] text-[11px] font-semibold text-slate-600 hover:text-[#0369A1] transition-colors cursor-pointer" data-chip="research" data-i18n="chip-res">醫療 AI 研究</button>
+                <button type="button" class="ask-chip px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-[#F3E8FF] text-[11px] font-semibold text-slate-600 hover:text-purple-700 transition-colors cursor-pointer" data-chip="sidebar" data-i18n="chip-side">✨ 左側專欄</button>
+                <button type="button" class="ask-chip px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-[#ECFDF5] text-[11px] font-semibold text-slate-600 hover:text-emerald-700 transition-colors cursor-pointer" data-chip="xmas" data-i18n="chip-xmas">🎄 聖誕攝影賽</button>
+                <button type="button" class="ask-chip px-2.5 py-0.5 rounded-full bg-slate-100 hover:bg-[#FEF3C7] text-[11px] font-semibold text-slate-600 hover:text-amber-800 transition-colors cursor-pointer" data-chip="contact" data-i18n="chip-msg">📩 留言給她</button>
               </div>
 
               <!-- Optional Inline Escalation Bar (Shown only when forwarding to Myron's Gmail) -->
@@ -1777,10 +1777,10 @@
       if (askExpandBtn && askChatLog) {
         askExpandBtn.addEventListener('click', () => {
           isExpanded = !isExpanded;
-          askChatLog.style.maxHeight = isExpanded ? '260px' : '96px';
+          askChatLog.style.maxHeight = isExpanded ? '340px' : '205px';
           askExpandBtn.innerHTML = isExpanded
-            ? '<i data-lucide="minimize-2" class="w-3 h-3"></i>'
-            : '<i data-lucide="maximize-2" class="w-3 h-3"></i>';
+            ? '<i data-lucide="minimize-2" class="w-3.5 h-3.5"></i>'
+            : '<i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>';
           initIcons();
         });
       }
@@ -1919,160 +1919,134 @@
           };
         }
 
-        // 1. Christmas Tree Photo Contest
-        if (/聖誕|圣诞|樹|树|攝影|摄影|比賽|比赛|獎金|奖金|christmas|xmas|contest|photo|gallery|展示牆|展示墙|12\/26|12\/27/.test(q)) {
+        // 0.7 Pure Greetings -> Friendly Brembo intro
+        if (/^(hi|hello|hey|yo|你好|哈囉|哈啰|嗨|安安|早安|午安|晚安|bonjour|salut|สวัสดี|xin chào|kumusta|سلام)[!！?？.\s]*$/i.test(q)) {
           return isZh ? {
-            reply: '🎄「長庚校園聖誕樹攝影比賽」拍攝標的為管理大樓 2 樓平台聖誕樹！第一名 NT$600、第二名 NT$300（禁用 AI 修圖），AI 獎 NT$200 × 3（限原圖+AI），每人限擇一組別。截止 12/26 00:00，中午 12:00 公布結果！',
-            actions: [
-              { type: 'link', target: 'christmas-contest.html', label: '前往報名上傳 →' },
-              { type: 'link', target: 'christmas-gallery.html', label: '查看作品展示牆 →' }
-            ]
+            reply: '👋 哈囉！我是 Brembo，Myron 的迷你 AI 搜尋助理～ 我已經讀完這個網站上的所有情報（包含她的經歷、3 張證照、醫療 AI 研究、NASA 宇宙像素、今天的 Pic. of the day、聖誕攝影賽和 WASSUP CGU），隨時問我直接幫你統整重點！還是趁她不在先聽個八卦？🤭',
+            actions: g ? [{ type: 'gossip', target: 'menu', label: g.moreBtn }] : []
           } : {
-            reply: '🎄 The CGU Campus Christmas Tree Photo Contest features the tree at Management Bldg 2F! Prizes: 1st NT$600, 2nd NT$300 (no AI edits), AI Award NT$200 × 3 (original + AI). One category per person; deadline Dec 26, 00:00!',
-            actions: [
-              { type: 'link', target: 'christmas-contest.html', label: 'Submit Entry →' },
-              { type: 'link', target: 'christmas-gallery.html', label: 'View Gallery →' }
-            ]
+            reply: '👋 Hey! I\'m Brembo, Myron\'s mini-LLM site assistant! I\'ve indexed everything on this site—her career, 3 certifications, Medical AI research, NASA Pixel #01187887, today\'s Pic. of the day, Xmas contest & WASSUP CGU. Ask me anything and I\'ll synthesize it for you—or wanna hear her gossip while she\'s away? 🤭',
+            actions: g ? [{ type: 'gossip', target: 'menu', label: g.moreBtn }] : []
           };
         }
 
-        // 2. Medical AI Research / CGU Brain Ma Lab
-        if (/研究|論文|论文|醫療|医疗|醫學|医学|影像|淋巴|內視鏡|内视镜|血管|碩士|硕士|長庚|长庚|brain ma|research|nndetection|ct|lymph|endoscopic|vessel|cgu/.test(q)) {
-          return isZh ? {
-            reply: '🔬 Myron 目前就讀長庚大學 AI 碩士班（Brain Ma Lab），主力研究包含：① 以 3D nnDetection 進行電腦斷層（CT）淋巴結自動偵測；② 大腸內視鏡微創手術之即時血管預測與分割系統（皆為進行中未公開研究）。',
-            actions: [
-              { type: 'scroll', target: '#research', label: '跳至研究亮點 ↓' },
-              { type: 'filter', target: 'ai', label: '篩選 AI Research 經歷' }
-            ]
-          } : {
-            reply: '🔬 At Chang Gung University\'s Brain Ma Lab, Myron researches: (1) Automated CT Lymph Node Detection with 3D nnDetection, and (2) Real-time endoscopic surgical vessel prediction & segmentation.',
-            actions: [
-              { type: 'scroll', target: '#research', label: 'View Research ↓' },
-              { type: 'filter', target: 'ai', label: 'Filter AI Research' }
-            ]
-          };
-        }
+        // 1. Mini-LLM Site-Search & Synthesis Engine (Live RAG across all site sections + live DOM data)
+        const livePodTitle = (podData && (isZh ? (podData.title_display_zh || podData.inspiration) : (podData.title_display_en || podData.inspiration))) || 'Global Energy & Neural Flow';
+        const livePodConcept = (podData && (isZh ? podData.design_concept : (podData.design_concept_en || podData.design_concept))) || '';
+        const liveAiHeadline = (document.querySelector('[data-i18n="ai-cat4-title"]') ? document.querySelector('[data-i18n="ai-cat4-title"]').innerText.trim() : 'FDA Adaptive Clinical AI/ML Guidance');
 
-        // 3. Hardware / HP / Intel / Quanta
-        if (/hp|intel|quanta|廣達|广达|驅動|驱动|資安|资安|驗證|验证|硬體|硬件|security|driver|tpm|boot|firmware/.test(q)) {
-          return isZh ? {
-            reply: '💻 Myron 擁有紮實的系統底層與資安驗證經驗：2019–2023 年於廣達電腦（Quanta）負責消費型筆電官方驅動發布並與 Intel/AMD/NVIDIA 聯合除錯；2023–2025 年於 HP/Intel 聯合資安驗證實驗室負責 Secure Boot、TPM 加密與韌體完整性驗證。',
-            actions: [
-              { type: 'filter', target: 'hardware', label: '查看驅動與資安經歷 ↓' }
-            ]
-          } : {
-            reply: '💻 Myron has deep systems experience: Laptop Driver Engineer at Quanta (2019–2023) collaborating with Intel/AMD/NVIDIA, followed by Security Validation Engineer at the HP/Intel Joint Lab (2023–2025) focusing on Secure Boot, TPM & firmware integrity.',
-            actions: [
-              { type: 'filter', target: 'hardware', label: 'Filter Hardware & Validation ↓' }
-            ]
-          };
-        }
-
-        // 4. Instructor / Teaching / KMU / Hungkuang
-        if (/講師|讲师|教學|教学|高醫|高医|弘光|夏令營|夏令营|導師|导师|instructor|teach|mentor|kmu|hungkuang/.test(q)) {
-          return isZh ? {
-            reply: '🎓 Myron 也擔任醫療 AI 講師與業師（2026–至今），曾指導高雄醫學大學 7 天 AI 夏令營團隊榮獲第二名與最佳簡報獎，並於弘光科技大學護理系授課醫學影像 AI 實務與辨識誤差解析。',
-            actions: [
-              { type: 'filter', target: 'instructor', label: '查看講師經歷 ↓' }
-            ]
-          } : {
-            reply: '🎓 Myron serves as a Healthcare AI Instructor & Mentor (2026–Present), mentoring teams at KMU\'s 7-day AI Summer Camp (2nd Place & Best Presentation) and teaching medical imaging AI at Hungkuang University.',
-            actions: [
-              { type: 'filter', target: 'instructor', label: 'Filter AI Instructor ↓' }
-            ]
-          };
-        }
-
-        // 5. Career / Experience Overview / Software / Sales / Certifications
-        if (/經歷|经历|工作|履歷|履历|背景|證照|证照|簡介|简介|永慶|永庆|mayaminer|career|experience|work|background|cert|rhcsa|mcp|about|who/.test(q)) {
-          return isZh ? {
-            reply: '🧭 Myron 橫跨臨床軟體（MayaMiner 醫院麻醉監控系統）、商務銷售（永慶房屋首案 5 小時完銷）、筆電驅動（廣達）、資安驗證（HP/Intel）到長庚醫療 AI 研究與教學，並持有 Red Hat RHCSA 與 Microsoft HTML5/MCP 等三張國際證照！',
-            actions: [
-              { type: 'scroll', target: '#experience', label: '瀏覽完整經歷時間軸 ↓' },
-              { type: 'scroll', target: '#about', label: '查看證照與簡介 ↓' }
-            ]
-          } : {
-            reply: '🧭 Myron brings 10+ years spanning clinical software (MayaMiner), commercial sales (Yung-Ching), laptop drivers (Quanta), security validation (HP/Intel), and Medical AI research & teaching at CGU, backed by Red Hat RHCSA & Microsoft certifications.',
-            actions: [
-              { type: 'scroll', target: '#experience', label: 'Explore Timeline ↓' },
-              { type: 'scroll', target: '#about', label: 'View Certifications ↓' }
-            ]
-          };
-        }
-
-        // 6. Kinmen Bike Challenge
-        if (/金門|金门|單車|单车|腳踏車|脚踏车|騎車|骑车|蝴蝶結|蝴蝶结|kinmen|bike|cycling/.test(q)) {
-          return isZh ? {
-            reply: '🚴「金門 5 天 4 夜蝴蝶結單車挑戰賽」是 Myron 發起的 120 公里 GPS 軌跡繪圖挑戰，橫跨大小金門，完成指定任務還可獲得 NT$5,000 完賽獎金！',
-            actions: [
-              { type: 'link', target: 'kinmen.html', label: '查看金門單車挑戰賽 →' }
-            ]
-          } : {
-            reply: '🚴 The Kinmen 5D4N Bowknot Cycling Challenge is a 120km GPS-art ride across Greater & Lesser Kinmen with a NT$5,000 completion bonus!',
-            actions: [
-              { type: 'link', target: 'kinmen.html', label: 'View Kinmen Challenge →' }
-            ]
-          };
-        }
-
-        // 7. Left Sidebar Modules: NASA Adopt a Pixel / AI Briefing / Pic of the Day / WASSUP CGU LINE Bot
-        if (/nasa|roman|pixel|望遠鏡|望远镜|像素|宇宙|太空|左側|左侧|專欄|专栏|板塊|板块|wassup|line|bot|長庚大小事|长庚大小事|冠穎|冠颖|吳笨|吴笨|randy|新聞|新闻|簡報|简报|每日|畫|画|抽象|briefing|pic|art|rag|sidebar/.test(q)) {
-          if (/nasa|roman|pixel|望遠鏡|望远镜|像素|宇宙|太空/.test(q)) {
-            return isZh ? {
-              reply: '🔭 超酷的！Myron 參加了 NASA「Nancy Grace Roman Space Telescope」的 Adopt a Pixel 官方活動，正式認養了首批深空影像中的第 #01187887 號像素！證書就在左側最上方，點擊還能放大檢視喔！',
-              actions: [
-                { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: '前往 NASA 官方活動 ↗' }
-              ]
-            } : {
-              reply: '🔭 How cool is this! Myron joined NASA\'s Nancy Grace Roman Space Telescope "Adopt a Pixel" campaign and officially adopted Pixel #01187887 from its first deep-space images! You can view and zoom her certificate right at the top of the left sidebar.',
-              actions: [
-                { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: 'Visit NASA Campaign ↗' }
-              ]
-            };
+        const siteChunks = [
+          {
+            id: 'nasa',
+            re: /nasa|roman|pixel|望遠鏡|望远镜|像素|宇宙|太空|01187887|adopt/g,
+            zh: '🔭【NASA 羅曼太空望遠鏡 · Adopt a Pixel】Myron 正式認養了 NASA 次世代「Nancy Grace Roman Space Telescope」首批深空影像的第 #01187887 號像素！這項 3 億畫素深空任務專注於探索暗能量與系外行星，證書就在左側最上方可點擊放大。',
+            en: '🔭 [NASA Roman Space Telescope · Adopt a Pixel] Myron is the official steward of Pixel #01187887 from NASA\'s next-gen Nancy Grace Roman Space Telescope first images—a 300-megapixel deep-space mission exploring dark energy and exoplanets.',
+            action: { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: isZh ? 'NASA 官方活動 ↗' : 'NASA Mission ↗' }
+          },
+          {
+            id: 'xmas',
+            re: /聖誕|圣诞|樹|树|攝影|摄影|比賽|比赛|獎金|奖金|匯款|汇款|規則|规则|christmas|xmas|contest|photo|gallery|展示牆|展示墙|12\/26|12\/27/g,
+            zh: '🎄【長庚校園聖誕樹攝影比賽】拍攝標的為「長庚管理大樓 2 樓平台聖誕樹」，每人限擇一組別：\n• 一般攝影組：第一名 NT$600（1位）、第二名 NT$300（1位），手機相機皆可，修圖須附手動調整資訊、禁用 AI 後製。\n• AI 創意獎組：NT$200 × 3 位（限聖誕樹原圖 + AI）。\n• 時程：12/26 00:00 截止 → 12/26 中午 12:00 公布 → 12/27 12:00 前提供匯款帳號 → 12/27 17:00 前轉帳（禁止轉讓）。',
+            en: '🎄 [CGU Christmas Tree Photo Contest] Subject: Management Bldg 2F Christmas tree (1 category per person):\n• Standard Photo: 1st NT$600, 2nd NT$300 (phone/camera ok, manual edit details required, NO AI edits).\n• AI Award: NT$200 × 3 (original 2F tree photo + AI).\n• Schedule: Deadline Dec 26 00:00 → Results Dec 26 12:00 → Bank info due Dec 27 12:00 → Transfer by Dec 27 17:00 (non-transferable).',
+            action: { type: 'link', target: 'christmas-contest.html', label: isZh ? '報名上傳頁 →' : 'Contest Page →' }
+          },
+          {
+            id: 'research',
+            re: /研究|論文|论文|醫療|医疗|醫學|医学|影像|淋巴|內視鏡|内视镜|血管|碩士|硕士|長庚|长庚|實驗室|实验室|brain ma|research|nndetection|ct|lymph|endoscopic|vessel|cgu/g,
+            zh: '🔬【長庚大學 Brain Ma Lab 醫療 AI 研究（2026–至今）】Myron 目前攻讀長庚大學 AI 碩士，專注兩項進行中未公開研究：\n• 以 3D nnDetection 建構電腦斷層（CT）淋巴結自動偵測系統。\n• 大腸內視鏡微創手術之即時血管預測與組織分割（Real-time endoscopic vessel prediction）。',
+            en: '🔬 [CGU Brain Ma Lab · Medical AI Research (2026–Present)] As an M.S. in AI researcher at Chang Gung University, Myron focuses on two ongoing studies:\n• Automated CT Lymph Node Detection using 3D nnDetection.\n• Real-time endoscopic surgery vessel prediction & colorectal segmentation.',
+            action: null
+          },
+          {
+            id: 'hardware',
+            re: /hp|intel|quanta|廣達|广达|驅動|驱动|資安|资安|驗證|验证|硬體|硬件|security|driver|tpm|boot|firmware|amd|nvidia/g,
+            zh: '💻【筆電驅動與系統資安驗證（2019–2025）】\n• HP / Intel 聯合資安驗證實驗室（2023–2025）：擔任 Security Validation Engineer，負責系統層級安全驗證、Secure Boot、TPM 加密與企業韌體完整性測試。\n• 廣達電腦 Quanta（2019–2023）：擔任消費型筆電驅動工程師，主導全球機型官方驅動發布並與 Intel、AMD、NVIDIA 聯合除錯。',
+            en: '💻 [Drivers & Security Validation (2019–2025)]\n• HP / Intel Security Validation Lab (2023–2025): Security Validation Engineer testing Secure Boot, TPM encryption & firmware integrity.\n• Quanta Computer (2019–2023): Laptop Driver Engineer managing global consumer driver releases & co-debugging with Intel, AMD & NVIDIA.',
+            action: null
+          },
+          {
+            id: 'software_sales',
+            re: /mayaminer|永慶|永庆|房仲|業務|业务|銷售|销售|軟體|软件|麻醉|醫院|医院|programmer|程式|程序|sales|clinical|c\+\+|asp\.net/g,
+            zh: '🏥【早期臨床軟體與商務實績（2013–2017）】\n• MayaMiner（2013–2016）：擔任 Programmer（程式設計師），以 C++/ASP.NET 協作開發醫院資訊介面與麻醉監控系統並維護醫院網路診斷。\n• 永慶房屋（2016–2017）：擔任 Manager of Sales，創下首案 5 小時完銷（約 USD $415,666）與高資產客戶談判實績。',
+            en: '🏥 [Clinical Software & Commercial Sales (2013–2017)]\n• MayaMiner (2013–2016): Programmer building hospital information interfaces & anesthesia monitoring systems (C++/ASP.NET).\n• Yung-Ching Realty (2016–2017): Manager of Sales achieving a $415,666 USD debut property sellout in 5 hours.',
+            action: null
+          },
+          {
+            id: 'instructor',
+            re: /講師|讲师|教學|教学|高醫|高医|弘光|夏令營|夏令营|導師|导师|護理|护理|instructor|teach|mentor|kmu|hungkuang/g,
+            zh: '🎓【醫療 AI 講師與業師（2026–至今）】Myron 曾任高雄醫學大學 7 天 AI 夏令營導師，指導跨領域團隊拿下「第二名」與「最佳簡報獎」；亦於弘光科技大學護理系授課醫學影像 AI 基礎與實務辨識誤差解析。',
+            en: '🎓 [Healthcare AI Instructor & Mentor (2026–Present)] Mentored interdisciplinary teams at KMU\'s 7-day AI Summer Camp (2nd Place & Best Presentation) and taught medical imaging AI & practical error analysis at Hungkuang University.',
+            action: null
+          },
+          {
+            id: 'certs',
+            re: /證照|证照|認證|认证|資格|资格|redhat|red hat|rhcsa|microsoft|mcp|html5|cert|credential/g,
+            zh: '📜【3 張國際專業技術證照】\n• Red Hat Certified System Administrator (RHCSA, 2013) — 企業 Linux 系統與網路管理。\n• Microsoft HTML5 with JS & CSS3 Specialist (2014) — 前端應用與 UX 工程。\n• Microsoft Certified Professional (MCP, 2014) — 企業系統實作標準。',
+            en: '📜 [3 Verified Technical Certifications]\n• Red Hat Certified System Administrator (RHCSA, 2013)\n• Microsoft HTML5 with JS & CSS3 Specialist (2014)\n• Microsoft Certified Professional (MCP, 2014)',
+            action: null
+          },
+          {
+            id: 'career_all',
+            re: /經歷|经历|工作|履歷|履历|背景|簡介|简介|總結|总结|統整|统整|介紹|介绍|myron|who|about|career|experience|summary|profile|skill|專長|专长|能力/g,
+            zh: '🧭【Myron Huang 全方位簡介統整】現為長庚大學 AI 碩士生（Brain Ma Lab，研究 3D CT 淋巴結偵測與內視鏡血管預測），擁有跨領域 10+ 年實戰：\n• MayaMiner Programmer（臨床麻醉監控系統）→ 永慶房屋銷售經理 → 廣達筆電驅動工程師 → HP/Intel 資安驗證工程師 → 長庚醫療 AI 研究與高醫／弘光講師。\n• 持有 Red Hat RHCSA 與 Microsoft HTML5 / MCP 共 3 張國際證照，核心理念是「Input: Your Idea → Output: Real AI」。',
+            en: '🧭 [Myron Huang Summary] M.S. in AI researcher at CGU (Brain Ma Lab: 3D CT lymph node detection & real-time surgical vessel prediction) with 10+ years across:\n• MayaMiner Programmer (clinical anesthesia systems) → Yung-Ching Sales Manager → Quanta Laptop Driver Engineer → HP/Intel Security Validation Engineer → CGU AI Researcher & Healthcare AI Instructor.\n• Holds Red Hat RHCSA & Microsoft HTML5/MCP certifications. Motto: "Input: Your Idea → Output: Real AI".',
+            action: null
+          },
+          {
+            id: 'sidebar_ai',
+            re: /左側|左侧|專欄|专栏|板塊|板块|wassup|line|bot|長庚大小事|长庚大小事|冠穎|冠颖|吳笨|吴笨|randy|新聞|新闻|簡報|简报|每日|畫|画|抽象|briefing|pic|art|rag|sidebar|今天/g,
+            zh: `✨【網站左側 4 大精選情報統整】\n• NASA Adopt a Pixel：認養羅曼太空望遠鏡第 #01187887 號宇宙像素。\n• AI BRIEFING（每日 08:00）：今日主題「${liveAiHeadline}」。\n• Pic. of the day（每日 08:00 FLUX.1 抽象畫）：今日主題「${livePodTitle}」${livePodConcept ? '—' + livePodConcept : ''}。\n• What's UP! 長庚大小事（WASSUP CGU）：Myron 與組員「冠穎 & 吳笨（Randy）」共同合作的多語 RAG 校園公告 LINE Bot！`,
+            en: `✨ [Left Sidebar Live Summary]\n• NASA Adopt a Pixel: Official steward of Roman Space Telescope Pixel #01187887.\n• AI BRIEFING (08:00 TST): Today's headline — "${liveAiHeadline}".\n• Pic. of the day (Daily FLUX.1 Art): Today's artwork — "${livePodTitle}"${livePodConcept ? ' — ' + livePodConcept : ''}.\n• WASSUP CGU LINE Bot: Multilingual RAG campus bot co-worked by Myron with teammates Guan-Ying (冠穎) & Randy (吳笨)!`,
+            action: { type: 'link', target: 'ai-briefing.html', label: isZh ? '看完整 AI Briefing →' : 'Full AI Briefing →' }
+          },
+          {
+            id: 'kinmen',
+            re: /金門|金门|單車|单车|腳踏車|脚踏车|騎車|骑车|蝴蝶結|蝴蝶结|kinmen|bike|cycling/g,
+            zh: '🚴【金門 5 天 4 夜蝴蝶結單車挑戰賽】由 Myron 發起的 120 公里 GPS 軌跡藝術挑戰，路線橫跨大小金門並串聯戰地古蹟與大橋，完成全部 4 項任務並附上 GPS 軌跡與照片還可領取 NT$5,000 完賽獎金！',
+            en: '🚴 [Kinmen 5D4N Bowknot Cycling Challenge] A 120km GPS-art ride across Greater & Lesser Kinmen visiting historic battlefields & bridges—completing all 4 missions with GPS tracks earns a NT$5,000 cash bonus!',
+            action: { type: 'link', target: 'kinmen.html', label: isZh ? '看金門挑戰賽 →' : 'Kinmen Challenge →' }
+          },
+          {
+            id: 'contact',
+            re: /聯絡|联络|聯繫|联系|合作|找她|找他|寄信|留言|信箱|轉達|转达|面試|面试|contact|email|gmail|hire|collab|message|reach|talk/g,
+            zh: '📩 想直接聯繫 Myron 談合作、邀課或交流嗎？點下方按鈕留一句話與您的聯絡方式，Brembo 立刻幫您轉寄到她的 Gmail（fttmp66@gmail.com）！',
+            en: '📩 Want to reach Myron for collaboration, speaking, or projects? Click below to leave a message and your contact info, and Brembo will forward it straight to her Gmail (fttmp66@gmail.com)!',
+            action: { type: 'email', target: 'open_forward', label: isZh ? '📩 立即留言給 Myron' : '📩 Forward to Myron' }
           }
-          return isZh ? {
-            reply: '✨ 網站左側有四個超讚的精選專欄：\n① NASA Adopt a Pixel：Myron 認養了羅曼太空望遠鏡首批影像第 #01187887 號像素；\n② AI BRIEFING：每日 08:00 更新全球 AI 科技新聞；\n③ Pic. of the day：AI 每日依全球時事生成抽象畫；\n④ What\'s UP! 長庚大小事（WASSUP CGU）：Myron 與組員「冠穎 & 吳笨（Randy）」co-work 的多語 RAG LINE Bot！',
-            actions: [
-              { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: '看 NASA 活動 ↗' },
-              { type: 'link', target: 'ai-briefing.html', label: '開啟 AI Briefing →' }
-            ]
-          } : {
-            reply: '✨ The left sidebar highlights four awesome modules:\n(1) NASA Adopt a Pixel: Myron\'s official Pixel #01187887 certificate from the Roman Space Telescope;\n(2) AI BRIEFING: Daily 08:00 TST global AI news;\n(3) Pic. of the day: Daily FLUX.1 abstract art;\n(4) WASSUP CGU LINE Bot co-worked with Guan-Ying (冠穎) & Randy (吳笨)!',
-            actions: [
-              { type: 'link', target: 'https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/', label: 'NASA Campaign ↗' },
-              { type: 'link', target: 'ai-briefing.html', label: 'Open AI Briefing →' }
-            ]
-          };
+        ];
+
+        // Score every site chunk against the visitor's query (mini-RAG retrieval)
+        const scored = siteChunks.map(ch => {
+          const matches = q.match(ch.re);
+          const score = matches ? matches.length * (ch.id === 'career_all' ? 1 : 2) : 0;
+          return { ch, score };
+        }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+        if (scored.length > 0) {
+          // Synthesize top 1~2 distinct chunks directly into a rich answer
+          const picked = scored.slice(0, scored.length >= 2 && scored[0].ch.id !== 'career_all' && scored[1].ch.id !== 'career_all' ? 2 : 1);
+          const replyText = picked.map(p => isZh ? p.ch.zh : p.ch.en).join('\n\n');
+          const actions = picked.map(p => p.ch.action).filter(Boolean);
+          return { reply: replyText, actions: actions };
         }
 
-        // 8. Contact / Collaborate / Hire / Leave message for Myron
-        if (/聯絡|联络|聯繫|联系|合作|找她|找他|寄信|留言|信箱|轉達|转达|面試|面试|contact|email|gmail|hire|collab|message|reach|talk/.test(q)) {
-          return isZh ? {
-            reply: '📩 沒問題！您可以點擊下方按鈕直接留言並留下您的 Email 或稱呼，Brembo 會立刻幫您把訊息轉寄到 Myron 的 Gmail（fttmp66@gmail.com）給她看！',
-            actions: [
-              { type: 'email', target: 'open_forward', label: '📩 立即留言給 Myron' }
-            ]
-          } : {
-            reply: '📩 Happy to connect you! Click below to leave your message and contact info, and Brembo will forward it straight to Myron\'s Gmail (fttmp66@gmail.com) for her.',
-            actions: [
-              { type: 'email', target: 'open_forward', label: '📩 Forward to Myron' }
-            ]
-          };
-        }
-
-        // 9. General / Greeting / Unknown -> Friendly Brembo overview
-        return isZh ? {
-          reply: '👋 哈囉！我是 Brembo，Myron 的專屬 AI 代理機器人！您可以問我她的「醫療 AI 研究」、「HP/廣達/MayaMiner Programmer 經歷」、「左側 AI BRIEFING、Pic. of the day 與和冠穎＆吳笨(Randy)合作的 WASSUP CGU」、「長庚聖誕樹攝影比賽」，或是請我直接轉達訊息給她喔！',
-          actions: [
-            { type: 'scroll', target: '#experience', label: '看她的經歷時間軸 ↓' },
-            { type: 'email', target: 'open_forward', label: '📩 留言給 Myron' }
-          ]
-        } : {
-          reply: '👋 Hi! I\'m Brembo, Myron\'s AI Agent! Ask me about her Medical AI research, her HP/Quanta/MayaMiner career, the left sidebar (AI Briefing, Pic. of the day & WASSUP CGU co-worked with Guan-Ying & Randy), or the CGU Christmas Photo Contest—or let me forward a message to her!',
-          actions: [
-            { type: 'scroll', target: '#experience', label: 'Explore Her Experience ↓' },
-            { type: 'email', target: 'open_forward', label: '📩 Message Myron' }
-          ]
+        // 2. Out-of-Scope Question -> Playful Paywall Joke in All 8 Languages! 😜
+        const paywallJokes = {
+          'zh-TW': '😜 哎呀～這個問題已經超出 Myron 網站的公開情報範圍囉！如果有其他更深度的探索需求，歡迎付費解鎖「Brembo Pro 尊榮版」喔～ 😜✨\n（不過問我 Myron 的經歷、醫療 AI 研究、NASA 宇宙像素、聖誕攝影賽，或趁她不在偷聽她的八卦，這些全都免費！）',
+          'zh-CN': '😜 哎呀～这个问题已经超出 Myron 网站的公开情报范围咯！如果有其他更深度的探索需求，欢迎付费解锁「Brembo Pro 尊享版」哦～ 😜✨\n（不过问我 Myron 的经历、医疗 AI 研究、NASA 宇宙像素、圣诞摄影赛，或趁她不在偷听她的八卦，这些全都免费！）',
+          'en': '😜 Whoa, that\'s outside Myron\'s website intel! If you have deeper exploration needs, feel free to pay to unlock "Brembo Pro"~ 😜✨\n(Asking about Myron\'s career, Medical AI research, NASA Pixel #01187887, Xmas contest, or her fun gossip is 100% free though!)',
+          'fr': '😜 Oups ! Ça dépasse les infos du site de Myron ! Pour des explorations plus poussées, il faudra payer pour débloquer « Brembo Pro »~ 😜✨ (Mais tout sur le parcours, la recherche IA ou les potins de Myron est 100 % gratuit !)',
+          'th': '😜 อุ๊ย~ คำถามนี้อยู่นอกเหนือข้อมูลในเว็บของ Myron แล้วนะ! ถ้าอยากเจาะลึกกว่านี้ ยินดีต้อนรับสู่การจ่ายเงินปลดล็อก "Brembo Pro" เลยจ้า~ 😜✨ (แต่ถามเรื่องประวัติ งานวิจัย AI หรือเม้าท์เรื่อง Myron ฟรี 100% นะ!)',
+          'vi': '😜 Ôi, câu hỏi này vượt ngoài thông tin trên web của Myron rồi! Nếu muốn khám phá sâu hơn, mời bạn trả phí để mở khóa "Brembo Pro" nhé~ 😜✨ (Còn hỏi về kinh nghiệm, nghiên cứu AI hay tám chuyện về Myron thì miễn phí 100%!)',
+          'tl': '😜 Uy, labas na \'yan sa info ng website ni Myron! Kung may mas malalim ka pang gustong alamin, pwede kang magbayad para ma-unlock ang "Brembo Pro"~ 😜✨ (Pero libre 100% ang tungkol kay Myron at ang mga tsismis niya!)',
+          'fa': '😜 اوپس! این سؤال خارج از اطلاعات وب‌سایت Myron است! اگر نیاز به کاوش عمیق‌تر دارید، می‌توانید با پرداخت هزینه نسخه «Brembo Pro» را باز کنید~ 😜✨ (ولی پرسیدن درباره سوابق، پژوهش AI یا غیبت‌های Myron کاملاً رایگان است!)'
+        };
+        return {
+          reply: paywallJokes[lang] || (isZh ? paywallJokes['zh-TW'] : paywallJokes['en']),
+          actions: g ? [
+            { type: 'gossip', target: 'menu', label: g.moreBtn },
+            { type: 'email', target: 'open_forward', label: isZh ? '📩 留言給 Myron' : '📩 Message Myron' }
+          ] : []
         };
       };
 
