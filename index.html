@@ -28,29 +28,71 @@
     }
   </script>
   <style>
+    html {
+      font-size: 19px;
+    }
+    html.font-xl {
+      font-size: 21px;
+    }
     *, *::before, *::after {
       box-sizing: border-box;
     }
     body {
-      background-color: #FCFCFC;
+      background-color: #F7F8FA;
       color: #111827;
+      line-height: 1.78;
+      letter-spacing: 0.008em;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
     .glass-nav {
-      background-color: rgba(252, 252, 252, 0.92);
+      background-color: rgba(255, 255, 255, 0.94);
       -webkit-backdrop-filter: blur(12px);
       backdrop-filter: blur(12px);
+    }
+
+    /* Professor & Senior-Friendly High-Readability Typography */
+    main p, main li {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: #1F2937;
+    }
+    main .text-slate-400, main .text-slate-500, main .text-\[\#6B7280\],
+    aside .text-slate-400, aside .text-slate-500, aside .text-\[\#6B7280\] {
+      color: #475569 !important;
+    }
+    main .text-\[\#4B5563\], aside .text-\[\#4B5563\] {
+      color: #334155 !important;
+    }
+    aside p {
+      font-size: 0.88rem !important;
+      line-height: 1.68 !important;
+    }
+    aside h2, aside h3 {
+      font-size: 1.02rem !important;
+      line-height: 1.45 !important;
+    }
+    aside .text-\[10px\], aside .text-\[11px\] {
+      font-size: 0.80rem !important;
+    }
+    main .text-xs {
+      font-size: 0.88rem;
+    }
+    #ask-chat-log {
+      font-size: 0.90rem;
+      line-height: 1.65;
     }
 
     /* Card Styles for Restored AI Briefing Sidebar & Profile Section */
     .swiss-card {
       background-color: #FFFFFF;
-      border: 1px solid #E5E7EB;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      border: 1px solid #DDE3EA;
+      box-shadow: 0 2px 10px -3px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .swiss-card:hover {
       border-color: #93C5FD;
+      box-shadow: 0 6px 18px -4px rgba(15, 23, 42, 0.08);
     }
     .news-sidebar-card {
       background-color: #FFFFFF;
@@ -178,7 +220,7 @@
 
   <!-- 1. STICKY TOP NAVBAR -->
   <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/70">
-    <div class="max-w-[1380px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-[1500px] mx-auto px-5 h-16 flex items-center justify-between gap-3">
       
       <!-- Left: Name Brand + Live Views Pill -->
       <div class="flex items-center gap-3 flex-shrink-0">
@@ -212,6 +254,13 @@
            class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-[#1E3A8A] flex items-center justify-center transition-colors">
           <i data-lucide="mail" class="w-3.5 h-3.5"></i>
         </a>
+
+        <!-- Comfort Font Size Toggle (A+ for Professors / Seniors) -->
+        <button id="font-size-toggle" type="button"
+                class="inline-flex items-center gap-1 h-8 px-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[11px] font-mono font-bold text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
+                title="Toggle Extra-Large Reading Mode (切換超大字體舒適閱讀模式)">
+          <span id="font-size-label">A+</span>
+        </button>
 
         <!-- 8-Language Selector Dropdown (EN / 繁中 / 简中 / FR / ไทย / VI / FIL / فارسی) -->
         <div id="lang-dropdown-wrap" class="relative">
@@ -254,57 +303,84 @@
   </header>
 
   <!-- MAIN CANVAS: Sticky Left AI Briefing Cards (Green Box Style) + Spacious Right Content Flow -->
-  <div class="max-w-[1380px] mx-auto px-6">
-    <div class="flex flex-col lg:flex-row items-start gap-8 lg:gap-12">
+  <div class="max-w-[1500px] mx-auto px-5">
+    <div class="flex flex-col lg:flex-row items-start gap-7 lg:gap-10">
 
-      <!-- LEFT COLUMN: NASA Adopt a Pixel + Featured Daily AI News + Pic of the Day + LineBot -->
-      <aside id="ai-briefing" class="w-full lg:w-[310px] xl:w-[330px] flex-shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4.5rem)] lg:overflow-y-auto custom-scrollbar py-2 pr-2 scroll-mt-20 min-w-0">
+      <!-- LEFT COLUMN: What's UP! LineBot + Featured Daily AI News + Pic of the Day + NASA Adopt a Pixel -->
+      <aside id="ai-briefing" class="w-full lg:w-[365px] xl:w-[390px] flex-shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-4.5rem)] lg:overflow-y-auto custom-scrollbar py-2 pr-2 scroll-mt-20 min-w-0">
 
-        <!-- 0. NASA Nancy Grace Roman Space Telescope: Adopt a Pixel Certificate -->
-        <div class="swiss-card rounded-xl p-4 sm:p-5 space-y-3 mb-3.5 border-l-4 border-l-[#0B3D91] shadow-sm">
-          <!-- Header: NASA Badge + Pixel ID -->
+        <!-- 0. CGU GenAI Final Project: What's UP! 長庚大小事 LINE Bot (Poster & Live Demo) -->
+        <div class="swiss-card rounded-xl p-4 sm:p-5 space-y-3 mb-3.5 border-l-4 border-l-[#06C755] shadow-sm">
+          <!-- Card Header -->
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-gradient-to-r from-[#0B3D91] to-[#6D28D9] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
-              <i data-lucide="orbit" class="w-3 h-3"></i>
-              <span data-i18n="nasa-badge">NASA · ADOPT A PIXEL</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#06C755] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
+              <i data-lucide="bot" class="w-3 h-3"></i>
+              <span data-i18n="linebot-badge">CGU Collab Project</span>
             </span>
-            <span class="font-mono text-[10px] font-bold text-[#6D28D9] bg-purple-50 px-2 py-0.5 rounded border border-purple-200/80" title="Unique Pixel Identification Number">
-              #01187887
+            <span class="font-mono text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200" data-i18n="linebot-status">
+              🏆 Best Practical
             </span>
           </div>
 
-          <!-- Certificate Thumbnail (Click to Zoom in Lightbox) -->
-          <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-white group cursor-pointer poster-lightbox-trigger"
-               data-img="./assets/nasa-roman-pixel-01187887.jpg"
-               data-title="NASA Nancy Grace Roman Space Telescope · Adopt a Pixel (#01187887)">
-            <img src="./assets/nasa-roman-pixel-01187887.jpg"
-                 alt="NASA Nancy Grace Roman Space Telescope Adopt a Pixel Certificate - Myron Huang (#01187887)"
-                 class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3D91]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-2 text-white">
-              <span class="text-[10px] font-mono font-bold inline-flex items-center gap-1 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
+          <!-- Clickable A1 Poster Thumbnail (Lightbox Zoom) -->
+          <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50 group cursor-pointer poster-lightbox-trigger"
+               data-img="./assets/whatsup-poster-web.jpg"
+               data-title="What's UP! 長庚大小事 — Team03 A1 Exhibition Poster (Best Practical Award & 2nd Popularity)">
+            <img src="./assets/whatsup-poster-web.jpg"
+                 alt="What's UP! 長庚大小事 A1 Exhibition Poster"
+                 class="w-full h-44 object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between p-2 text-white">
+              <span class="text-[10px] font-mono font-bold bg-emerald-600/90 px-2 py-0.5 rounded">A1 Poster</span>
+              <span class="text-[10px] font-mono font-bold inline-flex items-center gap-1 bg-black/50 px-2 py-0.5 rounded">
                 <i data-lucide="zoom-in" class="w-3 h-3"></i>
-                <span data-i18n="nasa-zoom">Click to expand</span>
+                <span>Zoom Poster</span>
               </span>
             </div>
           </div>
 
-          <!-- NASA Activity Description -->
-          <div class="space-y-1">
-            <h2 class="text-xs sm:text-sm font-bold text-[#111827] leading-snug" data-i18n="nasa-title">
-              Nancy Grace Roman Space Telescope
-            </h2>
-            <p class="text-[11px] text-[#4B5563] leading-relaxed" data-i18n="nasa-desc">
-              Official steward of Pixel #01187887 from NASA's next-gen Roman Space Telescope first images—a public campaign celebrating 300-megapixel deep-space exploration of dark energy and exoplanets.
+          <!-- Project Title & Subtitle -->
+          <div class="space-y-1.5 pt-0.5">
+            <h3 class="text-sm font-bold text-[#111827] leading-snug flex items-center justify-between gap-1">
+              <span data-i18n="linebot-title">What's UP! 長庚大小事</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#F4F5F7] text-slate-600 border border-[#E5E7EB]">Team03</span>
+            </h3>
+            <p class="text-[11px] text-[#4B5563] leading-relaxed line-clamp-3" data-i18n="linebot-desc">
+              A multilingual, self-improving LINE campus assistant for CGU international students with Hybrid RAG (RRF), Multi-Agent research &amp; LLM-as-a-Judge + HITL. Won Best Practical Award &amp; 2nd Place Popularity Award!
             </p>
           </div>
 
-          <!-- Footer Official Link -->
-          <div class="pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between">
-            <span class="text-[10px] font-mono text-[#6B7280]">NASA Science</span>
-            <a href="https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 text-xs font-bold text-[#0B3D91] hover:text-[#6D28D9] transition-colors group"
-               title="Visit NASA Roman Space Telescope Adopt a Pixel">
-              <span data-i18n="nasa-link">About NASA Mission</span>
+          <!-- Primary Action Buttons: Live Demo & A1 Poster PDF -->
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <a href="https://iamkylee.github.io/whatsup-cgu/showcase/#demos" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-[#06C755] hover:bg-[#05A847] text-white text-[11px] font-bold transition-colors shadow-xs">
+              <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+              <span>Live Demo</span>
+            </a>
+            <a href="./assets/whatsup-poster-A1.pdf" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-[#1E3A8A] hover:bg-[#172554] text-white text-[11px] font-bold transition-colors shadow-xs">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Poster PDF</span>
+            </a>
+          </div>
+
+          <!-- Tech Tags -->
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 text-slate-600">Hybrid RAG</span>
+            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 text-slate-600">Multi-Agent</span>
+            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 text-slate-600">LLM-as-a-Judge</span>
+          </div>
+
+          <!-- Footer Links -->
+          <div class="pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between text-[11px]">
+            <a href="https://github.com/iamkylee/whatsup-cgu" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-slate-600 hover:text-[#1E3A8A] transition-colors">
+              <i data-lucide="code-2" class="w-3 h-3"></i>
+              <span>GitHub Code</span>
+            </a>
+            <a href="https://iamkylee.github.io/learning-space/notes/cgu-campus-linebot.html" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-xs font-bold text-[#04A346] hover:text-[#06C755] transition-colors group"
+               title="Open What's UP! Proposal in new tab">
+              <span data-i18n="linebot-link">View Proposal</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
             </a>
           </div>
@@ -418,44 +494,51 @@
           </div>
         </div>
 
-        <!-- 3. CGU GenAI Term Project Proposal: What's UP! 長庚大小事 LINE Bot -->
-        <div class="swiss-card rounded-xl p-4 sm:p-5 space-y-3 mt-3.5 border-l-4 border-l-[#06C755] shadow-sm">
-          <!-- Card Header -->
+        <!-- 3. NASA Nancy Grace Roman Space Telescope: Adopt a Pixel Certificate -->
+        <div class="swiss-card rounded-xl p-4 sm:p-5 space-y-3 mt-3.5 border-l-4 border-l-[#0B3D91] shadow-sm">
+          <!-- Header: NASA Badge + Pixel ID -->
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#06C755] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
-              <i data-lucide="bot" class="w-3 h-3"></i>
-              <span data-i18n="linebot-badge">CGU Collab Project</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-gradient-to-r from-[#0B3D91] to-[#6D28D9] text-white font-mono text-[10px] font-bold tracking-wider uppercase">
+              <i data-lucide="orbit" class="w-3 h-3"></i>
+              <span data-i18n="nasa-badge">NASA · ADOPT A PIXEL</span>
             </span>
-            <span class="font-mono text-[10px] font-semibold text-[#04A346] bg-[#ECFDF5] px-2 py-0.5 rounded border border-[#A7F3D0]" data-i18n="linebot-status">
-              Term Proposal
+            <span class="font-mono text-[10px] font-bold text-[#6D28D9] bg-purple-50 px-2 py-0.5 rounded border border-purple-200/80" title="Unique Pixel Identification Number">
+              #01187887
             </span>
           </div>
 
-          <!-- Project Title & Subtitle -->
-          <div class="space-y-1.5 pt-0.5">
-            <h3 class="text-sm font-bold text-[#111827] leading-snug flex items-center justify-between gap-1">
-              <span data-i18n="linebot-title">What's UP! 長庚大小事</span>
-              <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-[#F4F5F7] text-slate-600 border border-[#E5E7EB]">LINE Bot</span>
-            </h3>
-            <p class="text-[11px] text-[#4B5563] leading-relaxed line-clamp-3" data-i18n="linebot-desc">
-              長庚多語校園知識 LINE Bot 提案：專為外籍生打造，每日自動爬取校方公告建構自我更新 RAG 知識庫與 Human-in-the-loop 驗證機制。
+          <!-- Certificate Thumbnail (Click to Zoom in Lightbox) -->
+          <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-white group cursor-pointer poster-lightbox-trigger"
+               data-img="./assets/nasa-roman-pixel-01187887.jpg"
+               data-title="NASA Nancy Grace Roman Space Telescope · Adopt a Pixel (#01187887)">
+            <img src="./assets/nasa-roman-pixel-01187887.jpg"
+                 alt="NASA Nancy Grace Roman Space Telescope Adopt a Pixel Certificate - Myron Huang (#01187887)"
+                 class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B3D91]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-2 text-white">
+              <span class="text-[10px] font-mono font-bold inline-flex items-center gap-1 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded">
+                <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                <span data-i18n="nasa-zoom">Click to expand</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- NASA Activity Description -->
+          <div class="space-y-1">
+            <h2 class="text-xs sm:text-sm font-bold text-[#111827] leading-snug" data-i18n="nasa-title">
+              Nancy Grace Roman Space Telescope
+            </h2>
+            <p class="text-[11px] text-[#4B5563] leading-relaxed" data-i18n="nasa-desc">
+              Official steward of Pixel #01187887 from NASA's next-gen Roman Space Telescope first images—a public campaign celebrating 300-megapixel deep-space exploration of dark energy and exoplanets.
             </p>
           </div>
 
-          <!-- Tech Tags -->
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 text-slate-600">Multilingual RAG</span>
-            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 text-slate-600">AI Agent</span>
-            <span class="px-2 py-0.5 rounded text-[9px] font-mono font-semibold bg-slate-100 text-slate-600">LINE API</span>
-          </div>
-
-          <!-- Footer Link (Open in New Page) -->
+          <!-- Footer Official Link -->
           <div class="pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between">
-            <span class="text-[10px] font-mono text-[#6B7280]">Fall 2026 · Collab</span>
-            <a href="https://iamkylee.github.io/learning-space/notes/cgu-campus-linebot.html" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1 text-xs font-bold text-[#04A346] hover:text-[#06C755] transition-colors group"
-               title="Open What's UP! Proposal in new tab">
-              <span data-i18n="linebot-link">View Proposal</span>
+            <span class="text-[10px] font-mono text-[#6B7280]">NASA Science</span>
+            <a href="https://science.nasa.gov/mission/roman-space-telescope/adopt-a-pixel/" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-xs font-bold text-[#0B3D91] hover:text-[#6D28D9] transition-colors group"
+               title="Visit NASA Roman Space Telescope Adopt a Pixel">
+              <span data-i18n="nasa-link">About NASA Mission</span>
               <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
             </a>
           </div>
@@ -581,7 +664,7 @@
                   </div>
                   <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-6 text-sm">
                     <span class="font-mono text-xs font-semibold text-[#6B7280] sm:w-28 flex-shrink-0 uppercase" data-i18n="about-student-label">Student ID</span>
-                    <span class="font-mono font-bold text-[#1E3A8A] bg-[#F4F5F7] px-2.5 py-0.5 rounded border border-[#E5E7EB] w-fit">Myron Huang</span>
+                    <span class="font-mono font-bold text-[#1E3A8A] bg-[#F4F5F7] px-2.5 py-0.5 rounded border border-[#E5E7EB] w-fit">M1461035</span>
                   </div>
                 </div>
 
@@ -907,6 +990,65 @@
                 </div>
               </div>
             </div>
+
+            <!-- Featured GenAI Final Project Showcase: What's UP! 長庚大小事 (Poster & Live Demo) -->
+            <div id="whatsup-project" class="swiss-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-[#06C755] shadow-sm scroll-mt-20">
+              <div class="flex flex-col md:flex-row gap-6 items-start">
+                <!-- Clickable A1 Poster Preview -->
+                <div class="w-full md:w-[220px] flex-shrink-0 relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 cursor-pointer poster-lightbox-trigger group"
+                     data-img="./assets/whatsup-poster-web.jpg"
+                     data-title="What's UP! 長庚大小事 — Team03 A1 Exhibition Poster">
+                  <img src="./assets/whatsup-poster-web.jpg"
+                       alt="What's UP! 長庚大小事 A1 Poster"
+                       class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.02]">
+                  <span class="absolute bottom-2.5 right-2.5 bg-white/95 text-[#111827] px-2.5 py-1 rounded-full text-[10px] font-mono font-bold flex items-center gap-1 shadow-xs">
+                    <i data-lucide="zoom-in" class="w-3 h-3 text-[#06C755]"></i> Zoom Poster
+                  </span>
+                </div>
+
+                <!-- Project Details, Awards & Interactive Demo Links -->
+                <div class="flex-1 space-y-3.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#06C755]/10 text-[#04A346] font-mono text-[10px] font-bold uppercase tracking-wider border border-[#06C755]/25">
+                      Generative AI Final Project · Team03
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-mono text-[10px] font-bold border border-amber-200">
+                      🏆 Best Practical Award (最佳實作獎)
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-800 font-mono text-[10px] font-bold border border-sky-200">
+                      🥈 2nd Popularity Award
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-[#111827] leading-snug">
+                      What's UP! 長庚大小事 — Multilingual Campus Assistant on LINE
+                    </h3>
+                    <p class="text-xs sm:text-sm text-[#4B5563] leading-relaxed mt-1.5">
+                      A calm, self-improving LINE campus assistant for CGU international students. Combines training-free <strong>Hybrid Retrieval (BM25 + bge-m3 + RRF)</strong> over 107 official sources (2,370 passages, ~7s median reply), <strong>Multi-Agent gap-filling</strong> with 4 domain specialists, and a cross-model <strong>Gemma 4 LLM-as-a-Judge + Human-in-the-Loop</strong> review pipeline, plus a zero-storage wellbeing referral path.
+                    </p>
+                  </div>
+
+                  <div class="flex flex-wrap gap-2.5 pt-1">
+                    <a href="https://iamkylee.github.io/whatsup-cgu/showcase/#demos" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05A847] text-white text-xs font-bold transition-colors shadow-xs">
+                      <i data-lucide="play-circle" class="w-4 h-4"></i>
+                      <span>Interactive Demo (3 Scenarios)</span>
+                    </a>
+                    <a href="./assets/whatsup-poster-A1.pdf" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1E3A8A] hover:bg-[#172554] text-white text-xs font-bold transition-colors shadow-xs">
+                      <i data-lucide="file-text" class="w-4 h-4"></i>
+                      <span>Download A1 Poster (PDF)</span>
+                    </a>
+                    <a href="https://github.com/iamkylee/whatsup-cgu" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-colors">
+                      <i data-lucide="code-2" class="w-4 h-4"></i>
+                      <span>Source Code</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -974,6 +1116,27 @@
         if (window.lucide) window.lucide.createIcons();
       };
       initIcons();
+
+      // 0. Extra-Large Reading Mode Toggle (A+ for Professors / Senior Readers)
+      const fontToggleBtn = document.getElementById('font-size-toggle');
+      const fontSizeLabel = document.getElementById('font-size-label');
+      if (fontToggleBtn) {
+        const applyFontMode = (isXL) => {
+          document.documentElement.classList.toggle('font-xl', isXL);
+          if (fontSizeLabel) fontSizeLabel.textContent = isXL ? 'A++' : 'A+';
+          fontToggleBtn.classList.toggle('bg-[#1E3A8A]', isXL);
+          fontToggleBtn.classList.toggle('text-white', isXL);
+          fontToggleBtn.classList.toggle('bg-slate-100', !isXL);
+          fontToggleBtn.classList.toggle('text-slate-700', !isXL);
+        };
+        let isXL = localStorage.getItem('myron_font_xl') === '1';
+        applyFontMode(isXL);
+        fontToggleBtn.addEventListener('click', () => {
+          isXL = !isXL;
+          localStorage.setItem('myron_font_xl', isXL ? '1' : '0');
+          applyFontMode(isXL);
+        });
+      }
 
       // 1. GIF-like Flash Interval for Kinmen Recruitment Badge
       const kinmenNewPill = document.getElementById('kinmen-new-pill');
@@ -1103,9 +1266,9 @@
           'pod-agent-label': 'Daily AI Visual Agent',
           'pod-time': '08:00 TST',
           'linebot-badge': 'CGU Collab Project',
-          'linebot-status': 'Term Proposal',
-          'linebot-title': 'What\'s UP! Campus Bot',
-          'linebot-desc': 'A self-updating multilingual LINE bot for CGU: crawls official campus announcements into a dynamic RAG knowledge base for international students with Human-in-the-loop verification.',
+          'linebot-status': '🏆 Best Practical',
+          'linebot-title': 'What\'s UP! 長庚大小事',
+          'linebot-desc': 'Multilingual self-improving LINE campus assistant for CGU international students (Hybrid RAG, Multi-Agent & LLM-as-a-Judge + HITL). Won Best Practical Award & 2nd Popularity!',
           'linebot-link': 'View Proposal',
           'views-label': 'Views',
           'footer-views-prefix': 'Total Views:',
@@ -1243,10 +1406,10 @@
           'pod-message-text': '傳達「科技進步與全球共存的動態平衡」，在 AI 高速演進中展現人類創新韌性與美好聯結。',
           'pod-agent-label': 'AI 每日產圖 Agent',
           'pod-time': '每日 08:00 TST',
-          'linebot-badge': '長庚團隊合作提案',
-          'linebot-status': '期末提案計畫',
+          'linebot-badge': '長庚期末專題',
+          'linebot-status': '🏆 最佳實作獎',
           'linebot-title': 'What\'s UP! 長庚大小事',
-          'linebot-desc': '長庚多語校園知識 LINE Bot 提案：專為外籍學生打造，每日自動爬取校方公告建構自我更新 RAG 知識庫與 Human-in-the-loop 驗證機制。',
+          'linebot-desc': '專為長庚外籍生打造的多語自我更新 LINE 校園助理（混合檢索 RRF、多代理研究與 LLM-as-a-Judge + HITL），榮獲最佳實作獎與人氣獎第二名！',
           'linebot-link': '閱讀提案全文',
           'views-label': '瀏覽人次',
           'footer-views-prefix': '累積來訪人次：',
