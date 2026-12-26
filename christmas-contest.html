@@ -125,9 +125,9 @@
             <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
             <span data-i18n="hero-loc">拍攝地點：管理大樓 2 樓平台聖誕樹</span>
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-100 border border-emerald-300/40 font-mono text-[11px] font-bold">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-300"></i>
-            <span data-i18n="hero-deadline">截止：12/26 00:00</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/60 font-mono text-[11px] font-bold">
+            <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span data-i18n="hero-deadline">🏆 徵件已截止 · 得獎名單正式公布</span>
           </span>
         </div>
 
@@ -154,15 +154,15 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+            <a href="#winners-section"
+               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#062C22] font-extrabold text-xs sm:text-sm shadow-md transition-all">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+              <span data-i18n="hero-cta">查看得獎名單與作品</span>
+            </a>
             <a href="christmas-gallery.html"
                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs sm:text-sm transition-all">
               <i data-lucide="images" class="w-4 h-4 text-amber-300"></i>
-              <span data-i18n="hero-gallery-cta">查看作品展示牆</span>
-            </a>
-            <a href="#submit-section"
-               class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#062C22] font-extrabold text-xs sm:text-sm shadow-md transition-all">
-              <i data-lucide="upload" class="w-4 h-4"></i>
-              <span data-i18n="hero-cta">立即投稿上傳作品</span>
+              <span data-i18n="hero-gallery-cta">前往作品榮譽牆</span>
             </a>
           </div>
         </div>
@@ -205,6 +205,85 @@
         </div>
         <div class="text-base sm:text-lg font-black font-mono text-[#111827]">12/27 17:00</div>
         <p class="text-[11px] text-slate-500" data-i18n="sch4-desc">前轉帳予得獎者本人</p>
+      </div>
+    </section>
+
+    <!-- 1.8 OFFICIAL WINNERS ANNOUNCEMENT (12/26 12:00) -->
+    <section id="winners-section" class="bg-white border-2 border-amber-300/80 rounded-2xl p-5 sm:p-8 shadow-md space-y-6 scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-amber-100 pb-4">
+        <div>
+          <span class="font-mono text-xs font-bold tracking-widest text-amber-700 uppercase">00 / Official Winners · 2026-12-26 12:00</span>
+          <h2 class="text-xl sm:text-2xl font-black text-[#111827] mt-0.5" data-i18n="winners-heading">🏆 得獎名單與冠軍作品正式公布</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-xs font-bold w-fit">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span data-i18n="winners-closed">比賽已圓滿結束</span>
+        </span>
+      </div>
+
+      <!-- 1st Place Champion Showcase -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-gradient-to-br from-amber-50/70 via-white to-emerald-50/40 rounded-2xl p-4 sm:p-6 border border-amber-200/80">
+        <div class="md:col-span-5">
+          <a href="./assets/xmas-winner-2026-1st.jpg" target="_blank" rel="noopener noreferrer"
+             class="block relative overflow-hidden rounded-xl bg-slate-950 shadow-lg group"
+             title="點擊開啟高畫質原圖">
+            <img src="./assets/xmas-winner-2026-1st.jpg"
+                 alt="第一名得獎作品：長庚大學聖誕樹🎄 - 潘詠潔 B1504140"
+                 class="w-full h-auto max-h-[380px] object-contain mx-auto group-hover:scale-[1.02] transition-transform duration-500">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-[#062C22] font-mono text-xs font-black shadow-md">
+              🥇 第一名 · NT$600
+            </span>
+            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white font-mono text-[10px] font-bold">
+              點擊放大原圖 ↗
+            </span>
+          </a>
+        </div>
+
+        <div class="md:col-span-7 space-y-4">
+          <div class="space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-mono text-[11px] font-bold">
+              📷 一般攝影組 · 冠軍作品
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-black text-[#111827] leading-tight">
+              長庚大學聖誕樹🎄
+            </h3>
+            <p class="text-sm sm:text-base font-bold text-emerald-900">
+              得獎者：潘詠潔 <span class="font-mono text-slate-600 font-semibold">B1504140</span>
+            </p>
+            <p class="text-xs font-mono text-slate-500">
+              拍攝設備：iPhone 15 · 獎金：NT$ 600
+            </p>
+          </div>
+
+          <!-- Other Categories Status -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-slate-700">🥈 第二名（NT$300）</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">一般攝影組</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-mono text-xs font-bold">從缺</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-purple-900">✨ AI 創意獎（NT$200 × 3）</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">AI 創意獎組</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-mono text-xs font-bold">從缺</span>
+            </div>
+          </div>
+
+          <!-- Prize Claim Reminder -->
+          <div class="p-3.5 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-blue-950 leading-relaxed space-y-1">
+            <div class="font-bold flex items-center gap-1.5">
+              <i data-lucide="mail-check" class="w-4 h-4 text-blue-700"></i>
+              <span>得獎領獎與匯款提醒</span>
+            </div>
+            <p>
+              恭喜得獎者！主辦人將透過報名時提供之聯絡方式與您聯繫索取匯款帳號。請於 <strong>12/27（日）12:00 前</strong>提供本人帳號，獎金將於 <strong>12/27 17:00 前</strong>匯款完畢（禁止轉讓）。
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -350,16 +429,39 @@
     <section id="submit-section" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm space-y-6 scroll-mt-20">
       <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <span class="font-mono text-xs font-bold tracking-widest text-emerald-700 uppercase">03 / Submit Entry</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-0.5" data-i18n="form-heading">參賽報名與作品上傳</h2>
+          <span class="font-mono text-xs font-bold tracking-widest text-red-600 uppercase">03 / Submissions Closed</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#111827] mt-0.5" data-i18n="form-heading">投稿已正式截止</h2>
         </div>
-        <span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 w-fit">
-          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-          <span data-i18n="form-direct">表單與作品將直接送達主辦方信箱</span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-mono text-red-700 bg-red-50 px-2.5 py-1 rounded-full border border-red-200 w-fit">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>12/26 00:00 截稿 · 逾時不受理</span>
         </span>
       </div>
 
-      <!-- Success Receipt Panel (Hidden until submitted) -->
+      <!-- Contest Closed Notice -->
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-6 sm:p-8 text-center space-y-3">
+        <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 mx-auto flex items-center justify-center">
+          <i data-lucide="trophy" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-[#111827]">感謝參與！本屆長庚校園聖誕樹攝影比賽已結束 🎄</h3>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
+          徵件已於 <strong>2026/12/26 00:00</strong> 正式截止並於 <strong>12/26 12:00</strong> 公開得獎名單與參賽作品。期待明年聖誕節再見！
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="#winners-section"
+             class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#062C22] text-xs font-extrabold shadow-xs transition-colors">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+            <span>回到得獎名單</span>
+          </a>
+          <a href="christmas-gallery.html"
+             class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0B4635] hover:bg-[#062C22] text-white text-xs font-extrabold shadow-xs transition-colors">
+            <i data-lucide="images" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>前往作品榮譽牆</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Success Receipt Panel (Hidden) -->
       <div id="submit-success-panel" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-4">
         <div class="w-12 h-12 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center shadow-sm">
           <i data-lucide="check" class="w-6 h-6"></i>
@@ -377,8 +479,8 @@
         </div>
       </div>
 
-      <!-- Main Contest Form -->
-      <form id="contest-form" class="space-y-6" enctype="multipart/form-data">
+      <!-- Main Contest Form (Closed & Hidden) -->
+      <form id="contest-form" class="hidden space-y-6" enctype="multipart/form-data">
         <!-- Anti-Bot Honeypot (Hidden from humans; bots that fill this get blocked) -->
         <div aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;">
           <label for="f-hp">Leave this field blank</label>
@@ -611,7 +713,9 @@
           'nav-title-short': '聖誕樹攝影賽',
           'hero-badge': 'CGU CAMPUS PHOTO CONTEST',
           'hero-loc': '拍攝地點：管理大樓 2 樓平台聖誕樹',
-          'hero-deadline': '截止：12/26 00:00',
+          'hero-deadline': '🏆 徵件已截止 · 得獎名單正式公布',
+          'winners-heading': '🏆 得獎名單與冠軍作品正式公布',
+          'winners-closed': '比賽已圓滿結束',
           'sch1-label': '投稿截止',
           'sch1-desc': '逾時恕不受理',
           'sch2-label': '結果公布',
@@ -624,8 +728,8 @@
           'hero-sub': '捕捉長庚大學管理大樓 2 樓平台聖誕樹最動人的光影瞬間！不論是手機隨手拍、專業相機構圖，或是以聖誕樹原圖結合 AI 創意揮灑，都歡迎踴躍投稿角逐現金獎勵。',
           'hero-pool-title': '總獎金池 · 共 5 位得獎名額',
           'hero-pool-desc': '第一名 NT$600 × 1 · 第二名 NT$300 × 1 · AI 創意獎 NT$200 × 3',
-          'hero-gallery-cta': '查看作品展示牆',
-          'hero-cta': '立即投稿上傳作品',
+          'hero-gallery-cta': '前往作品榮譽牆',
+          'hero-cta': '查看得獎名單與作品',
           'prizes-heading': '比賽獎勵辦法',
           'prizes-sub': 'Bank Transfer · 匯款發放（禁止轉讓）',
           'p1-badge': '第一名 · 1 位',
@@ -709,8 +813,10 @@
           'hero-sub': 'Capture the festive glow of the Christmas tree on the 2F platform of CGU Management Building! Smartphone shots, DSLR photography, and Original Photo + AI creations are all welcome.',
           'hero-pool-title': 'Total Prize Pool · 5 Winners',
           'hero-pool-desc': '1st Prize NT$600 × 1 · 2nd Prize NT$300 × 1 · AI Award NT$200 × 3',
-          'hero-gallery-cta': 'View Entry Gallery',
-          'hero-cta': 'Submit Your Photo Now',
+          'hero-gallery-cta': 'View Winners Gallery',
+          'hero-cta': 'View Official Winners',
+          'winners-heading': '🏆 Official Winners & Winning Photo',
+          'winners-closed': 'Contest Concluded',
           'prizes-heading': 'Prizes & Awards',
           'prizes-sub': 'Bank Transfer · Non-transferable',
           'p1-badge': '1st Prize · 1 Winner',

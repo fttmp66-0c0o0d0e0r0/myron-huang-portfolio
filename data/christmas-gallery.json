@@ -1,5 +1,17 @@
 {
   "contest": "CGU Campus Christmas Tree Photo Contest",
-  "updated_at": "2026-12-03",
-  "entries": []
+  "status": "closed",
+  "announced_at": "2026-12-26 12:00 TST",
+  "updated_at": "2026-12-26",
+  "entries": [
+    {
+      "id": "1cbuLL9KOPLQG1g4RXVRFPn7SgJogrtq-",
+      "title": "長庚大學聖誕樹🎄",
+      "author": "潘詠潔 B1504140",
+      "category": "standard",
+      "device": "iPhone 15",
+      "image": "./assets/xmas-winner-2026-1st.jpg",
+      "award": "🥇 第一名 · NT$600"
+    }
+  ]
 }

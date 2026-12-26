@@ -77,10 +77,10 @@
   <header class="sticky top-0 z-50 glass-nav border-b border-slate-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2">
-        <a href="christmas-contest.html"
-           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-bold transition-colors group">
-          <i data-lucide="arrow-left" class="w-3.5 h-3.5 group-hover:-translate-x-0.5 transition-transform"></i>
-          <span data-i18n="nav-back-contest">返回比賽與報名</span>
+        <a href="christmas-contest.html#winners-section"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition-colors group">
+          <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-600"></i>
+          <span data-i18n="nav-back-contest">查看得獎公告</span>
         </a>
         <a href="index.html"
            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
@@ -110,18 +110,18 @@
           <span data-i18n="hero-badge">CGU CHRISTMAS TREE GALLERY</span>
         </span>
         <h1 class="text-2xl sm:text-3xl font-black tracking-tight" data-i18n="hero-title">
-          長庚校園聖誕樹攝影比賽 · 作品展示牆 🎄
+          長庚校園聖誕樹攝影比賽 · 得獎與作品榮譽牆 🏆
         </h1>
         <p class="text-xs sm:text-sm text-emerald-100/85 max-w-2xl leading-relaxed" data-i18n="hero-sub">
-          精選展示所有來自長庚大學管理大樓 2 樓平台聖誕樹的攝影與 AI 創意投稿。點擊任一作品卡片即可放大欣賞高畫質細節。
+          比賽已於 12/26 00:00 截止並正式公布得獎名單！恭喜 潘詠潔（B1504140）榮獲一般攝影組第一名（NT$600），其餘獎項從缺。點擊作品卡片即可放大欣賞高畫質細節。
         </p>
       </div>
 
       <div class="flex flex-col sm:flex-row md:flex-col items-stretch sm:items-center md:items-end gap-2.5 flex-shrink-0">
-        <a href="christmas-contest.html#submit-section"
+        <a href="christmas-contest.html#winners-section"
            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#062C22] font-extrabold text-xs sm:text-sm shadow-md transition-all">
-          <i data-lucide="upload" class="w-4 h-4"></i>
-          <span data-i18n="hero-cta">我要投稿參賽</span>
+          <i data-lucide="trophy" class="w-4 h-4"></i>
+          <span data-i18n="hero-cta">查看完整得獎公告</span>
         </a>
         <span class="font-mono text-[11px] text-emerald-200/90 text-center md:text-right">
           <span data-i18n="count-prefix">目前展示作品：</span><strong id="gallery-total-count" class="text-amber-300">0</strong>
@@ -196,13 +196,13 @@
       const i18n = {
         'zh-TW': {
           'btn': 'EN',
-          'nav-back-contest': '返回比賽與報名',
+          'nav-back-contest': '查看得獎公告',
           'nav-home': '作品集首頁',
-          'nav-title': '參賽作品展示牆',
-          'hero-badge': 'CGU CHRISTMAS TREE GALLERY',
-          'hero-title': '長庚校園聖誕樹攝影比賽 · 作品展示牆 🎄',
-          'hero-sub': '精選展示所有來自長庚大學管理大樓 2 樓平台聖誕樹的攝影與 AI 創意投稿。點擊任一作品卡片即可放大欣賞高畫質細節。',
-          'hero-cta': '我要投稿參賽',
+          'nav-title': '得獎與作品榮譽牆',
+          'hero-badge': 'CGU CHRISTMAS TREE WINNERS GALLERY',
+          'hero-title': '長庚校園聖誕樹攝影比賽 · 得獎與作品榮譽牆 🏆',
+          'hero-sub': '比賽已於 12/26 00:00 截止並正式公布得獎名單！恭喜 潘詠潔（B1504140）榮獲一般攝影組第一名（NT$600），其餘獎項從缺。點擊作品卡片即可放大欣賞高畫質細節。',
+          'hero-cta': '查看完整得獎公告',
           'count-prefix': '目前展示作品：',
           'filter-all': '全部作品',
           'filter-std': '📷 一般攝影組',
@@ -218,13 +218,13 @@
         },
         'en': {
           'btn': '繁中',
-          'nav-back-contest': 'Back to Contest & Entry',
+          'nav-back-contest': 'View Winners Announcement',
           'nav-home': 'Portfolio Home',
-          'nav-title': 'Entry Gallery',
-          'hero-badge': 'CGU CHRISTMAS TREE GALLERY',
-          'hero-title': 'CGU Christmas Tree Contest · Entry Gallery 🎄',
-          'hero-sub': 'Showcasing photography and AI creativity entries captured at the CGU Management Building 2F Platform. Click any card to inspect full resolution.',
-          'hero-cta': 'Submit Your Entry',
+          'nav-title': 'Winners & Entry Gallery',
+          'hero-badge': 'CGU CHRISTMAS TREE WINNERS GALLERY',
+          'hero-title': 'CGU Christmas Tree Contest · Winners Gallery 🏆',
+          'hero-sub': 'Submissions closed on Dec 26 at 00:00 and official results are out! Congratulations to 潘詠潔 (B1504140) for winning 1st Prize (NT$600); all other prizes have no award. Click any card to inspect full resolution.',
+          'hero-cta': 'View Winners Announcement',
           'count-prefix': 'Entries Displayed: ',
           'filter-all': 'All Entries',
           'filter-std': '📷 Standard Photo',
@@ -370,29 +370,32 @@
         });
       });
 
-      // Load live approved entries from Google Apps Script (Google Sheets) + fallback JSON + local submitter preview
+      // Load official archived winners JSON first (guaranteed fast local image & award badge), then merge any extra approved Google Sheets entries
       const GAS_GALLERY_URL = 'https://script.google.com/macros/s/AKfycbx0WeOYsTsM5mF4yF198BVSdNaAJ5kY2d9uDqD7mCi83fAaqRkHKD_YXlhzbrZR2mL0/exec';
       let officialEntries = [];
+
+      try {
+        const res = await fetch('./data/christmas-gallery.json?v=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.entries)) officialEntries = data.entries;
+        }
+      } catch (_) {}
 
       try {
         const res = await fetch(GAS_GALLERY_URL + '?v=' + Date.now(), { redirect: 'follow' });
         if (res.ok) {
           const data = await res.json();
           if (data && Array.isArray(data.entries)) {
-            officialEntries = data.entries;
+            const existingIds = new Set(officialEntries.map(e => e.id).filter(Boolean));
+            data.entries.forEach(item => {
+              if (!item.id || !existingIds.has(item.id)) {
+                officialEntries.push(item);
+              }
+            });
           }
         }
       } catch (_) {}
-
-      if (officialEntries.length === 0) {
-        try {
-          const res = await fetch('./data/christmas-gallery.json?v=' + Date.now());
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.entries)) officialEntries = data.entries;
-          }
-        } catch (_) {}
-      }
 
       let localEntries = [];
       try {
