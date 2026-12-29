@@ -1,0 +1,207 @@
+{
+  "updated_date": "2026-12-27",
+  "updated_label": "2026-12-27 · 08:00 TST",
+  "categories": [
+    {
+      "id": "hardware",
+      "title_zh": "1. 算力硬體與半導體基礎設施",
+      "title_en": "1. Compute Hardware & Semiconductors",
+      "tab_zh": "1. 算力硬體",
+      "tab_en": "1. Hardware",
+      "desc_zh": "掌握 AI 訓練與推論的底層算力，是整體產業資本支出的核心受惠者。",
+      "desc_en": "Controls foundational AI training & inference compute—core beneficiaries of global AI CapEx.",
+      "giants": [
+        {
+          "id": "nvidia",
+          "name_zh": "輝達 (NVIDIA)",
+          "name_en": "NVIDIA",
+          "ticker": "NVDA",
+          "thesis_zh": "透過 GPU 與 CUDA 軟體生態系主導全球 AI 資料中心算力，是硬體端最具主導地位的企業。",
+          "thesis_en": "Dominates global AI data center compute via GPUs and the CUDA software ecosystem.",
+          "daily_zh": "Nvidia wants to rent out AI GPUs for $5 per hour to curb chip smuggling to China",
+          "daily_en": "Nvidia wants to rent out AI GPUs for $5 per hour to curb chip smuggling to China",
+          "source": "Adafruit",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeFV1aFpwMFN3WWliNEt3TV9LbGRGd2dYeXNZSmhaUFRLcTI5R2JuT1hmOG5xbWhRUFJTSFlaNFRKcDB1aFphbk9jSzRhMjMxRWFKX0RfNWRmQ1h4ZERvRXhYRS1HajhGMmNTYjdtSjJVWWx1b3l6VGg4bUJJZ1I4dGJoM3dyV2FpM0w2WElGZ2dYZ1Q0NnlvZkI4N2Z1QVQtN3pIS0llb0ZtS29nOEVFcVF3YWs3QnVU?oc=5"
+        },
+        {
+          "id": "tsmc",
+          "name_zh": "台積電 (TSMC)",
+          "name_en": "TSMC",
+          "ticker": "TSM",
+          "thesis_zh": "全球先進製程晶圓代工核心，無論晶片設計由誰勝出，高階 AI 晶片（含 2 奈米等前沿製程）皆高度依賴其製造。",
+          "thesis_en": "Global foundry backbone for leading-edge AI silicon (including 2nm) regardless of chip designer.",
+          "daily_zh": "潛在漲幅68%！美媒點名台積電「AI投資首選」 曝輝達正面臨1隱憂",
+          "daily_en": "TSMC Has Practically Zero Breathing Room For Its 2nm, 3nm & 5nm Nodes As AI Datacenter Customers Push Wafer Manufacturer’s Foundry Utilization Rate To 97%",
+          "source": "Yahoo股市",
+          "url": "https://news.google.com/rss/articles/CBMi-gJBVV95cUxQbWZkR2VFdEczdzhCOW1GQk8zeVAyOVduX21mSEY4RlI3bC0xNlJqWC1FaHNkSDhMc1VQUTZQRmR6bi1tWkpyWW12WGFhTUJhWkh2cVVHSEY1VEJIV2lLUEE1RjhObHMxaDF6QnExRmlHeURqajF2eXp2RHM5YkpCMXJlQVNEVHl3RGZDUl9aaVJxTG8yTVlGRXFkZDdiai1peWpFSjRlVkJvcFVZdEhKYk40YW1LTTJKUmZ2MVNhWEwzV3JONUZKRUM5Sk02NzdRb3k5X1FRUjhTRm1jaUxOSDNUMDloYUQyem5RZ2hkcWRsOXdhSThMMDhxbGlvcDc1OE5DRXhGSUozaktOME4wM2NSNFhERGhKRXhSOS12d2d0RXlJb09sRjFEeDNKbWZVRFdKRVBRU3Zrb0dvUkZraHpBV3JWQnB2a0xVZkxXUDBKWVI0X3BENDItRS1nbVZ6dmE3NGZ0aUltdDFuMkpfd2Z2a1FSNlZaZGc?oc=5"
+        },
+        {
+          "id": "broadcom",
+          "name_zh": "博通 (Broadcom)",
+          "name_en": "Broadcom",
+          "ticker": "AVGO",
+          "thesis_zh": "主導客製化 AI 晶片（ASIC）與高速網路晶片，深度綁定超大規模雲端客戶。",
+          "thesis_en": "Leads custom AI silicon (ASICs) and high-speed data center networking for hyperscalers.",
+          "daily_zh": "OpenAI、Anthropic 動態如何影響輝達、博通？2027 年 AI 六大發展方向與台灣供應鏈解析｜美股觀察",
+          "daily_en": "Custom AI ASICs and high-speed Ethernet fabrics accelerate hyperscaler silicon roadmaps.",
+          "source": "永豐金證券",
+          "url": "https://news.google.com/rss/articles/CBMi_wNBVV95cUxNcEtrTXhaV1o0WDdRQS1qcEtOV0JhT1pwNWxXQWg3d2VfbGEzSkE1R0xmX0NXQmJQZkZKQTMxWmFlNFdTMHRORUI3bFF3YnQxclY1cVM5ZHd1MGhQeFhjbDMxa3RBS3BHS0dkNFV5cHNzQ2d3RlVkdm9saXhuZDNZakdoU2xZWWNhNzRjX3JFNmtQbG0zQlI5RFEzWFZORTFrcjdlYk41STFFQldTNVplY0hOcHVETlpTSi1TU01UVk50QjZoQThOalc0OXphU190c0YtTW44b0ZPblRpQWlDNkdtVVBpWnR2eUFaenBtYWZWUEN4UUtjQVE1R2hjTVFuQTc5Zzg0RXpWbUNaemRnVkFydnlrYXM2dFcxTW8wTVJESGRLZ3dpTmtTdy1XT0lBb1dxYmFnaHNaRm5TOEtKMHhfLWhyY1RQMWZnY28wS3VHcE9FMGJsRlU2VW55RkdNRW4zazFFdHkwa2Z2X1N2M0JvTDlWNXhDSEpOVEg2aTJJcFBoNUJGMjNoV3Q0NW1NSndqS05mVGRoUzVablc0VVRPckRMZThxUW1BM1Nla3l6dU1mX2dEdE9kb1lZY1RZWlljT2xteURPS2txeUU5dmVFZ0I2cTJHRm81SlEyaHZNb1Q5MVZuTUhQaGs3TmJCX191dXo1anZkdmRZMTc0?oc=5"
+        },
+        {
+          "id": "amd",
+          "name_zh": "超微 (AMD)",
+          "name_en": "AMD",
+          "ticker": "AMD",
+          "thesis_zh": "以 Instinct 加速器與 Helios 平台作為雲端大廠的第二算力選擇，持續拓展資料中心市佔。",
+          "thesis_en": "Provides the leading second-source AI compute alternative via Instinct accelerators and Helios.",
+          "daily_zh": "美超微涉助走私25億美元AI晶片赴中 檢方起訴共同創辦人",
+          "daily_en": "Instinct AI accelerators and Helios rack-scale platform expand ROCm cloud adoption.",
+          "source": "商傳媒 - SUN MEDIA",
+          "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxOTGZsdzRmOW02WjVhV0lMelFiV2dBaVBYc2tjdllHWERhWkJqS2FkZk8xUlgtTHdTTnBLZHNqOWVNaXVSellzQjBMZTFKSVBQWnUwNm9OQl83MV9MeTg0QmFWb0NCSkFZOS1oTGZtQjNrUUdMbkRUeFkxY3hfeVRjZ1ZVTUhTR1l2WExUWnBFbWpBUGo2MW9udm0yX2VIcTgyRU1HTThwM09UUTlSNUJ4STNUcFJ4ZGczdzZUOE02UDVNTkk3N01RQXhWaVVXS1hvcU9pMDBOZE53REZGVTB0dnhmbFlFWnIxZVNSNUhjZEpmdTl6ZjFocVdJQ2IxZk84clBleU5WRlhSNVQ4cW5pbVVhZWF3QnVaZUEzWGNEb25IVEtrbVAxWElLZi1XMno1UW02YlhHNGpKbkNILTZmWVVLcTFLbzg3X205U0toLUsxRGtvRVJZbVl6TFh6YzJQVWNGT2JtUEdnS19ldjZFTmVZUTBfTlJLYk1qdG0ydHA?oc=5"
+        },
+        {
+          "id": "asml",
+          "name_zh": "艾司摩爾 (ASML)",
+          "name_en": "ASML",
+          "ticker": "ASML",
+          "thesis_zh": "掌握先進製程所需的關鍵微影設備，屬於半導體產業最上游的設備巨頭。",
+          "thesis_en": "Upstream lithography monopoly supplying critical EUV / High-NA EUV systems for leading-edge nodes.",
+          "daily_zh": "美通過AI晶片管制案牽連艾司摩爾擬遊說爭取中國設備維修權| 科技",
+          "daily_en": "ASML Bears Have Cramer’s Ear, Yet I’m Still Buying the Pullback",
+          "source": "中央社 CNA",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4zd1pYZjhkNnl0NHlnSHpJdnhEWlN2dXdpTjVYa0NpQmlURmlNTUxEWnoxQUU1MEFya3Q0ajRLeE44Q0c3dTM2QU9GUVVRQmJFTy13X1BBTnlwakd1UkE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "title_zh": "2. 雲端平台與全棧科技巨頭",
+      "title_en": "2. Cloud Platforms & Full-Stack Giants",
+      "tab_zh": "2. 雲端全棧",
+      "tab_en": "2. Cloud & Stack",
+      "desc_zh": "具備龐大資金與既有生態系，投入巨額資本支出建置資料中心並整合 AI 至雲端軟體。",
+      "desc_en": "Hyperscalers investing massive CapEx into AI data centers and embedding AI across cloud & software.",
+      "giants": [
+        {
+          "id": "microsoft",
+          "name_zh": "微軟 (Microsoft)",
+          "name_en": "Microsoft",
+          "ticker": "MSFT",
+          "thesis_zh": "以 Azure 雲端與企業級 Copilot 生態為核心，在企業端軟體與雲端訂閱具備穩定現金流與高黏著度。",
+          "thesis_en": "Anchors enterprise AI via Azure Cloud and Copilot subscriptions with high retention and cash flow.",
+          "daily_zh": "衛福部醫事司以 AI 驅動醫政服務智慧轉型",
+          "daily_en": "Azure AI infrastructure and enterprise Copilot Agent adoption continue steady growth.",
+          "source": "Microsoft Source",
+          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQSmlVck1EM25Pa0hNTHY1MFlQZm52ZjA4SnktdlhOLTdCWlJ1anJoVjFVMzREbzVaOHBRdVh3b0FLLUp4SG16clZiZ1FzRFkxUXAwVGtLSWNLOVZhbHlXOWF5alVSRHZqWFNFbWJ1Q3g4aWwyQ2tkMVdESlpoTG5sdVpoOWNkU1hnQXRGdmFReUQ0UmJmUU40ZEdLZW1BQm1MMXhCNm03U2hGOGl2a05EQVlVeW8tWG5zZWlPSHVHQ04tX19xNmdJZFNqZ2RERUlMSDBMN09OVjc2VFJYX3dydENjaExuUVZ4WEhGYUl2U0c2bEFRellCRGV1WGZFb2RtV21Nai1VTEdNLUJta1BYQmFiZDkzeGhST1E?oc=5"
+        },
+        {
+          "id": "alphabet",
+          "name_zh": "Alphabet (Google)",
+          "name_en": "Alphabet (Google)",
+          "ticker": "GOOGL",
+          "thesis_zh": "具備從自研 TPU 晶片、Google Cloud 到 Gemini 模型的「全棧式」佈局，並深度整合至搜尋與廣告業務。",
+          "thesis_en": "Full-stack AI leader from custom TPUs and Google Cloud to Gemini models across Search and Ads.",
+          "daily_zh": "Google密集推AI新產品 Alphabet股價添動能 - 頭條新聞 - 新聞",
+          "daily_en": "What’s new in AI infrastructure and orchestration in December",
+          "source": "MoneyDJ理財網",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPV3Rpbk00cUkwODh5SEVpUktfZWR3c1RuUWdsdUswc0pkeGNiMmlCNHFoYjVZNEUtdVhSbzJfV3ZYaEFTLWRmclpBV250WjVSWExxbmE5QXJyLXVmQUVIU3R3UTFmdVJxZTBScDhDblJzSXg1Tk8xWHU2OURQNEFkMi1QeGktTzhjTm9MbWcyNGtZUQ?oc=5"
+        },
+        {
+          "id": "amazon",
+          "name_zh": "亞馬遜 (Amazon)",
+          "name_en": "Amazon",
+          "ticker": "AMZN",
+          "thesis_zh": "透過 AWS 雲端、Bedrock 平台及自研晶片（Trainium、Inferentia）鞏固企業市佔，並導入廣告與物流自動化。",
+          "thesis_en": "Secures enterprise cloud share with AWS, Bedrock, and Trainium/Inferentia silicon plus logistics AI.",
+          "daily_zh": "Jim Cramer: Jassy Sees Inference Costs Falling “at Least Another 90%.” That Plays to Amazon’s Trainium",
+          "daily_en": "Jim Cramer: Jassy Sees Inference Costs Falling “at Least Another 90%.” That Plays to Amazon’s Trainium",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZTVSQWc0YnNPMG9fRWRYQnZEckNDUUJXazVJNUFxTTJvdXBsNS15T3dWZnVEa1pjQnBxSnpmSU9UX1E5OFUyQktILW1aU3dONEVwc1hjOHVyTUthTUdBVUtQVE04SHVVMXczS19zaXN4ejlVUldJdExJZjA0VUItX0wtQnpVQXVPcklsQ2FOZkRWdVJfNTh5RE15Zw?oc=5"
+        },
+        {
+          "id": "meta",
+          "name_zh": "Meta",
+          "name_en": "Meta",
+          "ticker": "META",
+          "thesis_zh": "以開源大模型（Llama 系列）建立開發者生態，並將 AI 全面導入社群推薦與廣告精準投放。",
+          "thesis_en": "Builds open-weight developer leadership with Llama while supercharging social discovery & ad targeting.",
+          "daily_zh": "Open-Source vs Commercial LLMs: The Complete Guide (2026)",
+          "daily_en": "Open-Source vs Commercial LLMs: The Complete Guide (2026)",
+          "source": "SitePoint",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNaG11OFNCN21wa0xESzl3UDZMaWhNSFIyc3BzZFNlNlRMc0x0NTRaN2VaS1FUTHFBY2JleWhNS1ZkTmtmOGItcjhaY2llSXZDZlZuRHJMQTVLOUNTTzc0dXh6eGRvX0VzWkRpLW1ZczY5cUwyUGdNSVp6X3pYYmFqQTgtZ01YQms?oc=5"
+        },
+        {
+          "id": "apple",
+          "name_zh": "蘋果 (Apple)",
+          "name_en": "Apple",
+          "ticker": "AAPL",
+          "thesis_zh": "以「Apple Intelligence」切入，主打裝置端與雲端結合的雙架構，強調隱私與終端硬體換機生態。",
+          "thesis_en": "Advances hybrid on-device + Private Cloud Compute via Apple Intelligence, emphasizing privacy & hardware upgrades.",
+          "daily_zh": "為什麼蘋果就是做不成AI",
+          "daily_en": "Is Apple Intelligence Worth It? Siri AI Verdict 2026",
+          "source": "鉅亨號",
+          "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE5YRUxvMTV6bUdRSnVLTFRONVFuenZha3VyTnBvang5NzRPSmJyRU5XdU5Rd3B0RnJma29IQ0RiY3lvek1YdFlmSg?oc=5"
+        },
+        {
+          "id": "oracle",
+          "name_zh": "甲骨文 (Oracle)",
+          "name_en": "Oracle",
+          "ticker": "ORCL",
+          "thesis_zh": "在大型 AI 資料中心算力基礎設施與企業資料庫雲端領域扮演重要角色。",
+          "thesis_en": "Key builder of mega-scale AI data center clusters (OCI) and enterprise database cloud services.",
+          "daily_zh": "100-hour workweeks and a $263 billion gamble. Inside Oracle's AI blitz",
+          "daily_en": "100-hour workweeks and a $263 billion gamble. Inside Oracle's AI blitz",
+          "source": "Business Insider",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPczN4SDJjM2RiSTBROUJEX0U0UklDNGt5aUwxVmhtV3VxcVlSbWNzMFRUNVU5bGVTVlc1SWI0aUNTLTFVVERaSHFlaENBeE9OcC1oOHVNd1N5aWRFSWFCczVmRzRVRHNuMTRsR2xuLVhSMElEMjhmUWRWY2RweVYxU2kxZzctN1czQVdhbnVnSlFSc2wy?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "frontier",
+      "title_zh": "3. 前沿模型與實體 AI 巨頭",
+      "title_en": "3. Frontier Models & Embodied AI",
+      "tab_zh": "3. 前沿與實體 AI",
+      "tab_en": "3. Frontier & Embodied",
+      "desc_zh": "引領前沿通用模型與實體世界機器人／自駕落地的指標性創新巨頭。",
+      "desc_en": "Defining frontier foundation models and bringing AI into the physical world via robotics & autonomy.",
+      "giants": [
+        {
+          "id": "anthropic",
+          "name_zh": "Anthropic",
+          "name_en": "Anthropic",
+          "ticker": "ANTH",
+          "thesis_zh": "以 Claude 系列模型為核心，並於 2026 年 11 月完成創紀錄的超級 IPO，成為公開市場上重量級的純 AI 巨頭。",
+          "thesis_en": "Creator of Claude models; completed a record mega-IPO in Nov 2026 as a flagship public pure-play AI giant.",
+          "daily_zh": "AI竟會說謊還懂滅證！Anthropic內部調查揭真相 監督AI也淪陷",
+          "daily_en": "Why scientists are pushing back against Anthropic’s Claude AI restrictions",
+          "source": "自由財經",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE00ZUJrS1RXUTdvQUtkRzN4dkpBOHFkcGNvclBHdWJGeEpfdDc2S2tPTW1BbFp3bzdwb1dFLUQxT0VJVlpmckNENjhyM05Gc2I1ZW03dWotZVJHN0dXSFdZ0gFkQVVfeXFMTkpXRjdWUkREN3o0VU0tc2QzWjJ4dmdJTXQ0RnZibDd4bmt6S3NWeDhSaTVPajlIbWlkVWlkTWFPdDFUblBJWFRhMXdPWmNWemV3cDc5SmFoTlhubmNneC1vLUtSTg?oc=5"
+        },
+        {
+          "id": "openai",
+          "name_zh": "OpenAI",
+          "name_en": "OpenAI",
+          "ticker": "Private",
+          "thesis_zh": "生成式 AI 浪潮的指標性模型開發商，持續在消費端與企業端大模型應用佔據核心位置。",
+          "thesis_en": "Flagship generative AI pioneer holding core leadership across consumer and enterprise model applications.",
+          "daily_zh": "OpenAI實驗性AI代理自行發展目標，忙著創作及籌辦婚禮",
+          "daily_en": "A Sonnet for Another Machine",
+          "source": "iThome",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBwQWs4Z1B5SGdfeWZLR3E0cURTamNpd09LTEdtTjlmVVlMN0hqMXc4dlgwaHR6aE1pRlRnenhFX2hKdzgyYjZMa1ljQ2RKQQ?oc=5"
+        },
+        {
+          "id": "tesla",
+          "name_zh": "特斯拉 (Tesla)",
+          "name_en": "Tesla",
+          "ticker": "TSLA",
+          "thesis_zh": "將 AI 延伸至實體世界，以自動駕駛（FSD、Robotaxi）、Dojo 晶片與人形機器人（Optimus）為核心方向。",
+          "thesis_en": "Extends AI into the physical world via FSD autonomy, Robotaxi, Dojo silicon, and Optimus humanoid robots.",
+          "daily_zh": "抱5年特斯拉卻沒賺錢！他盤點隱憂問「還有救？」 內行人曝：不都是靠信仰",
+          "daily_en": "Tesla Superintelligence FSD: 400 MW, 0 Launch Dates",
+          "source": "FTNN 新聞網",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1fQzIxblJ5SmNialhuZnYxSFhJdGhXRFRQU3hhU1hEd0NMX1RRdlpQX09uVkZGcXdNT3hpT2laWFNtNTlUUjZseTQ3TQ?oc=5"
+        }
+      ]
+    }
+  ]
+}
