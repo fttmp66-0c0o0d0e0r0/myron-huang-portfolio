@@ -1,6 +1,6 @@
 {
-  "updated_date": "2026-12-30",
-  "updated_label": "2026-12-30 · 08:00 TST",
+  "updated_date": "2026-12-31",
+  "updated_label": "2026-12-31 · 08:00 TST",
   "categories": [
     {
       "id": "hardware",
@@ -19,7 +19,7 @@
           "thesis_zh": "透過 GPU 與 CUDA 軟體生態系主導全球 AI 資料中心算力，是硬體端最具主導地位的企業。",
           "thesis_en": "Dominates global AI data center compute via GPUs and the CUDA software ecosystem.",
           "daily_zh": "黃仁勳稱輝達將進軍AI模型領域！不只賣晶片、更要成為頂尖AI模型公司",
-          "daily_en": "Analysis: Can Nvidia sustain the high price of its data center GPU",
+          "daily_en": "Elon Musk denies that SpaceXSI gets discounts from Nvidia on AI hardware — ‘We’re paying the same price as everyone else’, says CEO, but doesn't address other possible perks",
           "source": "鉅亨網",
           "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE94RzdvNUpsd3B6eGxUbml0eXBKS3FzMS1US0xMd1RUcElpNTJ5RjV1VE5ENHJVNFBHUzljaC11RmZUMjVqcTBoVE9Ya0xFZHM?oc=5"
         },
@@ -30,10 +30,10 @@
           "ticker": "TSM",
           "thesis_zh": "全球先進製程晶圓代工核心，無論晶片設計由誰勝出，高階 AI 晶片（含 2 奈米等前沿製程）皆高度依賴其製造。",
           "thesis_en": "Global foundry backbone for leading-edge AI silicon (including 2nm) regardless of chip designer.",
-          "daily_zh": "台積電將超車輝達？美媒點名「3檔AI股」挑戰7.1兆美元市值 「護國神山」成長門檻最低",
+          "daily_zh": "別只盯台積電！AI商機遍布各地 它掌握全球AI布局",
           "daily_en": "2026 review: TSMC widens foundry lead as 2nm and packaging pace AI chip supply",
-          "source": "Yahoo股市",
-          "url": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxOc2haVElCOVVVMnZCa3E1Y2EyUjJXaXRadHRVeGVESHRpbGpFR1FnR2wxYkpFSkt0SUVXMHY2NVA0SE8wLWJSWF9ZU0VIdWdGNzYyaFVWN0ZMYlNNRmhXbktJcjNUa2daUXd6bnozb0k2NFI4NjE0dlA1UExsZjBVSUVYenNBLW5ORmVmNE5qVmlJeklFVDJlZUlVOUVUVXNwUXhISTNwbUhIOGNQY3VJSzJscFdENnJxVTV3MEM5TFR4b3VqS1lZa1FoT3oxT3ZlSlBUVUpVSVpkMDZLY05ld0VQM1lfNlAyaG4xV3NhV2FpYmZCNlpWd3EyVzFocHZjVzVEdWRWWWttdnRYTmVtY1V3aXd4OWkxRFRrVjA1dll2dkhONE5RRGF2eU5YaGZvb3pQbFpNX0ZycllNcEt6ZUU5Q0FGMGVwZ3l6dG9jSEk3QTRRVEJ4a2ZLSDhHcnhMaTMw?oc=5"
+          "source": "三立新聞",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5KYjhMTjl0WUdSb1IzOEN5WlNHU1lXTjBXTmxQVG1jVl8wOThmNy1Ya01XemFFeS1QNng1Y3BuRUFCamMzM1gtdlk2SQ?oc=5"
         },
         {
           "id": "broadcom",
@@ -54,10 +54,10 @@
           "ticker": "AMD",
           "thesis_zh": "以 Instinct 加速器與 Helios 平台作為雲端大廠的第二算力選擇，持續拓展資料中心市佔。",
           "thesis_en": "Provides the leading second-source AI compute alternative via Instinct accelerators and Helios.",
-          "daily_zh": "美超微涉助走私25億美元AI晶片赴中 檢方起訴共同創辦人",
+          "daily_zh": "輝達客戶變心? 傳評估轉用Google.超微AI晶片",
           "daily_en": "AMD's New AI GPU Could Finally Challenge Nvidia's Market Dominance",
-          "source": "商傳媒 - SUN MEDIA",
-          "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxOTGZsdzRmOW02WjVhV0lMelFiV2dBaVBYc2tjdllHWERhWkJqS2FkZk8xUlgtTHdTTnBLZHNqOWVNaXVSellzQjBMZTFKSVBQWnUwNm9OQl83MV9MeTg0QmFWb0NCSkFZOS1oTGZtQjNrUUdMbkRUeFkxY3hfeVRjZ1ZVTUhTR1l2WExUWnBFbWpBUGo2MW9udm0yX2VIcTgyRU1HTThwM09UUTlSNUJ4STNUcFJ4ZGczdzZUOE02UDVNTkk3N01RQXhWaVVXS1hvcU9pMDBOZE53REZGVTB0dnhmbFlFWnIxZVNSNUhjZEpmdTl6ZjFocVdJQ2IxZk84clBleU5WRlhSNVQ4cW5pbVVhZWF3QnVaZUEzWGNEb25IVEtrbVAxWElLZi1XMno1UW02YlhHNGpKbkNILTZmWVVLcTFLbzg3X205U0toLUsxRGtvRVJZbVl6TFh6YzJQVWNGT2JtUEdnS19ldjZFTmVZUTBfTlJLYk1qdG0ydHA?oc=5"
+          "source": "Yahoo股市",
+          "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPa1E2VVZEMUhTaHlUalY5aE1CN01RNW1nZjNpOXpwRnJwZk83RlM2ZklTLV9vUVJleXQ0RDk4c3M3b01OdVZoRDZ2c1J6X09jLVVLRlFZSDE4ZGtOa29ZV0Y1MUM5cWx6WTZDVzFoSm0yNV96YWp3ZExLWmlpMVFrcjVsY1BjVk02azdNdTA2VzkwOEQxUnVTZW8wTUFHZDFUUS1CMTFJa2NHNko5aVBoT3pURUZHaXN3ZHRkM0Y1bkp6ZDNGWG54eXh1U3VsanVkekhDaDR6czE5U0tmR2dHSndPM0lfUHFRT0ZHTldEcUVNbVQ5aFA5U1ZLTlNJZU9RZDFnOU53cmFYWWhwN3RMeG5UcWtCOTdENEQ0UA?oc=5"
         },
         {
           "id": "asml",
@@ -89,10 +89,10 @@
           "ticker": "MSFT",
           "thesis_zh": "以 Azure 雲端與企業級 Copilot 生態為核心，在企業端軟體與雲端訂閱具備穩定現金流與高黏著度。",
           "thesis_en": "Anchors enterprise AI via Azure Cloud and Copilot subscriptions with high retention and cash flow.",
-          "daily_zh": "衛福部醫事司以 AI 驅動醫政服務智慧轉型",
-          "daily_en": "Behind the prompts: What agentic attackers’ own conversations reveal",
-          "source": "Microsoft Source",
-          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxQSmlVck1EM25Pa0hNTHY1MFlQZm52ZjA4SnktdlhOLTdCWlJ1anJoVjFVMzREbzVaOHBRdVh3b0FLLUp4SG16clZiZ1FzRFkxUXAwVGtLSWNLOVZhbHlXOWF5alVSRHZqWFNFbWJ1Q3g4aWwyQ2tkMVdESlpoTG5sdVpoOWNkU1hnQXRGdmFReUQ0UmJmUU40ZEdLZW1BQm1MMXhCNm03U2hGOGl2a05EQVlVeW8tWG5zZWlPSHVHQ04tX19xNmdJZFNqZ2RERUlMSDBMN09OVjc2VFJYX3dydENjaExuUVZ4WEhGYUl2U0c2bEFRellCRGV1WGZFb2RtV21Nai1VTEdNLUJta1BYQmFiZDkzeGhST1E?oc=5"
+          "daily_zh": "從算力差距、資安風險到 token 稅，微軟 AI 執行長蘇萊曼預測 2027 年 15 大變化",
+          "daily_en": "Microsoft Corp. (MSFT) Surged as Azure Acceleration Calms AI Spending Fears",
+          "source": "TechNews 科技新報",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMEF3TlJ6bEFqLW1uZXNGOWRiSkNLMDlWYm44M2ZWdVNIWDBSQlhiM0NxbGZfVzZFQVIzUFlnSXZLZ1pfWE5naWhSZzdlREV3VzNPUEJISmNmNXlyYWpMdTRUVTYyaUFSTV95T1hhdlBEZkZnenhBX1gtZXNUZm9FbkxpVWJNNGxHT1FLdg?oc=5"
         },
         {
           "id": "alphabet",
@@ -101,10 +101,10 @@
           "ticker": "GOOGL",
           "thesis_zh": "具備從自研 TPU 晶片、Google Cloud 到 Gemini 模型的「全棧式」佈局，並深度整合至搜尋與廣告業務。",
           "thesis_en": "Full-stack AI leader from custom TPUs and Google Cloud to Gemini models across Search and Ads.",
-          "daily_zh": "Alphabet Stock: Dan Ives Sees $400 Ahead as Google's AI Chip Business Takes Off",
+          "daily_zh": "華爾街看好Alphabet具35%漲幅潛力 AI成長動能壓過蘋果",
           "daily_en": "Meta Eyes 375 MW of Google TPUs as Nvidia Faces Rival",
-          "source": "TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOc0VMZm9kUzlOU2V3Yndpc0JzeW4yNGxYS2NDSVF1aWozQUp5MGpBUUFxNVZRTnI1VTV6cFhUQUFYXzFvTUNIUEpSWGxGUzRicDYtYWw4VGhFRXQ0ZUVraUNONlQxSW1ETUZ4N2lTU1dkR1ZTcXlEdGVaelpCSmJJbWRtUU83MkZLZVUzbU1UN1A5amxpYVRIdFB0VEdxOUpnZjhjaXN2cVBlclR5d3ZaUmQyQWVKdDAtRmt3azJnU2JtNVR2MmFMSTdzakJMYU1PVUE?oc=5"
+          "source": "商傳媒 - SUN MEDIA",
+          "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNWGI5bEtjWUlfWVZTU1pIWW5WN3lrSnBtRl9PbDFPb1l4cGYybUNGLVFIcnFfU1FPbkhNY1FjUkM5bGtKejZHWVJIVkNVOGEyN2NmT0t0UFZ1T1F2SDVnTFR4QnJNdWNXX2lkZElUZExTQ3B3U1NTTzZ2Q0E0UjRWY3ZoWnNvdVZ5TkpXenVKSEhpN2Q0bDZPQi1xeEVJUUJadWE3LWt3OWlvYmhXaF93S0RNdmJHRUhKZktWRGI2T0xpQS11WWhOZkxxR24ya2xtVXotY0RnT3FyeWUzN1JGSGI3QWlMUEhSNHRpX19GaUxsRExSM1k1OWpSS1d6RElXaGVQY0xNckJ3MEtxYW8wVXNkRFNVSExabTFBMmFoTEpSN2F1NzVmeTNYNVVQOG40NkRTZVVobnN4UEI5blJrSVFDS1doRnVNQ0hUbFFyYw?oc=5"
         },
         {
           "id": "amazon",
@@ -114,7 +114,7 @@
           "thesis_zh": "透過 AWS 雲端、Bedrock 平台及自研晶片（Trainium、Inferentia）鞏固企業市佔，並導入廣告與物流自動化。",
           "thesis_en": "Secures enterprise cloud share with AWS, Bedrock, and Trainium/Inferentia silicon plus logistics AI.",
           "daily_zh": "亞馬遜 AI 健康助理遭誘導，自曝程式碼潛在漏洞",
-          "daily_en": "AWS for Software Companies AI Day - NAB",
+          "daily_en": "ASE Technology vs. Amazon: Which AI Infrastructure Stock Has the Edge?",
           "source": "TechNews 科技新報",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQamkyWXRCaERraEhIVjkxWDdYbmJIQ19MTFNSLW1CbXRhQ3lIeEp2MzBMWnNsdERTYS1zb3hWeGtfU2w4Q0V5aUhEMWZkNkJORFNvS0VmUmRfNlYxb0NJXzZoMl9CVDE1eEJldGNUemI5YXpLMjVoT0JoTWRYVkhJUEZfX0tGMXB5YTlVY3NMbmRGOFU0cU95Qnhsa1NleV9WakZqYzBNYm5MYV9rZTVtNw?oc=5"
         },
@@ -150,7 +150,7 @@
           "thesis_zh": "在大型 AI 資料中心算力基礎設施與企業資料庫雲端領域扮演重要角色。",
           "thesis_en": "Key builder of mega-scale AI data center clusters (OCI) and enterprise database cloud services.",
           "daily_zh": "傳甲骨文擬進一步精簡人力 優先挹注資源於AI - 頭條新聞 - 新聞",
-          "daily_en": "ORCL: Oracle Cuts Staff as AI Data Center Bet Grows",
+          "daily_en": "Oracle Is Down 40% This Year as OpenAI Worries Weigh on AI Infrastructure Stocks. What Will It Take to Get ORCL Stock Back to $150?",
           "source": "MoneyDJ理財網",
           "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNOTNibmVqQ3ZkTzcwUmhKR3N5d3Vsb2oxSHBEcnVjSXQ3NnZaMUg0RUVhbE0zWnZ0bHlQMVlTS2RJTURkeUw5STRpMDFnNU4xellfOURCeGZFSGtnSlhSQU5ENC1Qemx0RHpITkhuamZiUDJNT2NnTExITlRBWkxac01FN21mRHpqWFBXcnltV1BaQQ?oc=5"
         }
@@ -172,10 +172,10 @@
           "ticker": "ANTH",
           "thesis_zh": "以 Claude 系列模型為核心，並於 2026 年 11 月完成創紀錄的超級 IPO，成為公開市場上重量級的純 AI 巨頭。",
           "thesis_en": "Creator of Claude models; completed a record mega-IPO in Nov 2026 as a flagship public pure-play AI giant.",
-          "daily_zh": "Anthropic惹議！中國多家AI業者聯手反制、祭MITNC-1.0授權封鎖Claude爬蟲",
-          "daily_en": "Why scientists are pushing back against Anthropic’s Claude AI restrictions",
-          "source": "鉅亨網",
-          "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GRjI1REFtN2tVODVFelFDdE1LX05ZNDVJSHNYajBzODF1TmJSQ3FjRDhhb1E5Nkl6ellYZVFpTThOc3ZpWHZsWmFfMWMxVWM?oc=5"
+          "daily_zh": "Anthropic、Meta 瘋狂掃描實體書訓練 AI！亞洲狂買逾 850 噸 南韓、日本、台灣出版業掀採購潮",
+          "daily_en": "How Elon Musk Copied Anthropic’s A.I. and Got Caught",
+          "source": "INSIDE",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNTlGR2JzS0U2VkduZDNzVnp2Vm1ybmZfMlFkMHlQV0R0ZEZ4Nm5kb2Jsc2JQWDZubDJXalFmeXcxNXl6aUh1MHU4cVlwQ0VZSzhReXoyVjJCZzRTRC1HYUtQUldkenl3TjNFSXQ3ZG5UcGNBUjFCME11UEFOOXl0S0JsTXNDemEzVEhYSGpXUXJOX01DYk8xbkF6a0VPVVVucnBRX0M4a1NPSDRqRWNfbTRZUUp1NlIzTkVvNkd6eGVvdzg?oc=5"
         },
         {
           "id": "openai",
@@ -185,7 +185,7 @@
           "thesis_zh": "生成式 AI 浪潮的指標性模型開發商，持續在消費端與企業端大模型應用佔據核心位置。",
           "thesis_en": "Flagship generative AI pioneer holding core leadership across consumer and enterprise model applications.",
           "daily_zh": "持續參與決策：衡量人類對透過智慧體進行的 AI 研究的監督成效",
-          "daily_en": "A Sonnet for Another Machine",
+          "daily_en": "OpenAI to resume internal use of AI model whose agents planned wedding",
           "source": "OpenAI",
           "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBnSmFrYkVqSjQ4ZDlPUE11ZTFtVk1jYkZqWUdSdWRySFZfNlo3NUxOTEF6N0JjLVBBS0xVdGVXLUM2bWtua3RlQ2dRMHZ0MmpveTM5QXZacXZBX3BselFBZkFMQlMwMDdBZmttQWkzYkZBZw?oc=5"
         },
@@ -196,10 +196,10 @@
           "ticker": "TSLA",
           "thesis_zh": "將 AI 延伸至實體世界，以自動駕駛（FSD、Robotaxi）、Dojo 晶片與人形機器人（Optimus）為核心方向。",
           "thesis_en": "Extends AI into the physical world via FSD autonomy, Robotaxi, Dojo silicon, and Optimus humanoid robots.",
-          "daily_zh": "AI晶片帝國暗潮洶湧：SpaceX豪砸2500億、特斯拉安全風暴，Nvidia定價權備受考驗",
+          "daily_zh": "【即時新聞】特斯拉(TSLA)佈局AI與機器人領域！馬斯克揭露打破階級的致勝管理法則",
           "daily_en": "Musk's Tesla Forecasts Hit Just 25% as Self-Driving Promises Fail Most Often",
           "source": "CMoney投資網誌",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaUZMNU5aYzQyTjNURVp4VGw1eWszQnJXNnlibTdrTHF6cHMwdGpucVA2RFdlWHNteFRVajBXVHlwaU1ZVGMyd01EXzRWTUpGY2V4aURFbnhjV1RoNXZaVC1oWnRqMDc4YnNlWTdJZUxWUjF2UDBUWnVqN3ktY1dGUUotdW9EUEpQS3Y2MWZB?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPcTZpVWZjOFVzYW40czU3QWtoWVpPLXVMd1ppZTNxVlVMQnFHVld2dnlDTkt3Vnh5MWhnc0drS0FxNXRqU3hGbG1kbzhSWDFvMkQ4MElxa2NQX19EbjdGZ2hjaWhlU3VyZEN4bFZnQjh4el94bC0ybFI5Q0Q3RVFwc0Jtb25kZUh1d3puOThVWDE?oc=5"
         }
       ]
     }
